@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400 800;font-style:normal;src:url('assets/fonts/PlusJakartaSans-var.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:'Plus Jakarta Sans',sans-serif;color:#102F43;-webkit-font-smoothing:antialiased}
+.sc{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden}
+.w{background:#FFFFFF}
+.g{background:radial-gradient(1000px 760px at 80% 14%,rgba(255,255,255,.8),rgba(255,255,255,0) 70%),radial-gradient(900px 700px at 8% 100%,rgba(255,150,70,.55),rgba(255,150,70,0) 70%),linear-gradient(135deg,#FFF3E1 0%,#FFD6A6 46%,#FFB26B 100%)}
+.t{position:absolute;font-weight:600;letter-spacing:-.03em;word-spacing:.12em;line-height:1.06}
+.it{font-weight:700;color:#E07B12}
+.wd{display:inline-block;white-space:pre}
+.cn{left:0;width:1920px;text-align:center}
+.glass{position:absolute;background:rgba(255,255,255,.55);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1.5px solid rgba(255,255,255,.85);border-radius:36px;box-shadow:0 40px 90px rgba(120,60,0,.22),0 6px 18px rgba(120,60,0,.10);overflow:hidden}
+.glass img{display:block;width:100%}
+
+.card{position:absolute;background:#fff;border-radius:40px;box-shadow:0 36px 80px rgba(120,60,0,.20);padding:46px 52px;color:#102F43}
+.card .lab{font-size:28px;color:#6b7a86;font-weight:500;letter-spacing:-.01em}
+.card .num{font-size:78px;font-weight:800;letter-spacing:-.04em;margin-top:6px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;font-size:34px;font-weight:600;letter-spacing:-.02em}
+.card hr{border:0;border-top:2px solid #E9EEF2;margin:26px 0}
+.card .g2{color:#0F7D4B}.card .mut{color:#6b7a86;font-weight:500}
+.card .btn{margin-top:26px;height:86px;border-radius:26px;background:#E4ECF1;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700}
+.card .body{font-size:25px;line-height:1.38;color:#5b6b78;font-weight:500;letter-spacing:-.01em;margin-top:16px}
+.card .chk{width:92px;height:92px;border-radius:46px;background:#0F7D4B;display:flex;align-items:center;justify-content:center}
+.navy{background:#102F43;color:#fff;border-radius:32px;position:absolute;box-shadow:0 30px 70px rgba(16,47,67,.35);display:flex;align-items:center;justify-content:center;gap:18px;font-size:38px;font-weight:700}
+.persp{position:absolute;perspective:2000px}
+.phone{position:absolute;background:#0b0b0b;border-radius:62px;padding:14px;box-shadow:0 60px 110px rgba(110,50,0,.35),0 10px 28px rgba(0,0,0,.22);overflow:hidden}
+.phone video,.phone img{display:block;width:100%;border-radius:48px}
+.big{position:absolute;font-weight:800;letter-spacing:-.04em;font-size:520px;line-height:1;color:rgba(255,255,255,.55);filter:blur(9px);white-space:nowrap}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="40.25" data-width="1920" data-height="1080">
+
+<!-- A hook -->
+<div class="sc w" id="sA" style="visibility:visible">
+  <div class="t cn" id="tA1" style="top:365px;font-size:112px;color:#20303a">Asking friends for money back</div>
+  <div class="t cn" id="tA2" style="top:515px;font-size:112px;color:#20303a">shouldn't feel <span class="it">awkward.</span></div>
+</div>
+
+<!-- B logo -->
+<div class="sc w" id="sB">
+  <div class="t it cn" id="intro" style="top:400px;font-size:140px">Introducing</div>
+  <div id="logo" style="position:absolute;left:0;width:1920px;top:330px;display:flex;justify-content:center;align-items:center;gap:46px">
+    <img id="kmark" src="assets/img/k-icon.png" style="width:260px;height:260px;border-radius:60px;box-shadow:0 30px 70px rgba(16,47,67,.28)">
+    <div id="kword" style="font-size:230px;font-weight:800;letter-spacing:-.045em;color:#102F43;overflow:hidden;white-space:nowrap;line-height:1.1">Kërko</div>
+  </div>
+</div>
+
+<!-- C hero -->
+<div class="sc g" id="sC">
+  <div class="t cn" id="tC1" style="top:200px;font-size:150px;font-weight:600">Request money</div>
+  <div class="t cn" id="tC2" style="top:370px;font-size:112px">with <span class="it">one link.</span></div>
+  <div class="glass" id="barC" style="left:360px;top:640px;width:1200px;height:150px;border-radius:75px;overflow:visible">
+    <div style="position:absolute;left:52px;top:0;height:150px;display:flex;align-items:center;font-size:52px;font-weight:500;color:#2b3a45" id="barText"><span style="color:#a99b8a;margin-right:26px;font-size:60px;font-weight:400">+</span><span id="bt">Dinner · 25,00 €</span></div>
+    <div id="sendC" style="position:absolute;right:20px;top:20px;width:110px;height:110px;border-radius:55px;background:#1DA085;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(29,160,133,.45)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  </div>
+</div>
+
+<!-- D create -->
+<div class="sc g" id="sD">
+  <div class="big" data-layout-ignore id="bwD" style="left:40px;top:150px">Amount</div>
+  <div class="t" id="tD" style="left:150px;top:390px;font-size:112px;width:800px">Type an <span class="it">amount.</span></div>
+  <div class="persp" id="pDw" style="left:1060px;top:70px"><div class="phone" id="pD" style="width:436px;position:relative"><video id="vD" class="clip" src="assets/vid/ask2.mp4" muted playsinline data-start="9.2" data-duration="2.9" data-track-index="2"></video></div></div>
+</div>
+
+<!-- E share -->
+<div class="sc g" id="sE">
+  <div class="big" data-layout-ignore id="bwE" style="left:160px;top:330px">Share</div>
+  <div class="card" id="cE1" style="left:760px;top:60px;width:540px;text-align:center"><div style="display:flex;justify-content:center"><div class="chk" style="width:70px;height:70px;border-radius:35px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div><div style="font-size:42px;font-weight:800;letter-spacing:-.03em;margin-top:14px">Request created</div><div class="lab" style="margin-top:4px">25,00 €</div><img src="assets/img/qr-only.png" style="display:block;width:400px;margin:24px auto 0;border-radius:6px"><div style="font-size:22px;color:#6b7a86;margin-top:20px;font-family:Menlo,monospace">pay.kerko.example/r/…</div></div>
+  <div class="navy" id="cE2" style="left:1290px;top:610px;width:520px;height:120px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>Share link</div>
+  <div class="t" id="tE" style="left:130px;top:330px;font-size:118px;width:740px;color:#102F43">One link.<br><span class="it">Or a QR.</span></div>
+</div>
+
+<!-- F rest -->
+<div class="sc w" id="sF">
+  <div class="t cn" id="tF1" style="top:340px;font-size:120px">Then let Kerko</div>
+  <div class="t cn" id="tF2" style="top:490px;font-size:150px">handle the <span class="it">rest.</span></div>
+</div>
+
+<!-- G pay -->
+<div class="sc w" id="sG">
+  <div class="t" id="tG1" style="left:130px;top:280px;font-size:124px">Pick a bank.</div>
+  <div class="t" id="tG2" style="left:130px;top:430px;font-size:124px"><span class="it">Approve.</span></div>
+  <div class="persp" id="pGw" style="left:900px;top:80px"><div class="phone" id="pG" style="width:420px;position:relative"><video id="vG" class="clip" src="assets/vid/flow.mp4" muted playsinline data-start="17.94" data-duration="5.0" data-track-index="2"></video></div></div>
+</div>
+
+<!-- H confirmed -->
+<div class="sc g" id="sH">
+  <div class="big" data-layout-ignore id="bwH" style="left:-40px;top:520px;font-size:480px">Confirmed</div>
+  <div class="t" id="tH" style="left:130px;top:250px;font-size:150px;width:760px;color:#102F43">Paid<span class="it">.</span></div>
+  <div class="card" id="cH" style="left:930px;top:200px;width:820px"><div style="display:flex;align-items:center;gap:26px"><div class="chk"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div style="font-size:54px;font-weight:800;letter-spacing:-.035em">Payment confirmed</div></div><hr><div class="row"><span class="mut">Amount</span><span>150,00 €</span></div><div class="row" style="margin-top:18px"><span class="mut">To</span><span>Arta Krasniqi</span></div><div class="row" style="margin-top:18px"><span class="mut">Bank</span><span>Demo Bank Dardania</span></div><div class="row" style="margin-top:18px"><span class="mut">Status</span><span>Confirmed by provider</span></div><div style="margin-top:30px;background:#FFF0D6;color:#9A5A00;border-radius:22px;padding:20px 26px;font-size:25px;font-weight:600;line-height:1.3">SIMULATION · this was a demonstration. No real transfer took place.</div></div>
+</div>
+
+<!-- I trips -->
+<div class="sc w" id="sI">
+  <div class="t cn" id="tI1" style="top:210px;font-size:170px">Trips.</div>
+  <div class="t cn" id="tI2" style="top:410px;font-size:170px">Flatmates.</div>
+  <div class="t cn" id="tI3" style="top:610px;font-size:170px"><span class="it">Dinners.</span></div>
+</div>
+
+<!-- J balances -->
+<div class="sc g" id="sJ">
+  <div class="big" data-layout-ignore id="bwJ" style="left:-20px;top:560px;font-size:470px">Settle up</div>
+  <div class="t" id="tJ" style="left:110px;top:230px;font-size:98px;width:740px;color:#102F43">Who owes whom,<br>in the <span class="it">fewest</span> transfers.</div>
+  <div class="persp" id="pJw" style="left:860px;top:70px"><div class="phone" id="pJ" style="width:420px;position:relative"><video id="vJ" class="clip" src="assets/vid/bal.mp4" muted playsinline data-start="26.68" data-duration="4.4" data-track-index="2"></video></div></div>
+  <div class="card" id="cJ1" style="left:1350px;top:110px;width:540px;padding:36px 40px"><div class="lab">Total spent</div><div class="num" style="font-size:66px;white-space:nowrap">224,10 €</div><hr style="margin:22px 0"><div class="row" style="font-size:28px;white-space:nowrap"><span class="g2">You're owed 60,29 €</span><span class="mut" style="font-size:28px">3 people</span></div></div>
+  <div class="card" id="cJ2" style="left:1350px;top:450px;width:540px;padding:36px 40px"><div class="row" style="font-size:28px;font-weight:700;white-space:nowrap"><span>Elira pays Arta Krasniqi</span><span style="font-weight:800">40,20 €</span></div><div class="body">Elira paid 14,50 € towards expenses, their share is 74,70 € and they have paid back 20,00 €, so they still owe 40,20 € overall.</div><div class="btn">I received it</div></div>
+</div>
+
+<!-- K activity -->
+<div class="sc w" id="sK">
+  <div class="t" id="tK" style="left:130px;top:340px;font-size:128px;width:800px">Every request,<br>in <span class="it">one place.</span></div>
+  <div class="persp" id="pKw" style="left:1000px;top:70px"><div class="phone" id="pK" style="width:436px;position:relative"><img src="assets/img/en-07-activity.png"></div></div>
+</div>
+
+<!-- L end -->
+<div class="sc w" id="sL">
+  <div id="end" style="position:absolute;left:0;width:1920px;top:250px;display:flex;justify-content:center;align-items:center;gap:42px">
+    <img id="eMark" src="assets/img/k-icon.png" style="width:220px;height:220px;border-radius:50px;box-shadow:0 30px 70px rgba(16,47,67,.28)">
+    <div id="eWord" style="font-size:200px;font-weight:800;letter-spacing:-.045em;color:#102F43;line-height:1.1">Kërko</div>
+  </div>
+  <div class="t it cn" id="eTag" style="top:590px;font-size:84px">Request money with one link.</div>
+  <div class="t cn" id="eNote" style="top:930px;font-size:30px;color:#6b7a86;font-weight:400">iOS app · simulation build, no real money moves</div>
+</div>
+
+@@AUDIO@@
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const K=1.15;
+(function(){const sc=d=>{if(d&&d.ease==="none"&&d.duration)d.duration*=K;return d};
+ const ft=tl.fromTo.bind(tl),to=tl.to.bind(tl),st=tl.set.bind(tl);
+ tl.fromTo=(a,b,c,p)=>ft(a,b,sc(c),p*K);tl.to=(a,b,p)=>to(a,sc(b),p*K);tl.set=(a,b,p)=>st(a,b,p*K);})();
+const O="power3.out",SM="power2.inOut";
+const sc=[["sA",0],["sB",3.0],["sC",5.4],["sD",7.8],["sE",10.4],["sF",13.0],["sG",15.4],["sH",19.3],["sI",21.0],["sJ",23.0],["sK",27.0],["sL",29.6]];
+sc.forEach(([id,t],i)=>{
+ if(i>0){tl.set("#"+id,{autoAlpha:0},0);tl.fromTo("#"+id,{autoAlpha:0,scale:1.05,transformOrigin:"50% 50%"},{autoAlpha:1,scale:1,duration:.6,ease:SM},t-.3);}
+ if(i<sc.length-1)tl.set("#"+id,{autoAlpha:0},sc[i+1][1]+.35);
+});
+function words(sel,t,gap=.13,op=0){
+ const el=document.querySelector(sel);
+ (function w(n){[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+    const s=document.createElement("span");s.className="wd";s.textContent=p;f.appendChild(s)});c.replaceWith(f)}
+  else if(c.nodeType===1&&c.tagName!=="BR"&&!c.classList.contains("wd")){ if(c.classList.contains("it")){c.classList.add("wd")} else w(c)}})})(el);
+ el.querySelectorAll(".wd").forEach((s,i)=>tl.fromTo(s,{opacity:op,y:24,filter:"blur(16px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.75,ease:O},t+i*gap));
+}
+function rise(sel,t,dy=70,d=.9){tl.fromTo(sel,{opacity:0,y:dy,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:d,ease:O},t)}
+function floatCard(sel,t,dur,dx=0,dy=-26,rot=0){
+ tl.fromTo(sel,{opacity:0,y:150,scale:.92,rotation:rot*2},{opacity:1,y:0,scale:1,rotation:rot,duration:1.0,ease:"power3.out"},t);
+ tl.to(sel,{x:dx,y:dy,duration:dur,ease:"none"},t+1.0);
+}
+function phone(wrap,ph,t,dur,rot=-9){
+ tl.fromTo(wrap,{opacity:0,y:180},{opacity:1,y:0,duration:1.1,ease:"power3.out"},t);
+ tl.fromTo(ph,{rotationY:rot-18,rotationX:8,transformPerspective:2000,transformOrigin:"50% 50%"},{rotationY:rot,rotationX:3,duration:1.4,ease:"power3.out"},t);
+ tl.to(ph,{rotationY:rot+6,rotationX:1,y:-14,scale:1.03,duration:dur,ease:"none"},t+1.4);
+}
+function bigword(sel,t,dur,from=-120,to=60){tl.fromTo(sel,{opacity:0,x:from},{opacity:1,x:0,duration:1.2,ease:O},t);tl.to(sel,{x:to,duration:dur,ease:"none"},t+1.2)}
+// A
+words("#tA1",.0,.12,.35);words("#tA2",1.1,.14);
+tl.to("#tA1,#tA2",{y:-10,duration:3,ease:"none"},.9);
+// B
+tl.fromTo("#intro",{opacity:0,filter:"blur(14px)",y:20},{opacity:1,filter:"blur(0px)",y:0,duration:.8,ease:O},3.25);
+tl.to("#intro",{opacity:0,filter:"blur(12px)",y:-24,duration:.4,ease:"power2.in"},3.95);
+tl.fromTo("#kmark",{opacity:0,scale:.5,rotation:-10},{opacity:1,scale:1,rotation:0,duration:.9,ease:"back.out(1.7)"},3.95);
+tl.fromTo("#kword",{maxWidth:0,opacity:0},{maxWidth:800,opacity:1,duration:.9,ease:"power3.inOut"},4.3);
+tl.fromTo("#logo",{x:170},{x:0,duration:.9,ease:"power3.inOut"},4.3);
+tl.to("#logo",{scale:1.06,duration:1.6,ease:"none"},5.2);
+// C
+words("#tC1",5.5,.16);words("#tC2",6.0,.16);
+tl.fromTo("#barC",{opacity:0,y:120,scale:.94},{opacity:1,y:0,scale:1,duration:1,ease:O},5.7);
+(function(){const txt="Dinner · 25,00 €",el=document.getElementById("bt");const chars=[];el.textContent="";[...txt].forEach(ch=>{const s=document.createElement("span");s.textContent=ch;s.style.opacity=0;el.appendChild(s);chars.push(s)});
+ chars.forEach((s,i)=>tl.fromTo(s,{opacity:0},{opacity:1,duration:.001},6.4+i*.07));})();
+tl.fromTo("#sendC",{scale:1},{scale:1.14,duration:.35,ease:"power2.out",yoyo:true,repeat:1},7.2);
+tl.to("#barC",{y:-12,duration:2,ease:"none"},6.9);
+// D
+bigword("#bwD",7.9,3,-120,70);words("#tD",8.1,.2);phone("#pDw","#pD",7.9,2.5,-8);
+// E
+bigword("#bwE",10.5,3,120,-50);floatCard("#cE1",10.7,2.6,30,-30,-2.5);floatCard("#cE2",11.3,2.0,-30,-24,2);words("#tE",10.8,.2);
+// F
+words("#tF1",13.2,.18);words("#tF2",13.8,.2);
+tl.to("#tF1,#tF2",{y:-12,duration:2.6,ease:"none"},14);
+// G
+words("#tG1",15.6,.2);words("#tG2",17.4,.2);phone("#pGw","#pG",15.5,4,-7);
+// H
+bigword("#bwH",19.4,2,-140,60);words("#tH",19.5,.2);floatCard("#cH",19.6,1.8,-26,-20,2);
+// I
+words("#tI1",21.0,.2);words("#tI2",21.7,.2);words("#tI3",22.4,.2);
+tl.to("#tI1,#tI2,#tI3",{y:-10,duration:2,ease:"none"},21.6);
+// J
+bigword("#bwJ",23.1,4,-140,70);words("#tJ",23.3,.15);phone("#pJw","#pJ",23.1,3.9,-8);
+floatCard("#cJ1",24.0,3.0,-28,-22,2.5);floatCard("#cJ2",24.6,2.4,-34,-30,-2);
+// K
+words("#tK",27.1,.18);phone("#pKw","#pK",27.0,2.6,-8);
+// L
+tl.fromTo("#eMark",{opacity:0,scale:.6,y:30},{opacity:1,scale:1,y:0,duration:.9,ease:"back.out(1.6)"},29.9);
+tl.fromTo("#eWord",{opacity:0,x:-50,filter:"blur(12px)"},{opacity:1,x:0,filter:"blur(0px)",duration:.9,ease:O},30.2);
+words("#eTag",31.0,.2);rise("#eNote",32.2,20,.8);
+tl.to("#end",{scale:1.05,duration:5.4,ease:"none"},29.9);
+// liquid-free soft wipe accent: none (clean cross-dissolve + push)
+window.__timelines={main:tl};
+</script></body></html>

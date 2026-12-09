@@ -1,0 +1,25 @@
+%%{init: {'theme':'neutral','sequence':{'mirrorActors':false,'wrap':true,'width':180}}}%%
+sequenceDiagram
+    autonumber
+    actor A as Anëtari A (pagoi faturën)
+    participant U as Aplikacioni
+    participant S as Shtresa e besuar (backend)
+    actor B as Anëtari B (borxhli)
+
+    A->>U: Shton shpenzimin (shuma, kush pagoi, metoda e ndarjes, pjesëmarrësit)
+    U-->>A: Parashikim i ndarjes (vetëm informues)
+    U->>S: Dërgon qëllimin e shpenzimit
+    S->>S: Kontrollon lejet, anëtarët aktivë, kufijtë e shumës
+    S->>S: Llogarit pjesët me metodën e mbetjeve më të mëdha
+    Note over S,U: Kontroll: shuma e pjesëve = totali (në cent)
+    S-->>U: Bilancet e reja dhe sugjerimet e shlyerjes
+    B->>U: "Kam paguar" (para ose bankë, jashtë Kërko)
+    U->>S: Regjistron pagesën
+    S->>S: Kontrollon: shuma ≤ borxhi i B, ≤ kredia e A, pa mbipagesë me pagesat në pritje
+    S-->>U: Statusi: NË PRITJE (bilancet nuk ndryshojnë)
+    S-->>A: Njoftim në aplikacion: pagesë për konfirmim
+    A->>U: Konfirmon marrjen
+    U->>S: Konfirmim
+    S->>S: Rivalidon shumën, ndryshon statusin në KONFIRMUAR
+    S-->>U: Bilancet e përditësuara për të gjithë
+    Note over A,B: Pagesat midis miqve regjistrohen nga njerëzit.<br/>Kërko nuk i lëviz dhe nuk i verifikon paratë

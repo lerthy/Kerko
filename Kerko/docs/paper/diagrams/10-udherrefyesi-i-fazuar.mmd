@@ -1,0 +1,14 @@
+%%{init: {'theme':'neutral','flowchart':{'htmlLabels':true,'curve':'basis','wrappingWidth':330,'nodeSpacing':50,'rankSpacing':38}}}%%
+flowchart TB
+    F1["Faza 1: Validimi i problemit dhe i produktit<br/>(prototip pa pagesa reale)"] --> G1{{"Përdoruesit e preferojnë Kërko-n<br/>ndaj mesazhit manual?"}}
+    G1 -- "Po" --> F2["Faza 2: Verifikimi me BQK-në dhe bankat"]
+    F2 --> G2{{"Hartë reale integrimesh:<br/>të paktën një rrugë e provueshme?"}}
+    G2 -- "Po" --> F3["Faza 3: Aplikimi dhe përgatitja operative"]
+    F3 --> G3{{"Autorizimi dhe lejet<br/>janë marrë?"}}
+    G3 -- "Po" --> F4["Faza 4: Pilot i kufizuar"]
+    F4 --> G4{{"Siguria, kostoja dhe kërkesa<br/>janë të provuara?"}}
+    G4 -- "Po" --> F5["Faza 5: Zgjerim<br/>(banka, API, raportim, TIPS-K)"]
+    G1 -- "Jo" --> ALT["Alternativë: softuer për kërkesa dhe pajtim manual,<br/>pa u paraqitur si PISP"]
+    G2 -- "Jo" --> ALT
+    G3 -- "Jo" --> ALT
+    G4 -- "Jo" --> ALT

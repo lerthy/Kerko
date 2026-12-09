@@ -1,0 +1,34 @@
+%%{init: {'theme':'neutral','sequence':{'mirrorActors':false,'wrap':true,'width':190}}}%%
+sequenceDiagram
+    autonumber
+    participant O as Ofruesi i pagesës
+    participant E as Pika e njoftimeve (webhook)
+    participant D as Baza e të dhënave
+    participant L as Regjistri i auditimit
+
+    O->>E: Njoftim (trupi bruto + nënshkrimi HMAC + koha)
+    E->>E: Llogarit HMAC-SHA256 mbi "koha.trupi"
+    alt Nënshkrimi mungon ose është i pasaktë
+        E-->>O: 401 (asnjë ndryshim gjendjeje)
+        E->>L: Regjistron refuzimin
+    else Koha jashtë dritares ±5 minuta (rikthim i vjetër)
+        E-->>O: 401 (asnjë ndryshim gjendjeje)
+    else Nënshkrimi i vlefshëm
+        E->>D: Kërkon përpjekjen sipas referencës së ofruesit
+        alt Referencë e panjohur
+            E-->>O: 404
+        else ID-ja e ngjarjes është përpunuar tashmë (dublikat)
+            E->>L: Regjistron "dublikat i shpërfillur"
+            E-->>O: 200 (pa ndryshim)
+        else Shuma ose monedha ≠ përpjekja
+            E->>L: Regjistron refuzimin, kërkon pajtim
+            E-->>O: 200 (refuzuar dhe i regjistruar)
+        else Kalim i palejuar (p.sh. sukses pas anulimit)
+            E->>L: Shënon "kërkon shqyrtim manual"
+            E-->>O: 200 (nuk ndryshon statusin)
+        else Kalim i lejuar
+            E->>D: Ruan ID-në e ngjarjes dhe përditëson gjendjen (në një transaksion)
+            E->>L: Regjistron ngjarjen e statusit
+            E-->>O: 200 (aplikuar)
+        end
+    end

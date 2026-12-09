@@ -1,0 +1,26 @@
+%%{init: {'theme':'neutral','flowchart':{'htmlLabels':true,'curve':'basis','wrappingWidth':300,'nodeSpacing':40,'rankSpacing':60}}}%%
+flowchart TB
+    subgraph NB["Zona e pabesuar: pajisja e përdoruesit"]
+        direction LR
+        APP["Aplikacioni iOS"]
+        WEB["Shfletuesi i paguesit"]
+    end
+    subgraph TR["Zona e besuar: backend-i i Kërko-s"]
+        direction LR
+        API["Funksionet e API-së<br/>validim, leje, kufij"]
+        DB[("PostgreSQL: RLS, gjendje,<br/>ngjarje auditi vetëm shtim")]
+        WH["Pika e njoftimeve<br/>verifikim i nënshkrimit"]
+    end
+    subgraph EX["Palët e jashtme"]
+        direction LR
+        PISP["PISP / ofruesi teknik"]
+        BANK["Banka e paguesit<br/>SCA dhe ekzekutimi"]
+    end
+    APP -- "synime, jo vendime statusi" --> API
+    WEB -- "zgjedh bankën" --> API
+    API --> DB
+    WH --> DB
+    API -- "krijon inicim" --> PISP
+    PISP -. "njoftim i nënshkruar" .-> WH
+    WEB -. "autentikim te banka" .-> BANK
+    BANK --- PISP

@@ -1,0 +1,260 @@
+Diagram:
+  DefinitionFiles:
+    - Type: URL
+      Url: "https://raw.githubusercontent.com/awslabs/diagram-as-code/main/definitions/definition-for-aws-icons-light.yaml"
+  Resources:
+    Canvas:
+      Type: AWS::Diagram::Canvas
+      Direction: vertical
+      Children: [Top, AWSCloud]
+    Top:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [Payer, Requester, PISP]
+    Payer:
+      Type: AWS::Diagram::Resource
+      Preset: User
+      Title: "Payer (mobile browser)"
+    Requester:
+      Type: AWS::Diagram::Resource
+      Preset: User
+      Title: "Requester (iOS app)"
+    PISP:
+      Type: AWS::Diagram::Resource
+      Preset: User
+      Title: "Licensed PISP (webhook)"
+    AWSCloud:
+      Type: AWS::Diagram::Cloud
+      Direction: vertical
+      Preset: AWSCloudNoLogo
+      Align: center
+      Children: [Global, Regions]
+    Global:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [R53, WAF, CF]
+    R53:
+      Type: AWS::Route53::HostedZone
+      Title: "Route 53 latency + health checks"
+    WAF:
+      Type: AWS::WAFv2::WebACL
+      Title: "AWS WAF"
+    CF:
+      Type: AWS::CloudFront::Distribution
+      Title: "CloudFront (origin failover)"
+    Regions:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [Region1, Region2]
+    Region1:
+      Type: AWS::Region
+      Direction: vertical
+      Title: "eu-central-1 (Frankfurt): active, Aurora primary"
+      Children:
+        - VPC1
+    VPC1:
+      Type: AWS::EC2::VPC
+      Direction: vertical
+      Title: "VPC 10.0.0.0/16"
+      Children:
+        - Pub1
+        - App1
+        - Data1
+      BorderChildren:
+        - Position: N
+          Resource: Igw1
+    Igw1:
+      Type: AWS::EC2::InternetGateway
+      Title: "Internet gateway"
+    Pub1:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [PubA1, PubB1]
+    App1:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [AppA1, AppB1]
+    Data1:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [DataA1, DataB1]
+    PubA1:
+      Type: AWS::EC2::Subnet
+      Preset: PublicSubnet
+      Title: "Public AZ-a 10.0.0.0/24"
+      Children:
+        - PubSA1
+    PubSA1:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [AlbA1, NatA1]
+    AlbA1:
+      Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+      Preset: Application Load Balancer
+      Title: "ALB"
+    NatA1:
+      Type: AWS::EC2::NatGateway
+      Title: "NAT"
+    AppA1:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Title: "App AZ-a 10.0.10.0/24"
+      Children:
+        - EcsA1
+    EcsA1:
+      Type: AWS::ECS::Service
+      Title: "Fargate API"
+    DataA1:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Title: "Data AZ-a 10.0.20.0/24"
+      Children:
+        - DbA1
+    DbA1:
+      Type: AWS::RDS::DBInstance
+      Title: "Aurora reader"
+    PubB1:
+      Type: AWS::EC2::Subnet
+      Preset: PublicSubnet
+      Title: "Public AZ-b 10.0.1.0/24"
+      Children:
+        - PubSB1
+    PubSB1:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [AlbB1, NatB1]
+    AlbB1:
+      Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+      Preset: Application Load Balancer
+      Title: "ALB"
+    NatB1:
+      Type: AWS::EC2::NatGateway
+      Title: "NAT"
+    AppB1:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Title: "App AZ-b 10.0.11.0/24"
+      Children:
+        - EcsB1
+    EcsB1:
+      Type: AWS::ECS::Service
+      Title: "Fargate API"
+    DataB1:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Title: "Data AZ-b 10.0.21.0/24"
+      Children:
+        - DbB1
+    DbB1:
+      Type: AWS::RDS::DBInstance
+      Title: "Aurora writer"
+    Region2:
+      Type: AWS::Region
+      Direction: vertical
+      Title: "eu-west-1 (Ireland): active, Aurora secondary"
+      Children:
+        - VPC2
+    VPC2:
+      Type: AWS::EC2::VPC
+      Direction: vertical
+      Title: "VPC 10.1.0.0/16"
+      Children:
+        - Pub2
+        - App2
+        - Data2
+      BorderChildren:
+        - Position: N
+          Resource: Igw2
+    Igw2:
+      Type: AWS::EC2::InternetGateway
+      Title: "Internet gateway"
+    Pub2:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [PubA2, PubB2]
+    App2:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [AppA2, AppB2]
+    Data2:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [DataA2, DataB2]
+    PubA2:
+      Type: AWS::EC2::Subnet
+      Preset: PublicSubnet
+      Title: "Public AZ-a 10.1.0.0/24"
+      Children:
+        - PubSA2
+    PubSA2:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [AlbA2, NatA2]
+    AlbA2:
+      Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+      Preset: Application Load Balancer
+      Title: "ALB"
+    NatA2:
+      Type: AWS::EC2::NatGateway
+      Title: "NAT"
+    AppA2:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Title: "App AZ-a 10.1.10.0/24"
+      Children:
+        - EcsA2
+    EcsA2:
+      Type: AWS::ECS::Service
+      Title: "Fargate API"
+    DataA2:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Title: "Data AZ-a 10.1.20.0/24"
+      Children:
+        - DbA2
+    DbA2:
+      Type: AWS::RDS::DBInstance
+      Title: "Aurora secondary"
+    PubB2:
+      Type: AWS::EC2::Subnet
+      Preset: PublicSubnet
+      Title: "Public AZ-b 10.1.1.0/24"
+      Children:
+        - PubSB2
+    PubSB2:
+      Type: AWS::Diagram::HorizontalStack
+      Children: [AlbB2, NatB2]
+    AlbB2:
+      Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+      Preset: Application Load Balancer
+      Title: "ALB"
+    NatB2:
+      Type: AWS::EC2::NatGateway
+      Title: "NAT"
+    AppB2:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Title: "App AZ-b 10.1.11.0/24"
+      Children:
+        - EcsB2
+    EcsB2:
+      Type: AWS::ECS::Service
+      Title: "Fargate API"
+    DataB2:
+      Type: AWS::EC2::Subnet
+      Preset: PrivateSubnet
+      Title: "Data AZ-b 10.1.21.0/24"
+      Children:
+        - DbB2
+    DbB2:
+      Type: AWS::RDS::DBInstance
+      Title: "Aurora secondary"
+  Links:
+    - {Source: Payer, SourcePosition: S, Target: WAF, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: Requester, SourcePosition: S, Target: CF, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: PISP, SourcePosition: S, Target: CF, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: R53, SourcePosition: E, Target: WAF, TargetPosition: W, TargetArrowHead: {Type: Open}}
+    - {Source: WAF, SourcePosition: E, Target: CF, TargetPosition: W, TargetArrowHead: {Type: Open}}
+    - {Source: CF, SourcePosition: S, Target: Igw1, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: CF, SourcePosition: S, Target: Igw2, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: Igw1, SourcePosition: S, Target: AlbA1, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: AlbA1, SourcePosition: S, Target: EcsA1, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: EcsA1, SourcePosition: S, Target: DbA1, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: Igw1, SourcePosition: S, Target: AlbB1, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: AlbB1, SourcePosition: S, Target: EcsB1, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: EcsB1, SourcePosition: S, Target: DbB1, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: Igw2, SourcePosition: S, Target: AlbA2, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: AlbA2, SourcePosition: S, Target: EcsA2, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: EcsA2, SourcePosition: S, Target: DbA2, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: Igw2, SourcePosition: S, Target: AlbB2, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: AlbB2, SourcePosition: S, Target: EcsB2, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: EcsB2, SourcePosition: S, Target: DbB2, TargetPosition: N, TargetArrowHead: {Type: Open}}
+    - {Source: DbB1, SourcePosition: E, Target: DbA2, TargetPosition: W, SourceArrowHead: {Type: Open}, TargetArrowHead: {Type: Open}}

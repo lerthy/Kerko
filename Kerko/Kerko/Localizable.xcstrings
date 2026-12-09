@@ -1,0 +1,5372 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "%@ (you)": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (ti)"
+          }
+        }
+      }
+    },
+    "%@ has a settlement waiting for confirmation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ka një pagesë që pret konfirmim."
+          }
+        }
+      }
+    },
+    "%@ is only owed %@ right now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ duhet të marrë vetëm %2$@ tani."
+          }
+        }
+      }
+    },
+    "%@ is requesting": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ po kërkon"
+          }
+        }
+      }
+    },
+    "%@ joined": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ u bashkua"
+          }
+        }
+      }
+    },
+    "%@ left": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ u largua"
+          }
+        }
+      }
+    },
+    "%@ left to assign": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edhe %@ për t'u ndarë"
+          }
+        }
+      }
+    },
+    "%@ of %@ collected": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nga %2$@ të mbledhura"
+          }
+        }
+      }
+    },
+    "%@ only owes %@ right now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ka për të paguar vetëm %2$@ tani."
+          }
+        }
+      }
+    },
+    "%@ paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pagoi"
+          }
+        }
+      }
+    },
+    "%@ paid %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesë nga %1$@ te %2$@: %3$@"
+          }
+        }
+      }
+    },
+    "%@ paid %@ %@ — waiting for confirmation": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesë nga %1$@ te %2$@: %3$@ — pret konfirmim"
+          }
+        }
+      }
+    },
+    "%@ paid %@ for %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ pagoi %2$@ për %3$@"
+          }
+        }
+      }
+    },
+    "%@ paid %@ towards expenses, their share is %@ and they have paid back %@, so they still owe %@ overall.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ka paguar %2$@ për shpenzimet, pjesa e llogaritur është %3$@ dhe ka kthyer %4$@, pra ende ka për të paguar %5$@ në total."
+          }
+        }
+      }
+    },
+    "%@ paid %@ towards expenses, their share is %@, so they still owe %@ overall.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ka paguar %2$@ për shpenzimet, pjesa e llogaritur është %3$@, pra ka për të paguar %4$@ në total."
+          }
+        }
+      }
+    },
+    "%@ paid · split %lld ways": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ pagoi · ndarë mes %2$lld personash"
+          }
+        }
+      }
+    },
+    "%@ paid · split 1 way": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pagoi · për 1 person"
+          }
+        }
+      }
+    },
+    "%@ pays %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ paguan te %2$@"
+          }
+        }
+      }
+    },
+    "%@ received %@ from %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ mori %2$@ nga %3$@"
+          }
+        }
+      }
+    },
+    "%@ still has an unsettled balance. Settle up before removing them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ka ende një bilanc të pashlyer. Shlyeni përpara se ta largoni."
+          }
+        }
+      }
+    },
+    "%@ to %@ for %@ is still open on Kërko:": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesa prej %1$@ te %2$@ për %3$@ është ende e hapur në Kërko:"
+          }
+        }
+      }
+    },
+    "%@ to %@ is still open on Kërko:": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesa prej %1$@ te %2$@ është ende e hapur në Kërko:"
+          }
+        }
+      }
+    },
+    "%@ too much": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ më shumë se duhet"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@ → %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ → %@"
+          }
+        }
+      }
+    },
+    "%@%% left": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mbeten %@%%"
+          }
+        }
+      }
+    },
+    "%@%% too much": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%% më shumë se duhet"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "%@, excluded": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, nuk përfshihet"
+          }
+        }
+      }
+    },
+    "%@, included": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, përfshihet"
+          }
+        }
+      }
+    },
+    "%@, simulation": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, simulim"
+          }
+        }
+      }
+    },
+    "%lld of %lld paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld nga %2$lld të paguara"
+          }
+        }
+      }
+    },
+    "%lld open": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld të hapura"
+          }
+        }
+      }
+    },
+    "%lld people": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld persona"
+          }
+        }
+      }
+    },
+    "%lld people · %@ spent": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld persona · %2$@ të shpenzuara"
+          }
+        }
+      }
+    },
+    "%lld requests created": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U krijuan %lld kërkesa"
+          }
+        }
+      }
+    },
+    "%lld/%lld": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "0": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "0,00": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "1 person · %@ spent": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 person · %@ të shpenzuara"
+          }
+        }
+      }
+    },
+    "100% assigned": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100% e ndarë"
+          }
+        }
+      }
+    },
+    "A bank payment is already in progress and can't be cancelled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një pagesë bankare është tashmë në proces dhe nuk mund të anulohet."
+          }
+        }
+      }
+    },
+    "A friendly reminder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një kujtesë miqësore."
+          }
+        }
+      }
+    },
+    "A group can have up to %lld people.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një grup mund të ketë deri në %lld persona."
+          }
+        }
+      }
+    },
+    "A notification was rejected and needs review": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një njoftim u refuzua dhe duhet shqyrtuar"
+          }
+        }
+      }
+    },
+    "A payment for this request is already in progress.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një pagesë për këtë kërkesë është tashmë në proces."
+          }
+        }
+      }
+    },
+    "A payment in \"%@\" is waiting for confirmation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një pagesë te \"%@\" pret konfirmim."
+          }
+        }
+      }
+    },
+    "A payment is still in progress. Try again when it finishes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një pagesë është ende në proces. Provo përsëri kur të përfundojë."
+          }
+        }
+      }
+    },
+    "A payment needs two different people.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një pagesë kërkon dy persona të ndryshëm."
+          }
+        }
+      }
+    },
+    "A payment was reported after the request was closed. Needs manual review.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U raportua një pagesë pasi kërkesa ishte mbyllur. Duhet shqyrtim manual."
+          }
+        }
+      }
+    },
+    "A person paying a request sees the name you chose, the amount, the description and the reference. Members of a group see each other's names and balances. People added by name are just a name; they have no account.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personi që paguan një kërkesë shikon emrin që ke zgjedhur, shumën, përshkrimin dhe referencën. Anëtarët e një grupi shohin emrat dhe bilancet e njëri-tjetrit. Personat e shtuar me emër janë vetëm një emër; nuk kanë llogari."
+          }
+        }
+      }
+    },
+    "About": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rreth aplikacionit"
+          }
+        }
+      }
+    },
+    "Account": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llogaria"
+          }
+        }
+      }
+    },
+    "Actions for %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veprime për %@"
+          }
+        }
+      }
+    },
+    "Activity": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktiviteti"
+          }
+        }
+      }
+    },
+    "Add": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto"
+          }
+        }
+      }
+    },
+    "Add a short title (up to %lld characters).": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto një titull të shkurtër (deri në %lld karaktere)."
+          }
+        }
+      }
+    },
+    "Add at least one person.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto të paktën një person."
+          }
+        }
+      }
+    },
+    "Add at least two names, separated by commas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto të paktën dy emra, të ndarë me presje."
+          }
+        }
+      }
+    },
+    "Add expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto shpenzim"
+          }
+        }
+      }
+    },
+    "Add people now (optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto persona tani (opsionale)"
+          }
+        }
+      }
+    },
+    "Add sample group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto grup shembull"
+          }
+        }
+      }
+    },
+    "Add sample requests": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto kërkesa shembull"
+          }
+        }
+      }
+    },
+    "Add someone by name": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto dikë me emër"
+          }
+        }
+      }
+    },
+    "Add the first one — who paid and who shares it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto të parin — kush e pagoi dhe kush e ndan."
+          }
+        }
+      }
+    },
+    "Added %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U shtua %@"
+          }
+        }
+      }
+    },
+    "Added by name": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shtuar me emër"
+          }
+        }
+      }
+    },
+    "Admin": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Administrues"
+          }
+        }
+      }
+    },
+    "All": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të gjitha"
+          }
+        }
+      }
+    },
+    "All categories": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të gjitha kategoritë"
+          }
+        }
+      }
+    },
+    "All settled": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gjithçka e shlyer"
+          }
+        }
+      }
+    },
+    "Allow camera access in Settings to scan QR codes, or paste the link instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lejo qasjen në kamerë te Cilësimet për të skanuar kodet QR, ose ngjit lidhjen."
+          }
+        }
+      }
+    },
+    "Amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma"
+          }
+        }
+      }
+    },
+    "Amount in euros": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma në euro"
+          }
+        }
+      }
+    },
+    "Amount per person": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma për person"
+          }
+        }
+      }
+    },
+    "Amounts": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shumat"
+          }
+        }
+      }
+    },
+    "An account with this email already exists.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekziston tashmë një llogari me këtë email."
+          }
+        }
+      }
+    },
+    "Any status": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çdo status"
+          }
+        }
+      }
+    },
+    "Any time": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çdo kohë"
+          }
+        }
+      }
+    },
+    "Anyone with this link can join the group.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kushdo me këtë lidhje mund të bashkohet me grupin."
+          }
+        }
+      }
+    },
+    "Anything worth remembering": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çdo gjë që vlen të mbahet mend"
+          }
+        }
+      }
+    },
+    "Approve payment (simulated)": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprovo pagesën (simuluar)"
+          }
+        }
+      }
+    },
+    "Archive": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkivo"
+          }
+        }
+      }
+    },
+    "Archive \"%@\" or remove the other members first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkivo \"%@\" ose largo anëtarët e tjerë së pari."
+          }
+        }
+      }
+    },
+    "Archive group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkivo grupin"
+          }
+        }
+      }
+    },
+    "Archive this group?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta arkivosh këtë grup?"
+          }
+        }
+      }
+    },
+    "Archived": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkivuar"
+          }
+        }
+      }
+    },
+    "Archived the group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupi u arkivua"
+          }
+        }
+      }
+    },
+    "Arta Krasniqi": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "Ask several people at once": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërko nga disa persona njëkohësisht"
+          }
+        }
+      }
+    },
+    "At least 8 characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të paktën 8 karaktere."
+          }
+        }
+      }
+    },
+    "Awaiting payer": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pret paguesin"
+          }
+        }
+      }
+    },
+    "Awaiting payer authorization": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pret autorizimin e paguesit"
+          }
+        }
+      }
+    },
+    "Backend": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "Balances": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilancet"
+          }
+        }
+      }
+    },
+    "Bank": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banka"
+          }
+        }
+      }
+    },
+    "Bank passwords, PINs, one-time codes, card numbers, your contacts, your location, photos, or details such as gender, age or address.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjalëkalime bankare, PIN-e, kode njëpërdorimshe, numra kartash, kontaktet e tua, vendndodhjen, foto, ose të dhëna si gjinia, mosha apo adresa."
+          }
+        }
+      }
+    },
+    "Bills": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fatura"
+          }
+        }
+      }
+    },
+    "Block": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blloko"
+          }
+        }
+      }
+    },
+    "Block this requester": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blloko këtë kërkues"
+          }
+        }
+      }
+    },
+    "Block this requester?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta bllokosh këtë kërkues?"
+          }
+        }
+      }
+    },
+    "Blocked requesters": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkuesit e bllokuar"
+          }
+        }
+      }
+    },
+    "Both people must be group members.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të dy personat duhet të jenë anëtarë të grupit."
+          }
+        }
+      }
+    },
+    "Breakdown": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndarja e detajuar"
+          }
+        }
+      }
+    },
+    "Camera access is off": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qasja në kamerë është e fikur"
+          }
+        }
+      }
+    },
+    "Can't pay this request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo kërkesë nuk mund të paguhet"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulo"
+          }
+        }
+      }
+    },
+    "Cancel request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulo kërkesën"
+          }
+        }
+      }
+    },
+    "Cancel this request?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta anulosh këtë kërkesë?"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluar"
+          }
+        }
+      }
+    },
+    "Cancelled %@ from %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U anulua %1$@ nga %2$@"
+          }
+        }
+      }
+    },
+    "Cancelled by requester": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluar nga kërkuesi"
+          }
+        }
+      }
+    },
+    "Category": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategoria"
+          }
+        }
+      }
+    },
+    "Check again": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollo përsëri"
+          }
+        }
+      }
+    },
+    "Choose a bank from the list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgjidh një bankë nga lista."
+          }
+        }
+      }
+    },
+    "Choose a different bank": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgjidh një bankë tjetër"
+          }
+        }
+      }
+    },
+    "Choose a valid expiry.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgjidh një afat të vlefshëm."
+          }
+        }
+      }
+    },
+    "Choose at least one person to split with.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgjidh të paktën një person për ta ndarë."
+          }
+        }
+      }
+    },
+    "Choose who paid from the group's members.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgjidh kush pagoi nga anëtarët e grupit."
+          }
+        }
+      }
+    },
+    "Choose your bank": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgjidh bankën tënde"
+          }
+        }
+      }
+    },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mbyll"
+          }
+        }
+      }
+    },
+    "Close scanner": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mbyll skanerin"
+          }
+        }
+      }
+    },
+    "Closed": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të mbyllura"
+          }
+        }
+      }
+    },
+    "Confirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfirmo"
+          }
+        }
+      }
+    },
+    "Confirm with your password": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfirmo me fjalëkalimin tënd"
+          }
+        }
+      }
+    },
+    "Confirmed": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfirmuar"
+          }
+        }
+      }
+    },
+    "Confirmed by provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfirmuar nga ofruesi"
+          }
+        }
+      }
+    },
+    "Confirming with the payment provider…": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po konfirmohet me ofruesin e pagesës…"
+          }
+        }
+      }
+    },
+    "Confirms the money reached you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfirmon se paratë të kanë mbërritur."
+          }
+        }
+      }
+    },
+    "Connected to Supabase. Payment provider is the mock provider.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lidhur me Supabase. Ofruesi i pagesës është ofruesi simulues."
+          }
+        }
+      }
+    },
+    "Continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazhdo"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U kopjua"
+          }
+        }
+      }
+    },
+    "Copy link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopjo lidhjen"
+          }
+        }
+      }
+    },
+    "Couldn't load": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuk u ngarkua"
+          }
+        }
+      }
+    },
+    "Couldn't load request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesa nuk u ngarkua"
+          }
+        }
+      }
+    },
+    "Couldn't open group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupi nuk u hap"
+          }
+        }
+      }
+    },
+    "Create a group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijo një grup"
+          }
+        }
+      }
+    },
+    "Create a link and share it in seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijo një lidhje dhe ndaje brenda sekondave"
+          }
+        }
+      }
+    },
+    "Create account": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijo llogari"
+          }
+        }
+      }
+    },
+    "Create group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijo grupin"
+          }
+        }
+      }
+    },
+    "Create link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijo lidhjen"
+          }
+        }
+      }
+    },
+    "Create your account": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijo llogarinë tënde"
+          }
+        }
+      }
+    },
+    "Created": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijuar"
+          }
+        }
+      }
+    },
+    "Created the group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupi u krijua"
+          }
+        }
+      }
+    },
+    "Creates a few synthetic requests, including paid and failed ones, using the same simulated flow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krijon disa kërkesa sintetike, përfshirë të paguara dhe të dështuara, me të njëjtin rrjedhë të simuluar."
+          }
+        }
+      }
+    },
+    "Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        }
+      }
+    },
+    "Decline (simulated)": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuzo (simuluar)"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fshi"
+          }
+        }
+      }
+    },
+    "Delete account": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fshi llogarinë"
+          }
+        }
+      }
+    },
+    "Delete my account": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fshi llogarinë time"
+          }
+        }
+      }
+    },
+    "Deleted %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U fshi %@"
+          }
+        }
+      }
+    },
+    "Deleted user": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përdorues i fshirë"
+          }
+        }
+      }
+    },
+    "Deleting an account isn't available on the Supabase backend yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fshirja e llogarisë nuk është ende e disponueshme në backend-in Supabase."
+          }
+        }
+      }
+    },
+    "Demo tools": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mjete demonstrimi"
+          }
+        }
+      }
+    },
+    "Demo · payments are simulated": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo · pagesat janë të simuluara"
+          }
+        }
+      }
+    },
+    "Description is limited to %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përshkrimi kufizohet në %lld karaktere."
+          }
+        }
+      }
+    },
+    "Did you return this money?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A e ktheve këtë shumë?"
+          }
+        }
+      }
+    },
+    "Dinner, fuel, tickets…": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darkë, karburant, bileta…"
+          }
+        }
+      }
+    },
+    "Dinner, rent, tickets…": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darkë, qira, bileta…"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gati"
+          }
+        }
+      }
+    },
+    "Draft notice": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Njoftim drafti"
+          }
+        }
+      }
+    },
+    "Dren, Elira": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "Dren, Elira, Besa": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "Duplicate or out-of-order notification ignored": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Njoftimi i dyfishtë ose jashtë rendit u shpërfill"
+          }
+        }
+      }
+    },
+    "EUR · up to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EUR · deri në %@"
+          }
+        }
+      }
+    },
+    "Each person gets their own link, so you can see who has paid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secili person merr lidhjen e vet, kështu që mund të shohësh kush ka paguar."
+          }
+        }
+      }
+    },
+    "Each person must be asked for at least %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secilit person duhet t'i kërkohen të paktën %@."
+          }
+        }
+      }
+    },
+    "Each person needs a different name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secili person ka nevojë për një emër të ndryshëm."
+          }
+        }
+      }
+    },
+    "Edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndrysho"
+          }
+        }
+      }
+    },
+    "Edit expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndrysho shpenzimin"
+          }
+        }
+      }
+    },
+    "Edited %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U ndryshua %@"
+          }
+        }
+      }
+    },
+    "Email": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "Enter a name (up to %lld characters).": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shkruaj një emër (deri në %lld karaktere)."
+          }
+        }
+      }
+    },
+    "Enter a valid email address.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shkruaj një adresë emaili të vlefshme."
+          }
+        }
+      }
+    },
+    "Enter an amount greater than zero.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shkruaj një shumë më të madhe se zero."
+          }
+        }
+      }
+    },
+    "Enter an amount like 25 or 25,50.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shkruaj një shumë si 25 ose 25,50."
+          }
+        }
+      }
+    },
+    "Enter each person's name (up to %lld characters).": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shkruaj emrin e secilit person (deri në %lld karaktere)."
+          }
+        }
+      }
+    },
+    "Enter the name the payer will see (up to %lld characters).": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shkruaj emrin që do ta shohë paguesi (deri në %lld karaktere)."
+          }
+        }
+      }
+    },
+    "Enter your name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shkruaj emrin tënd."
+          }
+        }
+      }
+    },
+    "Environment": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mjedisi"
+          }
+        }
+      }
+    },
+    "Equally": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Njësoj"
+          }
+        }
+      }
+    },
+    "Everyone": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të gjithë"
+          }
+        }
+      }
+    },
+    "Everyone is settled. The group becomes read-only and the invite link stops working.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të gjithë janë shlyer. Grupi bëhet vetëm për lexim dhe lidhja e ftesës ndalon së punuari."
+          }
+        }
+      }
+    },
+    "Everyone's balance": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilanci i secilit"
+          }
+        }
+      }
+    },
+    "Expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shpenzimet"
+          }
+        }
+      }
+    },
+    "Expired": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skaduar"
+          }
+        }
+      }
+    },
+    "Expires": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skadon"
+          }
+        }
+      }
+    },
+    "Extra cents are shared out automatically so the total always adds up exactly.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centët e mbetur ndahen automatikisht, kështu që totali përputhet gjithmonë saktësisht."
+          }
+        }
+      }
+    },
+    "Failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dështoi"
+          }
+        }
+      }
+    },
+    "Filter expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtro shpenzimet"
+          }
+        }
+      }
+    },
+    "Food & drinks": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ushqim dhe pije"
+          }
+        }
+      }
+    },
+    "For friends without Kërko. You record their payments for them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Për shokë pa Kërko. Pagesat e tyre i regjistron ti."
+          }
+        }
+      }
+    },
+    "Fully assigned": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E ndarë plotësisht"
+          }
+        }
+      }
+    },
+    "Fun": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argëtim"
+          }
+        }
+      }
+    },
+    "General": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të përgjithshme"
+          }
+        }
+      }
+    },
+    "Give the group a name (up to %lld characters).": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jepi grupit një emër (deri në %lld karaktere)."
+          }
+        }
+      }
+    },
+    "Groceries": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blerje ushqimore"
+          }
+        }
+      }
+    },
+    "Group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupi"
+          }
+        }
+      }
+    },
+    "Group name": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emri i grupit"
+          }
+        }
+      }
+    },
+    "Group request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesë grupore"
+          }
+        }
+      }
+    },
+    "Groups": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet"
+          }
+        }
+      }
+    },
+    "Hello, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përshëndetje, %@"
+          }
+        }
+      }
+    },
+    "Hi %@, a friendly reminder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përshëndetje %@, një kujtesë miqësore."
+          }
+        }
+      }
+    },
+    "Home": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kreu"
+          }
+        }
+      }
+    },
+    "How much": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa"
+          }
+        }
+      }
+    },
+    "I paid %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kam paguar te %@"
+          }
+        }
+      }
+    },
+    "I received a payment link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kam marrë një lidhje pagese"
+          }
+        }
+      }
+    },
+    "I received it": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E kam marrë"
+          }
+        }
+      }
+    },
+    "In %lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas %lld ditësh"
+          }
+        }
+      }
+    },
+    "In 1 day": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas 1 dite"
+          }
+        }
+      }
+    },
+    "In a real payment you would approve with your bank's own app or login. This demo only asks which result to simulate.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Në një pagesë reale do ta aprovoje me aplikacionin ose hyrjen e bankës sate. Ky demo vetëm pyet cilin rezultat të simulojë."
+          }
+        }
+      }
+    },
+    "In this demo build, on your device only. A cloud version would store data on servers with access limited to your account, and this page would be updated first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Në këtë version demo, vetëm në pajisjen tënde. Një version në re do t'i ruante të dhënat në servera me qasje të kufizuar te llogaria jote, dhe kjo faqe do të përditësohej më parë."
+          }
+        }
+      }
+    },
+    "Invite": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fto"
+          }
+        }
+      }
+    },
+    "Invite link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lidhja e ftesës"
+          }
+        }
+      }
+    },
+    "Invite people": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fto persona"
+          }
+        }
+      }
+    },
+    "Invite to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fto te %@"
+          }
+        }
+      }
+    },
+    "It is abusive or harassing": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Është abuziv ose ngacmues"
+          }
+        }
+      }
+    },
+    "It looks like a scam": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duket si mashtrim"
+          }
+        }
+      }
+    },
+    "Join \"%@\" on Kërko to split expenses:": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bashkohu me \"%@\" në Kërko për të ndarë shpenzimet:"
+          }
+        }
+      }
+    },
+    "Join %@ on Kërko": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bashkohu me %@ në Kërko"
+          }
+        }
+      }
+    },
+    "Join a group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bashkohu me një grup"
+          }
+        }
+      }
+    },
+    "Join group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bashkohu me grupin"
+          }
+        }
+      }
+    },
+    "Join with a link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bashkohu me lidhje"
+          }
+        }
+      }
+    },
+    "K": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "Keep it": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mbaje"
+          }
+        }
+      }
+    },
+    "Kërko": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "Kërko is a demo. No real bank is contacted, no money moves, and bank passwords, PINs or codes are never requested or stored.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërko është një demo. Asnjë bankë reale nuk kontaktohet, asnjë para nuk lëvizin, dhe fjalëkalimet, PIN-et ose kodet e bankës nuk kërkohen e nuk ruhen kurrë."
+          }
+        }
+      }
+    },
+    "Language": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gjuha"
+          }
+        }
+      }
+    },
+    "Last 30 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 ditët e fundit"
+          }
+        }
+      }
+    },
+    "Last 7 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 ditët e fundit"
+          }
+        }
+      }
+    },
+    "Leave group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largohu nga grupi"
+          }
+        }
+      }
+    },
+    "Loading request…": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po ngarkohet kërkesa…"
+          }
+        }
+      }
+    },
+    "Local demo": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo lokale"
+          }
+        }
+      }
+    },
+    "Local demo mode: accounts are stored on this device only.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modaliteti demo lokal: llogaritë ruhen vetëm në këtë pajisje."
+          }
+        }
+      }
+    },
+    "Make admin": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bëje administrues"
+          }
+        }
+      }
+    },
+    "Make member": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bëje anëtar"
+          }
+        }
+      }
+    },
+    "Marks it as paid; %@ confirms it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E shënon si të paguar; %@ e konfirmon."
+          }
+        }
+      }
+    },
+    "Maximum in this demo is %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksimumi në këtë demo është %@."
+          }
+        }
+      }
+    },
+    "Maximum is %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksimumi është %@."
+          }
+        }
+      }
+    },
+    "Member": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anëtar"
+          }
+        }
+      }
+    },
+    "Members": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anëtarët"
+          }
+        }
+      }
+    },
+    "Members can see each other's balances.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anëtarët mund t'i shohin bilancet e njëri-tjetrit."
+          }
+        }
+      }
+    },
+    "Minimum is %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimumi është %@."
+          }
+        }
+      }
+    },
+    "Missing idempotency key.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mungon çelësi i përsëritjes së sigurt."
+          }
+        }
+      }
+    },
+    "More": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Më shumë"
+          }
+        }
+      }
+    },
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emri"
+          }
+        }
+      }
+    },
+    "Name the payer will see": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emri që do ta shohë paguesi"
+          }
+        }
+      }
+    },
+    "Network problem: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem rrjeti: %@"
+          }
+        }
+      }
+    },
+    "New expense": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shpenzim i ri"
+          }
+        }
+      }
+    },
+    "New group": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grup i ri"
+          }
+        }
+      }
+    },
+    "New payment request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesë e re pagese"
+          }
+        }
+      }
+    },
+    "New request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesë e re"
+          }
+        }
+      }
+    },
+    "No camera available": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuk ka kamerë"
+          }
+        }
+      }
+    },
+    "No expenses yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende pa shpenzime"
+          }
+        }
+      }
+    },
+    "No requests yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende pa kërkesa"
+          }
+        }
+      }
+    },
+    "Nobody owes anything right now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Askush nuk ka borxh për momentin."
+          }
+        }
+      }
+    },
+    "Not opened yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende e pahapur"
+          }
+        }
+      }
+    },
+    "Note (optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shënim (opsional)"
+          }
+        }
+      }
+    },
+    "Notes are limited to %lld characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shënimet kufizohen në %lld karaktere."
+          }
+        }
+      }
+    },
+    "Nothing matches": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asgjë nuk përputhet"
+          }
+        }
+      }
+    },
+    "Nothing yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende asgjë"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Only admins can add people by name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm administruesit mund të shtojnë persona me emër."
+          }
+        }
+      }
+    },
+    "Only admins can remove other members.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm administruesit mund të largojnë anëtarë të tjerë."
+          }
+        }
+      }
+    },
+    "Only current members can share an expense.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm anëtarët aktualë mund ta ndajnë një shpenzim."
+          }
+        }
+      }
+    },
+    "Only record a refund if you already sent the money back yourself, outside Kërko. This updates the record; it does not send money or check with a bank.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regjistro një rimbursim vetëm nëse e ke kthyer vetë paranë, jashtë Kërko. Kjo përditëson regjistrin; nuk dërgon para dhe nuk kontrollon me bankë."
+          }
+        }
+      }
+    },
+    "Only the owner can archive the group.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm pronari mund ta arkivojë grupin."
+          }
+        }
+      }
+    },
+    "Only the owner can change roles.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm pronari mund t'i ndryshojë rolet."
+          }
+        }
+      }
+    },
+    "Only the owner can remove an admin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm pronari mund ta largojë një administrues."
+          }
+        }
+      }
+    },
+    "Only the person receiving the money can confirm it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm personi që merr paratë mund ta konfirmojë."
+          }
+        }
+      }
+    },
+    "Only the person who added it, or an admin, can delete an expense.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm personi që e shtoi, ose një administrues, mund ta fshijë një shpenzim."
+          }
+        }
+      }
+    },
+    "Only the person who added it, or an admin, can edit an expense.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vetëm personi që e shtoi, ose një administrues, mund ta ndryshojë një shpenzim."
+          }
+        }
+      }
+    },
+    "Open": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të hapura"
+          }
+        }
+      }
+    },
+    "Open as payer (demo)": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hape si pagues (demo)"
+          }
+        }
+      }
+    },
+    "Opens the form to create a payment request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hap formularin për të krijuar një kërkesë pagese"
+          }
+        }
+      }
+    },
+    "Opens your groups": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hap grupet e tua"
+          }
+        }
+      }
+    },
+    "Options": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opsionet"
+          }
+        }
+      }
+    },
+    "Other": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjetër"
+          }
+        }
+      }
+    },
+    "Outstanding": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të papaguara"
+          }
+        }
+      }
+    },
+    "Owed %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Për të marrë %@"
+          }
+        }
+      }
+    },
+    "Owes %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Për të paguar %@"
+          }
+        }
+      }
+    },
+    "Owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronar"
+          }
+        }
+      }
+    },
+    "Paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E paguar"
+          }
+        }
+      }
+    },
+    "Paid %@ · share %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagoi %1$@ · pjesa %2$@"
+          }
+        }
+      }
+    },
+    "Paid today": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paguar sot"
+          }
+        }
+      }
+    },
+    "Password": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjalëkalimi"
+          }
+        }
+      }
+    },
+    "Paste": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngjit"
+          }
+        }
+      }
+    },
+    "Paste the invite link a friend sent you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngjit lidhjen e ftesës që të dërgoi një shok."
+          }
+        }
+      }
+    },
+    "Paste the link instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngjit lidhjen në vend të kësaj."
+          }
+        }
+      }
+    },
+    "Paste the payment link you received.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngjit lidhjen e pagesës që more."
+          }
+        }
+      }
+    },
+    "Pay a link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paguaj një lidhje"
+          }
+        }
+      }
+    },
+    "Pay to": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paguaj te"
+          }
+        }
+      }
+    },
+    "Payer": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paguesi"
+          }
+        }
+      }
+    },
+    "Paying": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po paguan"
+          }
+        }
+      }
+    },
+    "Payment": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesa"
+          }
+        }
+      }
+    },
+    "Payment attempt started": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U nis një përpjekje pagese"
+          }
+        }
+      }
+    },
+    "Payment authorization": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizimi i pagesës"
+          }
+        }
+      }
+    },
+    "Payment confirmed": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesa u konfirmua"
+          }
+        }
+      }
+    },
+    "Payment confirmed by the provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesa u konfirmua nga ofruesi"
+          }
+        }
+      }
+    },
+    "Payment confirmed by the provider · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesa u konfirmua nga ofruesi · %@"
+          }
+        }
+      }
+    },
+    "Payment link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lidhja e pagesës"
+          }
+        }
+      }
+    },
+    "Payment not completed": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesa nuk u përfundua"
+          }
+        }
+      }
+    },
+    "Payment reminder": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kujtesë pagese"
+          }
+        }
+      }
+    },
+    "Payment request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesë pagese"
+          }
+        }
+      }
+    },
+    "Payment requests and group activity will show up here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesat e pagesës dhe aktiviteti i grupeve shfaqen këtu."
+          }
+        }
+      }
+    },
+    "Payments": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesat"
+          }
+        }
+      }
+    },
+    "Payments between friends are recorded by people and confirmed by the receiver. Kërko doesn't move or verify this money.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesat mes shokëve regjistrohen nga njerëzit dhe konfirmohen nga marrësi. Kërko nuk i lëviz dhe nuk i verifikon këto para."
+          }
+        }
+      }
+    },
+    "Pending": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Në pritje"
+          }
+        }
+      }
+    },
+    "Percent": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përqindje"
+          }
+        }
+      }
+    },
+    "Percentages add up to %@%%. They must total 100%%.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përqindjet shumohen në %@%%. Duhet të bëjnë 100%%."
+          }
+        }
+      }
+    },
+    "Person": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personi"
+          }
+        }
+      }
+    },
+    "Please pay %@ to %@ for %@ via Kërko:": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të lutem paguaj %1$@ te %2$@ për %3$@ përmes aplikacionit Kërko:"
+          }
+        }
+      }
+    },
+    "Please pay %@ to %@ via Kërko:": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të lutem paguaj %1$@ te %2$@ përmes aplikacionit Kërko:"
+          }
+        }
+      }
+    },
+    "Please sign in to continue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hyr për të vazhduar."
+          }
+        }
+      }
+    },
+    "Point the camera at a Kërko QR code": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drejto kamerën te një kod QR i aplikacionit Kërko"
+          }
+        }
+      }
+    },
+    "Privacy & data": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privatësia dhe të dhënat"
+          }
+        }
+      }
+    },
+    "Profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profili"
+          }
+        }
+      }
+    },
+    "Provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ofruesi"
+          }
+        }
+      }
+    },
+    "Provider notification verified": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Njoftimi i ofruesit u verifikua"
+          }
+        }
+      }
+    },
+    "QR code. Scan to join the group.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod QR. Skanoje për t'u bashkuar me grupin."
+          }
+        }
+      }
+    },
+    "QR code. Scan to open the payment link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod QR. Skanoje për të hapur lidhjen e pagesës."
+          }
+        }
+      }
+    },
+    "Recent": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të fundit"
+          }
+        }
+      }
+    },
+    "Record a refund": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regjistro një rimbursim"
+          }
+        }
+      }
+    },
+    "Record refund": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regjistro rimbursimin"
+          }
+        }
+      }
+    },
+    "Record this payment": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regjistro këtë pagesë"
+          }
+        }
+      }
+    },
+    "Recording refunds isn't available on the Supabase backend yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regjistrimi i rimbursimeve nuk është ende i disponueshëm në backend-in Supabase."
+          }
+        }
+      }
+    },
+    "Reference": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referenca"
+          }
+        }
+      }
+    },
+    "Refund recorded by the requester. Kërko doesn't move or verify this money.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimbursimi u regjistrua nga kërkuesi. Kërko nuk e lëviz dhe nuk e verifikon këtë para."
+          }
+        }
+      }
+    },
+    "Refunded": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimbursuar"
+          }
+        }
+      }
+    },
+    "Reject": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuzo"
+          }
+        }
+      }
+    },
+    "Rejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuzuar"
+          }
+        }
+      }
+    },
+    "Rejected %@ from %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U refuzua %1$@ nga %2$@"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largo"
+          }
+        }
+      }
+    },
+    "Remove %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta largosh %@?"
+          }
+        }
+      }
+    },
+    "Removed %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U largua %@"
+          }
+        }
+      }
+    },
+    "Report this request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raporto këtë kërkesë"
+          }
+        }
+      }
+    },
+    "Reporting isn't available on the Supabase backend yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raportimi nuk është ende i disponueshëm në backend-in Supabase."
+          }
+        }
+      }
+    },
+    "Request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesa"
+          }
+        }
+      }
+    },
+    "Request created": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesa u krijua"
+          }
+        }
+      }
+    },
+    "Request is now %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesa tani është: %@"
+          }
+        }
+      }
+    },
+    "Request money with one link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërko para me një lidhje."
+          }
+        }
+      }
+    },
+    "Requested from": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkuar nga"
+          }
+        }
+      }
+    },
+    "Requester": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkuesi"
+          }
+        }
+      }
+    },
+    "Requests": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesat"
+          }
+        }
+      }
+    },
+    "Requests to several people aren't available on the Supabase backend yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesat për disa persona nuk janë ende të disponueshme në backend-in Supabase."
+          }
+        }
+      }
+    },
+    "Running on a local demo backend. Add Supabase credentials to use the cloud backend (see README).": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po funksionon me një backend demo lokal. Shto kredencialet e Supabase për të përdorur backend-in në re (shih README)."
+          }
+        }
+      }
+    },
+    "SIMULATED BANK — no real bank, no real money. Don't enter real credentials anywhere.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BANKË E SIMULUAR — pa bankë reale, pa para reale. Mos shkruaj kredenciale reale askund."
+          }
+        }
+      }
+    },
+    "SIMULATION — no real bank is contacted and no money moves.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULIM — asnjë bankë reale nuk kontaktohet dhe asnjë para nuk lëvizin."
+          }
+        }
+      }
+    },
+    "SIMULATION — no real payment was attempted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULIM — nuk u tentua asnjë pagesë reale."
+          }
+        }
+      }
+    },
+    "SIMULATION — this demo never contacts a real bank and no money moves.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULIM — ky demo nuk kontakton kurrë një bankë reale dhe asnjë para nuk lëvizin."
+          }
+        }
+      }
+    },
+    "SIMULATION — this was a demonstration. No real transfer took place.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULIM — ky ishte një demonstrim. Nuk u bë asnjë transferim real."
+          }
+        }
+      }
+    },
+    "Safety and privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguria dhe privatësia"
+          }
+        }
+      }
+    },
+    "Same amount each": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E njëjta shumë për secilin"
+          }
+        }
+      }
+    },
+    "Save changes": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruaj ndryshimet"
+          }
+        }
+      }
+    },
+    "Save name": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruaj emrin"
+          }
+        }
+      }
+    },
+    "Saved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U ruajt."
+          }
+        }
+      }
+    },
+    "Scan": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skano"
+          }
+        }
+      }
+    },
+    "Search expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërko shpenzime"
+          }
+        }
+      }
+    },
+    "Search requests and groups": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërko te kërkesat dhe grupet"
+          }
+        }
+      }
+    },
+    "Section": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seksioni"
+          }
+        }
+      }
+    },
+    "See everyone in this group request": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shih të gjithë në këtë kërkesë grupore"
+          }
+        }
+      }
+    },
+    "Send a reminder": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dërgo një kujtesë"
+          }
+        }
+      }
+    },
+    "Send each person their own link. You can see who has paid on the request's page.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dërgoji secilit person lidhjen e vet. Mund të shohësh kush ka paguar te faqja e kërkesës."
+          }
+        }
+      }
+    },
+    "Separate names with commas. You can also invite friends with a link afterwards — people without Kërko can be added by name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaji emrat me presje. Mund të ftosh shokë edhe me lidhje më vonë — personat pa Kërko mund të shtohen me emër."
+          }
+        }
+      }
+    },
+    "Separate names with commas. You can also invite friends with a link afterwards — people without Kërko can be added by name. Everyone in a group can see each other's balances.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaji emrat me presje. Mund të ftosh shokë edhe me lidhje më vonë — personat pa Kërko mund të shtohen me emër. Kushdo në një grup mund t'i shohë bilancet e njëri-tjetrit."
+          }
+        }
+      }
+    },
+    "Server error: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gabim i serverit: %@"
+          }
+        }
+      }
+    },
+    "Set up in under a minute. No wallet, no card.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gati për më pak se një minutë. Pa portofol, pa kartë."
+          }
+        }
+      }
+    },
+    "Settle up": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shlyerja"
+          }
+        }
+      }
+    },
+    "Settle your balance in \"%@\" before deleting your account.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shlyej bilancin tënd te \"%@\" para se ta fshish llogarinë."
+          }
+        }
+      }
+    },
+    "Settled": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shlyer"
+          }
+        }
+      }
+    },
+    "Settlement history": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historiku i shlyerjeve"
+          }
+        }
+      }
+    },
+    "Share": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaj"
+          }
+        }
+      }
+    },
+    "Share invite": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaj ftesën"
+          }
+        }
+      }
+    },
+    "Share it anywhere. Your friend pays from their own bank.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaje kudo. Shoku yt paguan nga banka e vet."
+          }
+        }
+      }
+    },
+    "Share link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaj lidhjen"
+          }
+        }
+      }
+    },
+    "Shared expenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shpenzime të përbashkëta"
+          }
+        }
+      }
+    },
+    "Shares can't be negative.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pjesët nuk mund të jenë negative."
+          }
+        }
+      }
+    },
+    "Show": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shfaq"
+          }
+        }
+      }
+    },
+    "Show QR code": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shfaq kodin QR"
+          }
+        }
+      }
+    },
+    "Shown to payer as": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I shfaqet paguesit si"
+          }
+        }
+      }
+    },
+    "Sign in": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hyr"
+          }
+        }
+      }
+    },
+    "Sign in to see your payment requests.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hyr për të parë kërkesat e tua të pagesës."
+          }
+        }
+      }
+    },
+    "Sign out": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
+          }
+        }
+      }
+    },
+    "Simulated": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E simuluar"
+          }
+        }
+      }
+    },
+    "Simulation": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulim"
+          }
+        }
+      }
+    },
+    "Some balances aren't settled yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disa bilance nuk janë shlyer ende."
+          }
+        }
+      }
+    },
+    "Some balances aren't settled. The group becomes read-only and the invite link stops working.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disa bilance nuk janë shlyer. Grupi bëhet vetëm për lexim dhe lidhja e ftesës ndalon së punuari."
+          }
+        }
+      }
+    },
+    "Someone": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikush"
+          }
+        }
+      }
+    },
+    "Someone is pretending to be another person": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikush po shtiret si person tjetër"
+          }
+        }
+      }
+    },
+    "Someone named %@ is already in this group.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikush me emrin %@ është tashmë në këtë grup."
+          }
+        }
+      }
+    },
+    "Something else": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diçka tjetër"
+          }
+        }
+      }
+    },
+    "Split": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndarja"
+          }
+        }
+      }
+    },
+    "Split a trip, dinner or flat with friends.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaj një udhëtim, darkë ose banesë me shokë."
+          }
+        }
+      }
+    },
+    "Split costs with friends": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaji kostot me shokë"
+          }
+        }
+      }
+    },
+    "Split method": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mënyra e ndarjes"
+          }
+        }
+      }
+    },
+    "Split the total equally": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaje totalin në mënyrë të barabartë"
+          }
+        }
+      }
+    },
+    "Status": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statusi"
+          }
+        }
+      }
+    },
+    "Status: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statusi: %@"
+          }
+        }
+      }
+    },
+    "Stay": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qëndrim"
+          }
+        }
+      }
+    },
+    "Still confirming": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende po konfirmohet"
+          }
+        }
+      }
+    },
+    "Supabase is not configured. Using local demo mode.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supabase nuk është konfiguruar. Po përdoret modaliteti demo lokal."
+          }
+        }
+      }
+    },
+    "System": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistemi"
+          }
+        }
+      }
+    },
+    "System default": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sipas sistemit"
+          }
+        }
+      }
+    },
+    "Thanks. A person will review this request. Reporting doesn't cancel it automatically.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faleminderit. Një person do ta shqyrtojë këtë kërkesë. Raportimi nuk e anulon automatikisht."
+          }
+        }
+      }
+    },
+    "That QR code or link isn't a Kërko payment request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ky kod QR ose kjo lidhje nuk është kërkesë pagese e Kërko."
+          }
+        }
+      }
+    },
+    "That doesn't look like a Kërko group invite.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo nuk duket si ftesë grupi e Kërko."
+          }
+        }
+      }
+    },
+    "The amount must be between %@ and %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma duhet të jetë mes %1$@ dhe %2$@."
+          }
+        }
+      }
+    },
+    "The bank declined or the payment couldn't be completed. You were not charged. You can try again with another bank.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banka e refuzoi ose pagesa nuk mund të përfundonte. Nuk u tarifove. Mund të provosh përsëri me një bankë tjetër."
+          }
+        }
+      }
+    },
+    "The bank hasn't given a final answer yet. Your request will update automatically once it's confirmed. You can safely check again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banka ende nuk ka dhënë përgjigje përfundimtare. Kërkesa do të përditësohet automatikisht sapo të konfirmohet. Mund të kontrollosh përsëri pa merak."
+          }
+        }
+      }
+    },
+    "The email or password is incorrect.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emaili ose fjalëkalimi është i pasaktë."
+          }
+        }
+      }
+    },
+    "The fewest payments that clear everything:": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesat më të pakta që shlyejnë gjithçka:"
+          }
+        }
+      }
+    },
+    "The link will stop working. A payment already in progress at a bank can't be cancelled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lidhja do të ndalojë së punuari. Një pagesë që është tashmë në proces në bankë nuk mund të anulohet."
+          }
+        }
+      }
+    },
+    "The maximum amount in this demo is %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma maksimale në këtë demo është %@."
+          }
+        }
+      }
+    },
+    "The minimum amount is %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma minimale është %@."
+          }
+        }
+      }
+    },
+    "The owner can't be removed. Archive the group instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronari nuk mund të largohet. Arkivo grupin në vend të kësaj."
+          }
+        }
+      }
+    },
+    "The payer opened the link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paguesi e hapi lidhjen"
+          }
+        }
+      }
+    },
+    "The provider notification could not be verified.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Njoftimi i ofruesit nuk mund të verifikohej."
+          }
+        }
+      }
+    },
+    "The reported amount does not match the request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma e raportuar nuk përputhet me kërkesën."
+          }
+        }
+      }
+    },
+    "The request passed its expiry time": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesa e kaloi afatin e skadimit"
+          }
+        }
+      }
+    },
+    "The shares add up to %@, but the total is %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pjesët shumohen në %1$@, por totali është %2$@."
+          }
+        }
+      }
+    },
+    "Their past expenses stay in the group. Balances must be settled first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shpenzimet e tyre të kaluara mbeten në grup. Bilancet duhet të shlyhen së pari."
+          }
+        }
+      }
+    },
+    "These are simulated banks for the demo. Coverage of real banks depends on a licensed provider and is not yet available.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Këto janë banka të simuluara për demon. Mbulimi i bankave reale varet nga një ofrues i licencuar dhe nuk është ende i disponueshëm."
+          }
+        }
+      }
+    },
+    "This can't be undone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo nuk mund të zhbëhet."
+          }
+        }
+      }
+    },
+    "This group has been archived and no longer accepts new members.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ky grup është arkivuar dhe nuk pranon më anëtarë të rinj."
+          }
+        }
+      }
+    },
+    "This group is archived and read-only.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ky grup është arkivuar dhe është vetëm për lexim."
+          }
+        }
+      }
+    },
+    "This is a draft summary for a demonstration app. It is not legal advice and has not been reviewed by a lawyer or data-protection officer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ky është një përmbledhje drafti për një aplikacion demonstrimi. Nuk është këshillë juridike dhe nuk është shqyrtuar nga avokat ose nga përgjegjësi i mbrojtjes së të dhënave."
+          }
+        }
+      }
+    },
+    "This is who the payer believes they are paying. Use your real name or business name.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ky është personi që paguesi mendon se po paguan. Përdor emrin tënd real ose emrin e biznesit."
+          }
+        }
+      }
+    },
+    "This link uses a placeholder domain and won't open in a browser until the web checkout is deployed. To try the payer side, use \"Open as payer\" on the request's page.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo lidhje përdor një domen provizor dhe nuk do të hapet në shfletues derisa të vihet në punë faqja e pagesës në ueb. Për ta provuar anën e paguesit, përdor \"Hape si pagues\" te faqja e kërkesës."
+          }
+        }
+      }
+    },
+    "This link uses a placeholder domain. In this build friends join by pasting it into Groups → Join with a link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo lidhje përdor një domen provizor. Në këtë version shokët bashkohen duke e ngjitur te Grupet → Bashkohu me lidhje."
+          }
+        }
+      }
+    },
+    "This payment link isn't valid. Ask the sender for a new one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo lidhje pagese nuk është e vlefshme. Kërkoji dërguesit një të re."
+          }
+        }
+      }
+    },
+    "This payment was already %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo pagesë është tashmë: %@."
+          }
+        }
+      }
+    },
+    "This provider notification was already processed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ky njoftim i ofruesit është përpunuar tashmë."
+          }
+        }
+      }
+    },
+    "This request can't be paid right now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo kërkesë nuk mund të paguhet tani."
+          }
+        }
+      }
+    },
+    "This request has already been paid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo kërkesë është paguar tashmë."
+          }
+        }
+      }
+    },
+    "This request has expired.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo kërkesë ka skaduar."
+          }
+        }
+      }
+    },
+    "This request is %@, so it can't become %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo kërkesë është \"%1$@\", ndaj nuk mund të bëhet \"%2$@\"."
+          }
+        }
+      }
+    },
+    "This request was cancelled by the requester.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo kërkesë u anulua nga kërkuesi."
+          }
+        }
+      }
+    },
+    "This request was refunded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo kërkesë u rimbursua."
+          }
+        }
+      }
+    },
+    "To": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Për"
+          }
+        }
+      }
+    },
+    "Too many attempts. Try again in %lld seconds.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shumë përpjekje. Provo përsëri pas %lld sekondash."
+          }
+        }
+      }
+    },
+    "Total %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totali %@"
+          }
+        }
+      }
+    },
+    "Total amount": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma totale"
+          }
+        }
+      }
+    },
+    "Total amount in euros": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuma totale në euro"
+          }
+        }
+      }
+    },
+    "Total spent": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totali i shpenzuar"
+          }
+        }
+      }
+    },
+    "Touch and hold an expense to delete it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prek dhe mbaj një shpenzim për ta fshirë."
+          }
+        }
+      }
+    },
+    "Touch and hold an expense to edit or delete it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prek dhe mbaj një shpenzim për ta ndryshuar ose fshirë."
+          }
+        }
+      }
+    },
+    "Transport": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transport"
+          }
+        }
+      }
+    },
+    "Trips, dinners, flatmates. Add what everyone paid and Kërko works out who owes whom.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udhëtime, darka, bashkëbanues. Shto çfarë ka paguar secili dhe Kërko llogarit kush i detyrohet kujt."
+          }
+        }
+      }
+    },
+    "Try a different search or clear the filters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provo një kërkim tjetër ose pastro filtrat."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provo përsëri"
+          }
+        }
+      }
+    },
+    "Unblock": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zhblloko"
+          }
+        }
+      }
+    },
+    "Use a password with at least 8 characters.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përdor një fjalëkalim me të paktën 8 karaktere."
+          }
+        }
+      }
+    },
+    "Valid until": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E vlefshme deri më"
+          }
+        }
+      }
+    },
+    "Verified": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E verifikuar"
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versioni"
+          }
+        }
+      }
+    },
+    "Waiting for %@…": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po pritet %@…"
+          }
+        }
+      }
+    },
+    "Waiting for confirmation": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pret konfirmim"
+          }
+        }
+      }
+    },
+    "We couldn't find that payment request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuk e gjetëm atë kërkesë pagese."
+          }
+        }
+      }
+    },
+    "Weekend in Prizren": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "Welcome back": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mirë se u ktheve"
+          }
+        }
+      }
+    },
+    "What is it for?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Për çfarë është?"
+          }
+        }
+      }
+    },
+    "What was it for?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Për çfarë ishte?"
+          }
+        }
+      }
+    },
+    "What we collect": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çfarë mbledhim"
+          }
+        }
+      }
+    },
+    "What we never collect": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çfarë nuk mbledhim kurrë"
+          }
+        }
+      }
+    },
+    "Where it is stored": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ku ruhet"
+          }
+        }
+      }
+    },
+    "Who can see what": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kush çfarë mund të shohë"
+          }
+        }
+      }
+    },
+    "Who owes you money today?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kush të detyrohet sot?"
+          }
+        }
+      }
+    },
+    "Who paid?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kush pagoi?"
+          }
+        }
+      }
+    },
+    "Who? (names separated by commas)": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kush? (emra të ndarë me presje)"
+          }
+        }
+      }
+    },
+    "Why are you reporting this?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pse po e raporton këtë?"
+          }
+        }
+      }
+    },
+    "You blocked this requester. You can unblock them in Profile to pay this request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E ke bllokuar këtë kërkues. Mund ta zhbllokosh te Profili për ta paguar këtë kërkesë."
+          }
+        }
+      }
+    },
+    "You can ask up to %lld people at once.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mund të kërkosh nga deri në %lld persona njëkohësisht."
+          }
+        }
+      }
+    },
+    "You can change your name, choose your language, block requesters, and delete your account. Payment records that other people may need stay, without a link to a profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mund ta ndryshosh emrin, të zgjedhësh gjuhën, të bllokosh kërkues dhe ta fshish llogarinë. Regjistrat e pagesave që mund t'u duhen të tjerëve mbeten, pa lidhje me një profil."
+          }
+        }
+      }
+    },
+    "You can only record payments you made or received.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mund të regjistrosh vetëm pagesa që ke bërë ose marrë."
+          }
+        }
+      }
+    },
+    "You can't change this payment.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuk mund ta ndryshosh këtë pagesë."
+          }
+        }
+      }
+    },
+    "You haven't blocked anyone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuk ke bllokuar askënd."
+          }
+        }
+      }
+    },
+    "You owe": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ke për të paguar"
+          }
+        }
+      }
+    },
+    "You owe %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ke për të paguar %@"
+          }
+        }
+      }
+    },
+    "You won't be able to pay requests from them on this device. You can unblock them in Profile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuk do të mund të paguash kërkesat e tyre në këtë pajisje. Mund ta zhbllokosh te Profili."
+          }
+        }
+      }
+    },
+    "You'll approve the payment in your own bank. Kërko never asks for your bank password, PIN or codes. Only pay people you know.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagesën do ta aprovosh në bankën tënde. Kërko nuk kërkon kurrë fjalëkalimin, PIN-in ose kodet e bankës. Paguaj vetëm persona që i njeh."
+          }
+        }
+      }
+    },
+    "You're all settled": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gjithçka është shlyer"
+          }
+        }
+      }
+    },
+    "You're owed": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duhet të marrësh"
+          }
+        }
+      }
+    },
+    "You're owed %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duhet të marrësh %@"
+          }
+        }
+      }
+    },
+    "You're recording it on their behalf.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po e regjistron në emër të tyre."
+          }
+        }
+      }
+    },
+    "Your choices": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgjedhjet e tua"
+          }
+        }
+      }
+    },
+    "Your first request takes about ten seconds.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesa e parë të merr rreth dhjetë sekonda."
+          }
+        }
+      }
+    },
+    "Your name": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emri yt"
+          }
+        }
+      }
+    },
+    "Your name, email and a protected form of your password. The payment requests, groups, expenses and payments you create, and a history of what happened to them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emrin, emailin dhe një formë të mbrojtur të fjalëkalimit tënd. Kërkesat e pagesës, grupet, shpenzimet dhe pagesat që krijon, dhe një histori të asaj që ndodhi me to."
+          }
+        }
+      }
+    },
+    "Your profile is deleted and your name is removed from your groups. Open requests are cancelled. Payment records that other people may need stay, without a link to a profile. You can't delete your account while a payment is in progress or while you owe or are owed money in a group.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profili yt fshihet dhe emri yt largohet nga grupet. Kërkesat e hapura anulohen. Regjistrat e pagesave që mund t'u duhen të tjerëve mbeten, pa lidhje me një profil. Nuk mund ta fshish llogarinë ndërkohë që një pagesë është në proces ose ndërkohë që ke borxh ose duhet të marrësh para në një grup."
+          }
+        }
+      }
+    },
+    "https://…/g/…": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "https://…/r/…": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "name@example.com": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "owed %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "për të marrë %@"
+          }
+        }
+      }
+    },
+    "owes %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "për të paguar %@"
+          }
+        }
+      }
+    },
+    "settled": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "shlyer"
+          }
+        }
+      }
+    },
+    "there": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ti"
+          }
+        }
+      }
+    },
+    "€": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,29 @@
+%%{init: {'theme':'neutral','sequence':{'mirrorActors':false,'wrap':true,'width':170}}}%%
+sequenceDiagram
+    autonumber
+    actor K as Kërkuesi
+    participant B as Backend-i i Kërko-s
+    actor P as Paguesi (shfletuesi)
+    participant O as PISP / ofruesi teknik
+    participant A as Banka e paguesit (ASPSP)
+    participant T as TIPS-K (shlyerja)
+
+    K->>B: Krijon kërkesën (shuma, përshkrimi, afati)
+    B-->>K: Link publik dhe kod QR (token i rastësishëm 192-bit)
+    K->>P: Ndan linkun (WhatsApp, Viber, SMS)
+    P->>B: Hap linkun
+    B-->>P: Faqja: përfituesi, shuma, referenca, bankat e integruara
+    P->>B: Zgjedh bankën (me çelës idempotence)
+    B->>O: Krijon inicim pagese (idempotent)
+    O-->>B: Referenca e inicimit dhe adresa e autorizimit
+    B-->>P: Ridrejton te banka
+    P->>A: Autentikim i fortë (SCA) dhe autorizim
+    Note over P,A: Kërko nuk sheh fjalëkalimin, PIN-in ose OTP-në
+    A->>T: Urdhër transferi (nëse banka është pjesëmarrëse)
+    T-->>A: Shlyerje
+    A-->>O: Statusi i pagesës
+    O->>B: Njoftim i nënshkruar (webhook)
+    Note over B,O: Backend-i verifikon nënshkrimin, kohën, ID-në e ngjarjes,<br/>shumën, monedhën dhe përfituesin
+    B-->>K: Statusi PAGUAR (vetëm pas verifikimit)
+    B-->>P: Faqja e rezultatit (statusi vjen nga serveri)
+    Note over P,B: Ridrejtimi i shfletuesit te faqja "sukses" nuk është provë pagese

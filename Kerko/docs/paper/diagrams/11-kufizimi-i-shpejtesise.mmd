@@ -1,0 +1,6 @@
+%%{init: {'theme':'neutral','flowchart':{'htmlLabels':true,'curve':'basis','wrappingWidth':420,'nodeSpacing':50,'rankSpacing':45}}}%%
+flowchart TB
+    A["Kërkesë hyrëse (çelësi: IP dhe tokeni i kërkesës)"] --> B["Rimbush kovën:<br/>tokenë = min(kapaciteti, tokenë + (koha tani − koha e fundit) × norma)"]
+    B --> C{{"tokenë ≥ 1 ?"}}
+    C -- "Po" --> D["tokenë = tokenë − 1<br/>përpuno kërkesën"]
+    C -- "Jo" --> E["Refuzo me 429 dhe Retry-After<br/>dhe regjistro për alarm"]

@@ -1,0 +1,12 @@
+%%{init: {'theme':'neutral','flowchart':{'htmlLabels':true,'curve':'basis','wrappingWidth':380,'nodeSpacing':40,'rankSpacing':42}}}%%
+flowchart TB
+    A["1. Hyrja: shpenzimet e regjistruara dhe pagesat e konfirmuara"] --> B["2. Bilanci neto për çdo anëtar:<br/>paguar − pjesa + dërguar − marrë"]
+    B --> C{{"3. Shuma e bilanceve = 0 ?"}}
+    C -- "Jo" --> X["Alarm: gabim i të dhënave,<br/>nuk jepen sugjerime"]
+    C -- "Po" --> D["4. Mbahen vetëm anëtarët me bilanc ≠ 0<br/>(m anëtarë)"]
+    D --> E{{"5. m ≤ 12 ?"}}
+    E -- "Po" --> F["6a. Programim dinamik mbi nënbashkësi:<br/>k = numri maksimal i grupeve me shumë zero"]
+    E -- "Jo" --> G["6b. Një grup i vetëm (k = 1)"]
+    F --> H["7. Në çdo grup: debitori më i madh<br/>paguan kreditorin më të madh"]
+    G --> H
+    H --> I["8. Dalja: m − k transferta (optimale kur m ≤ 12),<br/>përndryshe më së shumti m − 1"]

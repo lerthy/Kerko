@@ -1,0 +1,13 @@
+%%{init: {'theme':'neutral','flowchart':{'htmlLabels':true,'curve':'basis','wrappingWidth':380,'nodeSpacing':45,'rankSpacing':42}}}%%
+flowchart TB
+    P["Propozim i një rregulle ose modeli rreziku"] --> Q1{{"Përdor atribut të mbrojtur ose zëvendësues?<br/>(emri, gjuha, shkrimi, vendndodhja, pajisja, mosha)"}}
+    Q1 -- "Po" --> R["Refuzo ose ridizajno<br/>me tregues sjelljeje<br/>(kthehu te propozimi)"]
+    Q1 -- "Jo" --> Q2{{"Çdo vendim ka shpjegim<br/>të kuptueshëm?"}}
+    Q2 -- "Jo" --> R
+    Q2 -- "Po" --> T["Testim: normat e gabimit (të rreme pozitive<br/>dhe negative) sipas grupeve, ku është e ligjshme"]
+    T --> Q3{{"Diferencë e papranueshme midis grupeve?"}}
+    Q3 -- "Po" --> R
+    Q3 -- "Jo" --> PL["Pilot me monitorim:<br/>shqyrtim njerëzor dhe e drejta e apelit"]
+    PL --> Q4{{"Rishikim periodik: shfaqen diferenca?"}}
+    Q4 -- "Po" --> S["Ndalo, rregullo ose ritrajno<br/>dhe dokumento ndryshimin"]
+    Q4 -- "Jo" --> V["Vazhdo përdorimin me auditim të regjistruar"]

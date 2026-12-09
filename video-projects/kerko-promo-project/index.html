@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F5F7FA;font-family:'Outfit',sans-serif}
+.sc{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.teal{background:#1DA085;color:#fff}.light{background:#F5F7FA;color:#102F43}.navy{background:#102F43;color:#fff}
+.h{position:absolute;font-weight:800;letter-spacing:-.02em;line-height:.98}
+.p{position:absolute;font-weight:500;font-size:40px;line-height:1.3}
+.amb{color:#F59E0B}.dk{color:#102F43}
+.phone{position:absolute;background:#0b0b0b;border-radius:56px;padding:14px;box-shadow:0 40px 80px rgba(0,0,0,.28)}
+.phone img{display:block;width:100%;border-radius:44px}
+.card{position:absolute;background:#fff;color:#102F43;border-radius:32px;padding:44px 52px;box-shadow:0 30px 60px rgba(0,0,0,.2);width:640px}
+.card .r{display:flex;justify-content:space-between;font-size:44px;font-weight:600;padding:14px 0}
+.card .m{color:#5b6b78;font-weight:500}
+.ov{overflow:hidden;position:absolute}
+.ov>div{position:relative}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="37" data-width="1920" data-height="1080">
+
+<!-- 1 dinner -->
+<div class="sc teal" id="s1" data-t0="0" data-dur="3.6" style="visibility:hidden"><div class="amb-b" style="position:absolute;left:521px;top:-15px;width:240px;height:240px;border-radius:50%;background:#3DD6AE;opacity:.15"></div><div class="amb-b" style="position:absolute;left:880px;top:38px;width:281px;height:281px;border-radius:50%;background:#3DD6AE;opacity:.15"></div><div class="amb-b" style="position:absolute;left:36px;top:-100px;width:203px;height:203px;border-radius:50%;background:#3DD6AE;opacity:.15"></div>
+  <div class="h" style="left:110px;top:250px;font-size:190px;width:1000px"><span id="a1">You paid<br>for dinner.</span></div>
+  <div class="h dk" id="a2" style="left:110px;top:660px;font-size:190px">Again.</div>
+  <div class="card" id="a3" style="right:120px;top:300px">
+    <div class="r"><span>Dinner</span><span>€25,00</span></div>
+    <div class="r m"><span>Dren</span><span>hasn't paid</span></div>
+  </div>
+</div>
+
+<!-- 2 ask -->
+<div class="sc light" id="s2" data-t0="3.6" data-dur="4.4" style="visibility:hidden"><div class="amb-b" style="position:absolute;left:1025px;top:176px;width:282px;height:282px;border-radius:50%;background:#1DA085;opacity:.15"></div><div class="amb-b" style="position:absolute;left:354px;top:412px;width:195px;height:195px;border-radius:50%;background:#1DA085;opacity:.15"></div><div class="amb-b" style="position:absolute;left:637px;top:163px;width:317px;height:317px;border-radius:50%;background:#1DA085;opacity:.15"></div>
+  <div class="h" id="b1" style="left:110px;top:230px;font-size:150px;width:900px">Asking is the <span style="color:#B26A00">awkward</span> part.</div>
+  <div class="p" id="b2" style="left:110px;top:740px;width:760px">Type an amount. Tap create.</div>
+  <div class="phone" id="b3" style="left:1090px;top:90px;width:434px"><video id="v_b3" class="clip" src="assets/vid/ask.mp4" muted playsinline data-start="4.1" data-duration="3.9" data-track-index="2" style="display:block;width:100%;border-radius:44px"></video></div>
+</div>
+
+<!-- 3 link -->
+<div class="sc navy" id="s3" data-t0="8" data-dur="4.5" style="visibility:hidden"><div class="amb-b" style="position:absolute;left:1593px;top:-12px;width:224px;height:224px;border-radius:50%;background:#1DA085;opacity:.15"></div><div class="amb-b" style="position:absolute;left:339px;top:-94px;width:247px;height:247px;border-radius:50%;background:#1DA085;opacity:.15"></div><div class="amb-b" style="position:absolute;left:1539px;top:158px;width:246px;height:246px;border-radius:50%;background:#1DA085;opacity:.15"></div>
+  <div class="phone" id="c3" style="left:200px;top:90px;width:434px"><video id="v_c3" class="clip" src="assets/vid/created.mp4" muted playsinline data-start="8.1" data-duration="4.4" data-track-index="2" style="display:block;width:100%;border-radius:44px"></video></div>
+  <div class="h" id="c1" style="left:820px;top:260px;font-size:200px;width:1000px">One link.<br><span style="color:#3DD6AE">Or a QR.</span></div>
+  <div class="p" id="c2" style="left:820px;top:740px;width:800px">Share it in any chat. No app needed to pay.</div>
+</div>
+
+<!-- 4 bank -->
+<div class="sc light" id="s4" data-t0="12.5" data-dur="6.5" style="visibility:hidden"><div class="amb-b" style="position:absolute;left:237px;top:197px;width:229px;height:229px;border-radius:50%;background:#1DA085;opacity:.15"></div><div class="amb-b" style="position:absolute;left:1184px;top:768px;width:254px;height:254px;border-radius:50%;background:#1DA085;opacity:.15"></div><div class="amb-b" style="position:absolute;left:77px;top:745px;width:275px;height:275px;border-radius:50%;background:#1DA085;opacity:.15"></div>
+  <div class="h" id="d1" style="left:110px;top:150px;font-size:108px">Pick a bank.</div>
+  <div class="h" id="d2" style="left:110px;top:330px;font-size:108px">Approve.</div>
+  <div class="h" id="d3" style="left:110px;top:510px;font-size:108px"><span style="color:#1DA085">Done.</span></div>
+  <div class="phone" id="d4" style="left:740px;top:230px;width:340px"><video id="v_d4" class="clip" src="assets/vid/bank.mp4" muted playsinline data-start="12.8" data-duration="6.2" data-track-index="2" style="display:block;width:100%;border-radius:44px"></video></div>
+  <div class="phone" id="d5" style="left:1100px;top:230px;width:340px"><video id="v_d5" class="clip" src="assets/vid/mock.mp4" muted playsinline data-start="14.6" data-duration="4.4" data-track-index="2" style="display:block;width:100%;border-radius:44px"></video></div>
+  <div class="phone" id="d6" style="left:1460px;top:230px;width:340px"><video id="v_d6" class="clip" src="assets/vid/success1.mp4" muted playsinline data-start="16.3" data-duration="2.7" data-track-index="2" style="display:block;width:100%;border-radius:44px"></video></div>
+</div>
+
+<!-- 5 paid -->
+<div class="sc teal" id="s5" data-t0="19" data-dur="4.5" style="visibility:hidden"><div class="amb-b" style="position:absolute;left:1275px;top:277px;width:266px;height:266px;border-radius:50%;background:#3DD6AE;opacity:.15"></div><div class="amb-b" style="position:absolute;left:409px;top:62px;width:309px;height:309px;border-radius:50%;background:#3DD6AE;opacity:.15"></div><div class="amb-b" style="position:absolute;left:869px;top:166px;width:243px;height:243px;border-radius:50%;background:#3DD6AE;opacity:.15"></div>
+  <div class="h" id="e1" style="left:110px;top:230px;font-size:330px">Paid.</div>
+  <div class="p" id="e2" style="left:118px;top:640px;width:760px;font-size:44px">Confirmed by the provider, not by a screenshot.</div>
+  <div class="phone" id="e3" style="left:1050px;top:90px;width:434px"><video id="v_e3" class="clip" src="assets/vid/success2.mp4" muted playsinline data-start="19.3" data-duration="4.2" data-track-index="2" style="display:block;width:100%;border-radius:44px"></video></div>
+</div>
+
+<!-- 6 groups -->
+<div class="sc light" id="s6" data-t0="23.5" data-dur="5.5" style="visibility:hidden"><div class="amb-b" style="position:absolute;left:1575px;top:766px;width:202px;height:202px;border-radius:50%;background:#3DD6AE;opacity:.15"></div><div class="amb-b" style="position:absolute;left:1621px;top:187px;width:320px;height:320px;border-radius:50%;background:#3DD6AE;opacity:.15"></div><div class="amb-b" style="position:absolute;left:497px;top:466px;width:181px;height:181px;border-radius:50%;background:#3DD6AE;opacity:.15"></div>
+  <div class="h" id="f1" style="left:110px;top:200px;font-size:140px;width:900px">Trips and flatmates, <span style="color:#1DA085">sorted.</span></div>
+  <div class="p" id="f2" style="left:110px;top:720px;width:700px">Kërko works out who owes whom, in the fewest transfers.</div>
+  <div class="phone" id="f3" style="left:930px;top:130px;width:420px"><video id="v_f3" class="clip" src="assets/vid/grp.mp4" muted playsinline data-start="24" data-duration="5" data-track-index="2" style="display:block;width:100%;border-radius:44px"></video></div>
+  <div class="phone" id="f4" style="left:1390px;top:130px;width:420px"><video id="v_f4" class="clip" src="assets/vid/bal.mp4" muted playsinline data-start="24.5" data-duration="4.5" data-track-index="2" style="display:block;width:100%;border-radius:44px"></video></div>
+</div>
+
+<!-- 7 trust -->
+<div class="sc navy" id="s7" data-t0="29" data-dur="3.5" style="visibility:hidden"><div class="amb-b" style="position:absolute;left:1636px;top:663px;width:259px;height:259px;border-radius:50%;background:#1DA085;opacity:.15"></div><div class="amb-b" style="position:absolute;left:299px;top:303px;width:310px;height:310px;border-radius:50%;background:#1DA085;opacity:.15"></div><div class="amb-b" style="position:absolute;left:1126px;top:175px;width:288px;height:288px;border-radius:50%;background:#1DA085;opacity:.15"></div>
+  <div class="h" id="g1" style="left:110px;top:140px;font-size:150px">Signed webhooks.</div>
+  <div class="h" id="g2" style="left:110px;top:410px;font-size:150px">Row-level security.</div>
+  <div class="h" id="g3" style="left:110px;top:680px;font-size:150px">Money in whole <span class="amb">cents.</span></div>
+</div>
+
+<!-- 8 name -->
+<div class="sc teal" id="s8" data-t0="32.5" data-dur="4.5" style="visibility:hidden"><div class="amb-b" style="position:absolute;left:824px;top:45px;width:290px;height:290px;border-radius:50%;background:#3DD6AE;opacity:.15"></div><div class="amb-b" style="position:absolute;left:524px;top:145px;width:239px;height:239px;border-radius:50%;background:#3DD6AE;opacity:.15"></div><div class="amb-b" style="position:absolute;left:66px;top:-73px;width:191px;height:191px;border-radius:50%;background:#3DD6AE;opacity:.15"></div>
+  <div class="h" id="h1" style="left:110px;top:230px;font-size:340px">Kërko</div>
+  <div class="p" id="h2" style="left:118px;top:640px;font-size:70px;font-weight:700">Request money with one link.</div>
+  <div class="p" id="h3" style="left:118px;top:900px;font-size:34px">iOS app · Supabase backend · simulation build, no real money moves</div>
+</div>
+
+<div class="clip" id="wipe" data-layout-ignore data-start="0" data-duration="37" data-track-index="5" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:50;pointer-events:none">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080"><defs><filter id="goo" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="30"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 40 -17"/></filter></defs>
+<g id="gA" filter="url(#goo)" fill="#3DD6AE"></g><g id="gB" filter="url(#goo)" fill="#102F43"></g></svg></div>
+<audio id="ty0" class="clip" src="assets/sfx/typing.mp3" data-start="0.02" data-duration="0.88" data-volume="0.22" data-track-index="11"></audio>
+<audio id="ty1" class="clip" src="assets/sfx/typing.mp3" data-start="3.92" data-duration="1.10" data-volume="0.22" data-track-index="11"></audio>
+<audio id="ty2" class="clip" src="assets/sfx/typing.mp3" data-start="8.42" data-duration="0.79" data-volume="0.22" data-track-index="11"></audio>
+<audio id="ty3" class="clip" src="assets/sfx/typing.mp3" data-start="12.72" data-duration="0.52" data-volume="0.22" data-track-index="11"></audio>
+<audio id="ty6" class="clip" src="assets/sfx/typing.mp3" data-start="23.82" data-duration="1.19" data-volume="0.22" data-track-index="11"></audio>
+<audio id="ty7" class="clip" src="assets/sfx/typing.mp3" data-start="29.12" data-duration="0.70" data-volume="0.22" data-track-index="11"></audio>
+<audio id="ty8" class="clip" src="assets/sfx/typing.mp3" data-start="29.82" data-duration="0.65" data-volume="0.22" data-track-index="11"></audio>
+<audio id="ty9" class="clip" src="assets/sfx/typing.mp3" data-start="30.52" data-duration="0.88" data-volume="0.22" data-track-index="11"></audio>
+<audio id="ty10" class="clip" src="assets/sfx/typing.mp3" data-start="33.52" data-duration="1.24" data-volume="0.22" data-track-index="11"></audio>
+<audio id="chime" class="clip" src="assets/sfx/win1.mp3" data-start="19.55" data-duration="1.3" data-volume="0.8" data-track-index="12"></audio>
+<audio id="mus1" class="clip" src="assets/bgm/liquid.mp3" data-start="0" data-duration="30" data-volume="0.6" data-fade-in="0.6" data-track-index="13"></audio>
+<audio id="mus2" class="clip" src="assets/bgm/liquid.mp3" data-start="30" data-duration="7" data-media-start="15" data-volume="0.6" data-fade-out="2" data-track-index="13"></audio>
+</div>
+
+<script>
+const tl=gsap.timeline({paused:true});
+function wrap(el){
+ [...el.childNodes].forEach(n=>{
+  if(n.nodeType===3){
+   const f=document.createDocumentFragment();
+   n.textContent.split(/(\s+)/).forEach(w=>{
+    if(w===""||/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}
+    const ws=document.createElement("span");ws.style.cssText="display:inline-block;white-space:nowrap";
+    [...w].forEach(ch=>{const c=document.createElement("span");c.className="ch";c.style.display="inline-block";c.textContent=ch;ws.appendChild(c)});
+    f.appendChild(ws)});
+   n.replaceWith(f);
+  } else if(n.nodeType===1&&n.tagName!=="BR") wrap(n);
+ });
+}
+function chars(sel){const el=document.querySelector(sel);wrap(el);return el.querySelectorAll(".ch")}
+function typeIn(sel,t,per=.045){chars(sel).forEach((c,i)=>tl.fromTo(c,{opacity:0},{opacity:1,duration:.001},t+i*per))}
+function spring(sel,t,per=.07){chars(sel).forEach((c,i)=>tl.fromTo(c,{opacity:0,y:90,scaleY:1.5,scaleX:.7,transformOrigin:"50% 100%"},{opacity:1,y:0,scaleY:1,scaleX:1,duration:.55,ease:"back.out(2)"},t+i*per))}
+function up(sel,t,dy=40,d=.5){tl.fromTo(sel,{opacity:0,y:dy},{opacity:1,y:0,duration:d,ease:"back.out(1.3)"},t)}
+function pop(sel,t,dy=140){tl.fromTo(sel,{opacity:0,y:dy,scaleX:.9,scaleY:1.12},{opacity:1,y:0,scaleX:1,scaleY:1,duration:.75,ease:"back.out(1.5)"},t)}
+tl.set("#s1",{autoAlpha:1},0.0);tl.set("#s1",{autoAlpha:0},3.6);
+tl.set("#s2",{autoAlpha:1},3.6);tl.set("#s2",{autoAlpha:0},8.0);
+tl.set("#s3",{autoAlpha:1},8.0);tl.set("#s3",{autoAlpha:0},12.5);
+tl.set("#s4",{autoAlpha:1},12.5);tl.set("#s4",{autoAlpha:0},19.0);
+tl.set("#s5",{autoAlpha:1},19.0);tl.set("#s5",{autoAlpha:0},23.5);
+tl.set("#s6",{autoAlpha:1},23.5);tl.set("#s6",{autoAlpha:0},29.0);
+tl.set("#s7",{autoAlpha:1},29.0);tl.set("#s7",{autoAlpha:0},32.5);
+tl.set("#s8",{autoAlpha:1},32.5);tl.set("#s8",{autoAlpha:0},37.0);
+// s1
+typeIn("#a1",0);spring("#a2",1.25,.08);pop("#a3",.9,100);
+// s2
+typeIn("#b1",3.9);pop("#b3",4.1,200);up("#b2",5.5);
+// s3
+pop("#c3",8.1,200);typeIn("#c1",8.4);up("#c2",9.7);
+// s4
+typeIn("#d1",12.7);pop("#d4",12.8,240);
+typeIn("#d2",14.5);pop("#d5",14.6,240);
+typeIn("#d3",16.2);pop("#d6",16.3,240);
+// s5
+spring("#e1",19.1,.1);pop("#e3",19.3,200);up("#e2",20.4);
+// s6
+typeIn("#f1",23.8);pop("#f3",24,220);pop("#f4",24.5,220);up("#f2",25.7);
+// s7
+typeIn("#g1",29.1);typeIn("#g2",29.8);typeIn("#g3",30.5);
+// s8
+spring("#h1",32.6,.09);typeIn("#h2",33.5,.035);up("#h3",34.1,20);
+// never-stopping motion: slow push on every phone after it lands, drifting blobs
+[["#b3",4.9,3.1],["#c3",8.9,3.6],["#d4",13.5,5.5],["#d5",15.3,3.7],["#d6",17,2],["#e3",20,3.5],["#f3",24.8,4.2],["#f4",25.3,3.7]].forEach(([s,t,d])=>tl.fromTo(s,{scale:1},{scale:1.045,duration:d,ease:"none"},t));
+document.querySelectorAll(".amb-b").forEach((b,i)=>{
+ const sc=b.parentElement,st=parseFloat(sc.dataset.t0),du=parseFloat(sc.dataset.dur);
+ const a=(i%2?1:-1)*(80+(i%3)*40);
+ tl.fromTo(b,{x:0,y:0},{x:a,y:-a*.6,duration:du,ease:"none"},st);
+});
+// liquid wipes
+const NS="http://www.w3.org/2000/svg";
+const xs=[0,480,960,1440,1920],ys=[100,540,980];
+const cuts=[3.6,8,12.5,19,23.5,29,32.5];
+["gA","gB"].forEach((g,li)=>{xs.forEach(x=>ys.forEach(y=>{
+ const c=document.createElementNS(NS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",0);
+ document.getElementById(g).appendChild(c);
+ const dl=(x/1920)*.22+(1-y/1080)*.12+li*.12;
+ cuts.forEach(T=>{
+  tl.fromTo(c,{attr:{r:0}},{attr:{r:560},duration:.5,ease:"power2.in"},T-.62+dl);
+  tl.to(c,{attr:{r:0},duration:.55,ease:"power2.out"},T+.04+dl*.8+(1-li)*.1);
+ });
+}));});
+window.__timelines={main:tl};
+</script>
+</body>
+</html>

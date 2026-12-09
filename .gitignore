@@ -1,0 +1,8 @@
+# rendered videos (source projects stay tracked)
+*.mp4
+*.mov
+
+# Office lock files / macOS
+~$*
+.DS_Store
+node_modules/

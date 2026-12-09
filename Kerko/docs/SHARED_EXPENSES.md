@@ -1,0 +1,91 @@
+# Shared expenses, groups and settlements
+
+Status: implemented in the **local backend** (the app's offline "trusted layer"); **not yet on Supabase**.
+
+## Trust boundary
+
+All money and permission rules live in `Domain/GroupEngine.swift` (+ `Splitting.swift`, `SettlementEngine.swift`).
+Views only display results and send intents. `LocalBackend` applies each mutation to a copy of the ledger and commits
+only if it passes validation, so a rejected request leaves no trace (tested). The Supabase twin of these rules
+(SQL tables + RLS + SECURITY DEFINER functions, like the payment functions) is the next backend task; until then the
+app's Supabase mode shows "Groups aren't available on Supabase yet".
+
+## Money
+
+Integer cents everywhere; percentages are basis points (10 000 = 100%). No floating point in any financial path.
+
+- **Equal:** `total / n` each, the remainder cents handed out one by one; the starting person rotates per expense
+  (derived from the expense id) so rounding doesn't always favour the same person.
+- **Amounts:** must add up exactly to the total (zero = excluded).
+- **Percent:** largest-remainder method; percentages must total exactly 100.00%.
+- Excluding someone = not selecting them. Invariant (tested with ~500 random cases): `sum(shares) == total`, and
+  equal/percent shares are within one cent of the exact value.
+
+## Balances
+
+`net = paid − share + settlements sent − settlements received` (confirmed settlements only; pending/rejected/cancelled
+change nothing). Nets always sum to 0 (property-tested). Positive means others owe you.
+
+Worked example (spec): Alex pays €60, John €30, Sara €0, each share €30 → Alex +€30, John €0, Sara −€30 → one
+transfer: Sara pays Alex €30.
+
+## Minimising transfers
+
+Settling with the fewest payments is NP-hard in general. Approach: partition the people with non-zero balances into the
+maximum number of disjoint groups that each sum to zero; a group of k people needs k − 1 transfers.
+- ≤ 12 people: **exact** (bitmask DP over subsets, O(2ⁿ·n)).
+- more: deterministic greedy (largest creditor ↔ largest debtor), at most n − 1 transfers.
+Tests verify every suggestion set zeroes all balances, never exceeds n − 1 transfers, and beats naive greedy where
+independent sub-groups exist (e.g. {+5, −3, −2} and {+4, −4} → 3 transfers, not 4).
+
+## Settlements are not payments
+
+A settlement is a **record by people** that money changed hands outside Kërko (cash, bank app). Flow: the payer taps
+"I paid" → *pending* → the receiver confirms (or rejects); the receiver can also record "I received it" (confirmed at
+once); admins can confirm for guests who have no account. The UI says plainly that Kërko doesn't move or verify this
+money. The server checks amounts against current balances (including other pending payments, so two pending payments
+can't overpay). Nothing here claims a bank transfer happened. To collect real, verified money, use a payment request
+(same verified-webhook flow as before); linking a settlement to a payment request is a future step.
+
+## Permissions
+
+| Action | Owner | Admin | Member |
+|---|---|---|---|
+| Add expenses, record own payments | ✓ | ✓ | ✓ |
+| Delete expense | any | any | own only |
+| Add guest by name, remove others | ✓ | ✓ (not admins) | – |
+| Promote/demote admins, archive | ✓ | – | – |
+| Leave group | – (archive instead) | ✓ | ✓ |
+
+Members can only leave/be removed with a zero balance and no pending settlements. Removed members stay in the ledger
+(soft removal) so history stays correct. Archived groups are read-only and their invite link stops working.
+
+## Not built yet (and why)
+
+| Item | State |
+|---|---|
+| Supabase tables/RLS/functions + client for groups | Next. Mirror `GroupEngine` in SQL; add SQL tests like `payment_flow.test.sql`. |
+| Editing an expense | Delete and re-add for now (soft delete keeps the audit trail). |
+| Push notifications and per-event preferences | Needs the paid Apple Developer Program (APNs). In-app: group events appear in **Activity**. |
+| Multi-recipient payment requests ("request €10 from five people") | One request per person today. Plan: a `request_batches` parent with N child requests, each with its own link/status. |
+| Claiming a guest by a later signup | Not built; guests stay name-only. |
+| Refunds | No provider support in the mock; state exists (`refunded`) but no flow. |
+| QR scanner verified on a device | Written with AVFoundation, iOS only; **untested at runtime** (no camera in this environment). Scanned text is validated before anything happens. |
+
+## Rewards / cashback (evaluation, not implemented)
+
+Feasible as an isolated module, **only** when a funding source and legal basis exist. Do not ship UI that implies
+cashback before then. Suggested shape when the time comes:
+- Tables `reward_campaigns` (rules, budget, window), `reward_eligibility`, `reward_ledger` (append-only entries, status
+  pending/earned/paid/revoked), all server-written; clients read their own rows under RLS.
+- Trigger rewards only from **verified** `succeeded` payment events (never from clicks or redirects), with idempotency
+  keyed by `(campaign, payment_attempt)`.
+- Funding/payout must be handled by a licensed partner; a cashback balance Kërko holds could count as stored value
+  (blueprint: no wallet). Needs legal review first.
+
+## Business / merchant (evaluation, not implemented)
+
+The payment-request pipeline already covers the core: unique links, verified status, references. Missing pieces:
+business profiles (`merchant_accounts`, in the blueprint but not built), invoice/reference fields on requests,
+team roles (reuse the group role model), CSV export, a dashboard, and refunds (only if the PISP contract supports
+returns). Recommended order: merchant profile → invoice reference + export → team roles → dashboard.

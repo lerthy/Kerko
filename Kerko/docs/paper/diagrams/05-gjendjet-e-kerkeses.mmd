@@ -1,0 +1,16 @@
+%%{init: {'theme':'neutral','flowchart':{'htmlLabels':true,'curve':'basis','wrappingWidth':330,'nodeSpacing':45,'rankSpacing':55}}}%%
+flowchart TB
+    START(("●")) -- "krijohet kërkesa" --> created
+    subgraph OPEN["Gjendje të hapura: pranojnë pagesë ose anulim"]
+        direction LR
+        created["created"] -- "paguesi zgjedh bankën" --> awaiting_payer["awaiting_payer"]
+        awaiting_payer -- "banka refuzon" --> failed["failed"]
+        failed -- "riprovim i paguesit" --> awaiting_payer
+    end
+    awaiting_payer -- "banka pa vendim final" --> pending["pending<br/>nuk anulohet dhe nuk skadon"]
+    awaiting_payer -- "njoftim i verifikuar" --> succeeded["succeeded"]
+    pending -- "njoftim i verifikuar" --> succeeded
+    pending -- "njoftim i verifikuar" --> failed
+    succeeded -- "kthim, nëse mbështetet" --> refunded(["refunded"])
+    OPEN -- "kërkuesi anulon" --> cancelled(["cancelled"])
+    OPEN -- "kalon afati" --> expired(["expired"])

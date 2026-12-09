@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Merged with the generated Info.plist. Lets kerko://pay/<token> open the payer checkout. -->
+	<key>NSCameraUsageDescription</key>
+	<string>Kërko uses the camera only to scan QR codes for payment requests and group invites. Nothing is recorded.</string>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchMark</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.kerko.Kerko.paylink</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>kerko</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Copy to Kerko/SupabaseConfig.plist (git-ignored) and fill in. PUBLIC values only: the anon key is safe to ship
+	     because Row Level Security protects the data. NEVER put the service-role key here. -->
+	<key>SUPABASE_URL</key>
+	<string>https://YOUR-PROJECT-REF.supabase.co</string>
+	<key>SUPABASE_ANON_KEY</key>
+	<string>YOUR-ANON-PUBLIC-KEY</string>
+	<key>KERKO_PUBLIC_BASE_URL</key>
+	<string>https://pay.kerko.example</string>
+</dict>
+</plist>
