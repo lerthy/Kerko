@@ -280,6 +280,17 @@ struct ExpenseRow: View {
     let expense: GroupExpense
     let detail: GroupDetail
 
+    /// What this expense means for me, so "who owes whom" is visible without opening the Balances tab.
+    private var myPart: (text: String, color: Color)? {
+        let me = detail.myMemberID
+        let share = expense.shares[me] ?? 0
+        if expense.paidBy == me {
+            let lent = expense.total.minorUnits - share
+            return lent > 0 ? (loc("You lent \(Money(minorUnits: lent).formatted)"), KColor.success) : nil
+        }
+        return share > 0 ? (loc("You owe \(Money(minorUnits: share).formatted)"), KColor.danger) : (loc("Not in this one"), KColor.textSecondary)
+    }
+
     var body: some View {
         HStack(spacing: KSpacing.m) {
             CategoryIcon(category: expense.category)
@@ -295,6 +306,7 @@ struct ExpenseRow: View {
             VStack(alignment: .trailing, spacing: 2) {
                 Text(expense.total.formatted).font(.kAmount(.headline)).foregroundStyle(KColor.textPrimary)
                 Text(expense.date.kDayMonth()).font(.kCaption).foregroundStyle(KColor.textSecondary)
+                if let mine = myPart { Text(verbatim: mine.text).font(.kCaption.weight(.semibold)).foregroundStyle(mine.color) }
             }
         }
         .padding(.vertical, KSpacing.s)

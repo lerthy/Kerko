@@ -5465,6 +5465,28 @@
           }
         }
       }
+    },
+    "You lent %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ke huazuar %@"
+          }
+        }
+      }
+    },
+    "Not in this one": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuk je në këtë"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
