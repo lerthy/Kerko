@@ -29,7 +29,7 @@ struct RootView: View {
             await session.restore()
         }
         .onChange(of: session.state) { _, new in
-            if new == .signedOut { requests.reset(); groups.reset() }
+            if new == .signedOut { requests.reset(); groups.reset(); router.selectedTab = .home }
         }
         .kFullScreenCover(item: $router.checkout) { target in
             CheckoutFlowView(token: target.token)
