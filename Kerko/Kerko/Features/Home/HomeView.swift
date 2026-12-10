@@ -9,40 +9,26 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             KScreen {
+                KHeroStrip()
                 ScrollView {
                     VStack(alignment: .leading, spacing: KSpacing.xl) {
-                        header
-                        newRequestCard
-                        summary
-                        sharedExpenses
-                        recentSection
+                        hero.kAppear(0)
+                        VStack(alignment: .leading, spacing: KSpacing.xl) {
+                            paidToday.kAppear(1)
+                            sharedExpenses.kAppear(2)
+                            recentSection.kAppear(3)
+                        }
+                        .padding(.horizontal, KSpacing.screenMargin)
+                        .padding(.bottom, KSpacing.xl)
                     }
-                    .padding(.horizontal, KSpacing.screenMargin)
-                    .padding(.vertical, KSpacing.l)
                 }
                 .refreshable { await requests.refresh() }
             }
-            .navigationTitle("Kërko")
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { router.showingPayLinkEntry = true } label: {
-                        Label("Pay a link", systemImage: "link.badge.plus")
-                    }
-                }
-            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .navigationDestination(for: UUID.self) { RequestDetailView(requestID: $0) }
             .task { await requests.refresh(); await groups.refresh() }
-        }
-    }
-
-    private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: KSpacing.xs) {
-                Text("Hello, \(firstName)").font(.kLargeTitle).foregroundStyle(KColor.textPrimary)
-                Text("Who owes you money today?").font(.kBody).foregroundStyle(KColor.textSecondary)
-            }
-            Spacer()
-            Avatar(name: session.user?.displayName ?? "", size: 44)
         }
     }
 
@@ -50,44 +36,69 @@ struct HomeView: View {
         session.user?.displayName.split(separator: " ").first.map(String.init) ?? loc("there")
     }
 
-    /// The single primary action of the app.
-    private var newRequestCard: some View {
-        Button { router.showingCreate = true } label: {
-            HStack(spacing: KSpacing.m) {
-                Image(systemName: "plus")
-                    .font(.system(size: 20, weight: .semibold))
-                    .frame(width: 44, height: 44)
-                    .background(.white.opacity(0.18), in: Circle())
+    private let navy = Color(red: 0x0B / 255, green: 0x22 / 255, blue: 0x33 / 255)
+    private let navyLift = Color(red: 0x14 / 255, green: 0x3E / 255, blue: 0x58 / 255)
+    private let mint = Color(red: 0x5C / 255, green: 0xD6 / 255, blue: 0xB8 / 255)
+
+    /// Dark brand header: greeting, what is outstanding right now, and the two things you do most.
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: KSpacing.l) {
+            HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("New payment request").font(.kHeadline)
-                    Text("Create a link and share it in seconds").font(.kCallout).opacity(0.85)
+                    Text("Hello, \(firstName)").font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(.white)
+                    Text("Who owes you money today?").font(.kCallout).foregroundStyle(.white.opacity(0.7))
                 }
                 Spacer()
-                Image(systemName: "arrow.right").font(.system(size: 16, weight: .semibold))
+                Text(verbatim: initials).font(.system(.subheadline, design: .rounded, weight: .bold)).foregroundStyle(navy)
+                    .frame(width: 44, height: 44).background(mint, in: Circle())
+                    .accessibilityHidden(true)
             }
-            .foregroundStyle(KColor.textOnAccent)
-            .padding(KSpacing.l)
-            .frame(maxWidth: .infinity)
-            .background(KColor.accent, in: RoundedRectangle(cornerRadius: KRadius.card, style: .continuous))
+            VStack(alignment: .leading, spacing: 4) {
+                Label("Outstanding", systemImage: "clock").font(.kCaption).foregroundStyle(.white.opacity(0.7))
+                Text(requests.outstandingTotal.formatted).font(.kAmount(.largeTitle)).foregroundStyle(.white).minimumScaleFactor(0.6).lineLimit(1)
+                    .contentTransition(.numericText()).animation(.snappy, value: requests.outstandingTotal.minorUnits)
+                Text("\(requests.outstanding.count) open").font(.kCaption).foregroundStyle(mint)
+            }
+            .accessibilityElement(children: .combine)
+            HStack(spacing: KSpacing.m) {
+                Button { router.showingCreate = true } label: {
+                    Label("New request", systemImage: "plus").font(.system(.headline, design: .rounded, weight: .semibold))
+                        .foregroundStyle(navy).frame(maxWidth: .infinity, minHeight: 52).background(.white, in: Capsule())
+                }
+                .accessibilityHint("Opens the form to create a payment request")
+                Button { router.showingPayLinkEntry = true } label: {
+                    Label("Pay a link", systemImage: "link").font(.system(.headline, design: .rounded, weight: .semibold))
+                        .foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 52).background(.white.opacity(0.14), in: Capsule())
+                }
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityHint("Opens the form to create a payment request")
+        .padding(.horizontal, KSpacing.screenMargin)
+        .padding(.top, KSpacing.m).padding(.bottom, KSpacing.xl)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            ZStack(alignment: .topTrailing) {
+                LinearGradient(colors: [navyLift, navy], startPoint: .top, endPoint: .bottom)
+            }
+            .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 32, bottomTrailingRadius: 32, style: .continuous))
+            .ignoresSafeArea(edges: .top)
+        )
     }
 
-    private var summary: some View {
-        HStack(spacing: KSpacing.m) {
-            stat(title: "Outstanding", symbol: "clock", value: requests.outstandingTotal.formatted, caption: "\(requests.outstanding.count) open")
-            stat(title: "Paid today", symbol: "checkmark.circle", value: requests.paidToday().formatted, caption: "Verified")
-        }
+    private var initials: String {
+        let parts = (session.user?.displayName ?? "").split(separator: " ").prefix(2)
+        return parts.compactMap { $0.first.map(String.init) }.joined().uppercased()
     }
 
-    private func stat(title: LocalizedStringKey, symbol: String, value: String, caption: LocalizedStringKey) -> some View {
+    private var paidToday: some View {
         KCard {
-            VStack(alignment: .leading, spacing: KSpacing.xs) {
-                Label(title, systemImage: symbol)
-                    .font(.kCaption).foregroundStyle(KColor.textSecondary)
-                Text(value).font(.kAmount(.title2)).foregroundStyle(KColor.textPrimary).minimumScaleFactor(0.7).lineLimit(1)
-                Text(caption).font(.kCaption).foregroundStyle(KColor.textSecondary)
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Label("Paid today", systemImage: "checkmark.circle").font(.kCaption).foregroundStyle(KColor.textSecondary)
+                    Text(requests.paidToday().formatted).font(.kAmount(.title)).foregroundStyle(KColor.success).minimumScaleFactor(0.7).lineLimit(1)
+                }
+                Spacer()
+                Text("Verified").font(.kCaption.weight(.semibold)).foregroundStyle(KColor.success)
+                    .padding(.horizontal, 10).padding(.vertical, 4).background(KColor.successSoft, in: Capsule())
             }
         }
         .accessibilityElement(children: .combine)

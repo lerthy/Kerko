@@ -41,6 +41,11 @@ nonisolated struct PaymentLinkService: Sendable {
         baseURL.appendingPathComponent("g").appendingPathComponent(token)
     }
 
+    /// The read-only page for a person added by name.
+    func memberLink(forToken token: String) -> URL {
+        baseURL.appendingPathComponent("m").appendingPathComponent(token)
+    }
+
     /// What a link points at. Payment links use `/r/<token>`, group invites use `/g/<token>` or `kerko://join/<token>`.
     enum Target: Equatable { case payment(String), invite(String) }
 

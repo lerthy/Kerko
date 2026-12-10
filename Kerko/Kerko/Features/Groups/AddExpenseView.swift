@@ -5,6 +5,7 @@ final class AddExpenseViewModel {
     var amountText = ""
     var title = ""
     var note = ""
+    var receipt: Data?
     var category: ExpenseCategory = .general
     var paidBy: UUID
     var method: SplitMethod = .equal
@@ -89,6 +90,7 @@ final class AddExpenseViewModel {
     func draft() -> ExpenseDraft? {
         guard let total, canSave else { return nil }
         var draft = ExpenseDraft(title: title, note: note, category: category, total: total, paidBy: paidBy, method: method, date: date)
+        draft.receipt = receipt
         switch method {
         case .equal: draft.participants = Array(included)
         case .amounts, .percentages: draft.values = values.filter { included.contains($0.key) }
@@ -152,6 +154,7 @@ struct AddExpenseView: View {
                         splitSection
                         breakdown
                         KField(title: "Note (optional)") { TextField("Anything worth remembering", text: $model.note) }
+                        ReceiptPicker(jpeg: $model.receipt, existingPath: editing?.receiptPath)
                         Button(editing == nil ? "Add expense" : "Save changes") { Task { await save() } }
                             .buttonStyle(.kPrimary(loading: isSaving))
                             .disabled(!model.canSave || isSaving)
@@ -171,17 +174,20 @@ struct AddExpenseView: View {
     private var amount: some View {
         VStack(spacing: KSpacing.xs) {
             HStack(alignment: .firstTextBaseline, spacing: KSpacing.xs) {
-                Text("€").font(.kAmount(.title)).foregroundStyle(KColor.textSecondary)
-                TextField("0,00", text: $model.amountText)
+                Text("€").font(.kAmount(.title)).foregroundStyle(.white.opacity(0.7))
+                TextField("", text: $model.amountText, prompt: Text("0,00").foregroundStyle(.white.opacity(0.3)))
                     .font(.system(size: amountSize, weight: .bold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(.white).tint(KBrand.mint)
                     .textFieldStyle(.plain).kDecimalKeyboard().multilineTextAlignment(.center).fixedSize()
                     .focused($amountFocused).accessibilityLabel("Total amount in euros")
             }
             if let total = model.total, total.minorUnits > GroupLimits.maxExpense.minorUnits {
-                Text("Maximum is \(GroupLimits.maxExpense.formatted).").font(.kCaption).foregroundStyle(KColor.danger)
+                Text("Maximum is \(GroupLimits.maxExpense.formatted).").font(.kCaption).foregroundStyle(Color(red: 1, green: 0.62, blue: 0.64))
             }
         }
-        .frame(maxWidth: .infinity).padding(.top, KSpacing.m)
+        .frame(maxWidth: .infinity).padding(.vertical, KSpacing.xl)
+        .kNavyCard()
+        .kAppear(0)
     }
 
     private var categoryPicker: some View {

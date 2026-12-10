@@ -98,6 +98,9 @@ struct GroupDetailView: View {
             let m = GroupDetailViewModel(groupID: groupID, repository: environment.groups)
             model = m
             await m.load()
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-KERKO_OPEN_ADD_EXPENSE") { try? await Task.sleep(for: .seconds(1)); showingAdd = true }
+            #endif
         }
         .onDisappear { Task { await store.refresh() } }
     }
@@ -105,7 +108,7 @@ struct GroupDetailView: View {
     @ViewBuilder private func content(_ model: GroupDetailViewModel, _ detail: GroupDetail) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: KSpacing.l) {
-                header(detail)
+                header(detail).kAppear(0)
                 if let message = model.errorMessage { ErrorBanner(message: message) }
                 Picker("Section", selection: $tab) { ForEach(Tab.allCases) { Text($0.title).tag($0) } }
                     .pickerStyle(.segmented).labelsHidden()
@@ -175,27 +178,45 @@ struct GroupDetailView: View {
     // MARK: Header
 
     private func header(_ detail: GroupDetail) -> some View {
-        KCard {
-            VStack(alignment: .leading, spacing: KSpacing.m) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Total spent").font(.kCaption).foregroundStyle(KColor.textSecondary)
-                        Text(detail.totalSpent.formatted).font(.kAmount(.title)).foregroundStyle(KColor.textPrimary)
-                    }
-                    Spacer()
-                    if detail.group.isArchived {
-                        Label("Archived", systemImage: "archivebox").font(.kCaption).foregroundStyle(KColor.textSecondary)
-                    }
+        VStack(alignment: .leading, spacing: KSpacing.l) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Total spent").font(.kCaption).foregroundStyle(.white.opacity(0.7))
+                    Text(detail.totalSpent.formatted).font(.kAmount(.largeTitle)).foregroundStyle(.white)
+                        .contentTransition(.numericText()).animation(.snappy, value: detail.totalSpent.minorUnits)
                 }
-                Divider().overlay(KColor.separator)
-                HStack {
-                    Text(balanceSentence(detail.myNet)).font(.kHeadline)
-                        .foregroundStyle(detail.myNet > 0 ? KColor.success : detail.myNet < 0 ? KColor.danger : KColor.textPrimary)
-                    Spacer()
-                    Text("\(detail.activeMembers.count) people").font(.kCallout).foregroundStyle(KColor.textSecondary)
+                Spacer()
+                if detail.group.isArchived {
+                    Label("Archived", systemImage: "archivebox").font(.kCaption).foregroundStyle(.white.opacity(0.7))
+                }
+            }
+            HStack {
+                Text(balanceSentence(detail.myNet)).font(.kHeadline)
+                    .foregroundStyle(detail.myNet > 0 ? KBrand.mint : detail.myNet < 0 ? Color(red: 1, green: 0.62, blue: 0.64) : .white)
+                Spacer()
+                Text("\(detail.activeMembers.count) people").font(.kCallout).foregroundStyle(.white.opacity(0.7))
+            }
+            .padding(.horizontal, KSpacing.m).frame(minHeight: 44)
+            .background(.white.opacity(0.12), in: Capsule())
+            if detail.myNet != 0, !detail.group.isArchived {
+                // The way to act on the balance above: the Balances tab has the suggested payments and "I paid".
+                Button { withAnimation { tab = .balances } } label: {
+                    Text(detail.myNet < 0 ? "Settle up" : "See who owes you")
+                        .font(.system(.headline, design: .rounded, weight: .semibold)).foregroundStyle(KBrand.navy)
+                        .frame(maxWidth: .infinity, minHeight: 50).background(.white, in: Capsule())
                 }
             }
         }
+        .padding(KSpacing.l)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            ZStack(alignment: .topTrailing) {
+                LinearGradient(colors: [KBrand.navyLift, KBrand.navy], startPoint: .topLeading, endPoint: .bottomTrailing)
+                Circle().fill(KBrand.mint.opacity(0.2)).frame(width: 200).blur(radius: 55).offset(x: 60, y: -50)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        )
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Expenses
@@ -303,6 +324,7 @@ struct ExpenseRow: View {
                 if !expense.note.isEmpty { Text(expense.note).font(.kCaption).foregroundStyle(KColor.textSecondary).lineLimit(1) }
             }
             Spacer(minLength: KSpacing.s)
+            if let path = expense.receiptPath { ReceiptThumbnail(path: path, size: 36) }
             VStack(alignment: .trailing, spacing: 2) {
                 Text(expense.total.formatted).font(.kAmount(.headline)).foregroundStyle(KColor.textPrimary)
                 Text(expense.date.kDayMonth()).font(.kCaption).foregroundStyle(KColor.textSecondary)

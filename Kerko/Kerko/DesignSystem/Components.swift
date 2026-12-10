@@ -15,13 +15,13 @@ struct KButtonStyle: ButtonStyle {
         }
         .font(.kHeadline)
         .foregroundStyle(foreground)
-        .frame(maxWidth: .infinity, minHeight: 52)
+        .frame(maxWidth: .infinity, minHeight: 56)
         .padding(.horizontal, KSpacing.l)
-        .background(background, in: RoundedRectangle(cornerRadius: KRadius.control, style: .continuous))
+        .background(background, in: Capsule())
         .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.45)
         .scaleEffect(configuration.isPressed ? 0.985 : 1)
         .kAnimation(.easeOut(duration: 0.12), value: configuration.isPressed)
-        .contentShape(Rectangle())
+        .contentShape(Capsule())
     }
 
     private var foreground: Color {
@@ -59,7 +59,8 @@ struct KCard<Content: View>: View {
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(KColor.surface, in: RoundedRectangle(cornerRadius: KRadius.card, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: KRadius.card, style: .continuous).stroke(KColor.separator, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: KRadius.card, style: .continuous).stroke(KColor.separator.opacity(0.6), lineWidth: 1))
+            .shadow(color: Color(red: 0.06, green: 0.18, blue: 0.26).opacity(0.07), radius: 14, y: 6)
     }
 }
 
@@ -265,5 +266,90 @@ struct DetailRow: View {
             Text(value).font(.kCallout.weight(.medium)).foregroundStyle(KColor.textPrimary).multilineTextAlignment(.trailing)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Dark brand header
+
+enum KBrand {
+    static let navy = Color(red: 0x0B / 255, green: 0x22 / 255, blue: 0x33 / 255)
+    static let navyLift = Color(red: 0x14 / 255, green: 0x3E / 255, blue: 0x58 / 255)
+    static let mint = Color(red: 0x5C / 255, green: 0xD6 / 255, blue: 0xB8 / 255)
+}
+
+/// The navy block at the top of a main tab. Put a `KHeroStrip` behind the screen so the colour reaches the top edge.
+/// No glow here on purpose: the strip is a flat colour and a glow would leave a visible seam under the status bar.
+struct KHero<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .padding(.horizontal, KSpacing.screenMargin)
+            .padding(.top, KSpacing.m).padding(.bottom, KSpacing.xl)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                LinearGradient(colors: [KBrand.navyLift, KBrand.navy], startPoint: .top, endPoint: .bottom)
+                .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 32, bottomTrailingRadius: 32, style: .continuous))
+                .ignoresSafeArea(edges: .top)
+            )
+    }
+}
+
+/// Paints the status-bar strip above a scrolling `KHero` in the hero's top colour. Put it behind the screen content.
+struct KHeroStrip: View {
+    var body: some View { VStack { KBrand.navyLift.frame(height: 140); Spacer() }.ignoresSafeArea() }
+}
+
+extension View {
+    /// Navigation bar that sits invisibly over a `KHero`: white status bar, no title, no background.
+    func kHeroBar() -> some View {
+        self.navigationBarTitleDisplayMode(.inline)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbarBackground(.hidden, for: .navigationBar)
+    }
+}
+
+/// Round translucent icon button for use on a `KHero`.
+struct KHeroIconButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
+            .frame(width: 44, height: 44).background(.white.opacity(configuration.isPressed ? 0.28 : 0.16), in: Circle())
+    }
+}
+
+// MARK: - Motion
+
+/// Fades and lifts a section in when its tab or screen appears; replays each time you come back. Skipped under Reduce Motion.
+struct KAppear: ViewModifier {
+    var index = 0
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown || reduceMotion ? 1 : 0)
+            .offset(y: shown || reduceMotion ? 0 : 18)
+            .onAppear {
+                guard !shown else { return }
+                withAnimation(.spring(response: 0.55, dampingFraction: 0.86).delay(Double(index) * 0.07)) { shown = true }
+            }
+            .onDisappear { shown = false }
+    }
+}
+
+extension View {
+    func kAppear(_ index: Int = 0) -> some View { modifier(KAppear(index: index)) }
+}
+
+extension View {
+    /// Navy gradient card background with the mint glow, for the hero figure on a screen (amount, total).
+    func kNavyCard(radius: CGFloat = 28) -> some View {
+        background(
+            ZStack(alignment: .topTrailing) {
+                LinearGradient(colors: [KBrand.navyLift, KBrand.navy], startPoint: .topLeading, endPoint: .bottomTrailing)
+                Circle().fill(KBrand.mint.opacity(0.2)).frame(width: 200).blur(radius: 55).offset(x: 60, y: -50)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+        )
     }
 }

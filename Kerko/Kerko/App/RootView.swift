@@ -8,6 +8,9 @@ struct RootView: View {
     @Environment(AppRouter.self) private var router
     @Environment(LanguageStore.self) private var language
 
+    #if DEBUG
+    @State private var debugShare: PaymentRequest?
+    #endif
     var body: some View {
         @Bindable var router = router
         Group {
@@ -25,12 +28,25 @@ struct RootView: View {
         .task {
             #if DEBUG
             await UITestSupport.prepare(environment)
+            // Screenshot helpers: `-KERKO_TAB groups|activity|profile`, `-KERKO_OPEN_FIRST_GROUP`.
+            let args = ProcessInfo.processInfo.arguments
+            if let i = args.firstIndex(of: "-KERKO_TAB"), i + 1 < args.count {
+                switch args[i + 1] { case "groups": router.selectedTab = .groups; case "activity": router.selectedTab = .activity; case "profile": router.selectedTab = .profile; default: break }
+            }
+            if args.contains("-KERKO_OPEN_SHARE") { await requests.refresh(); try? await Task.sleep(for: .seconds(1)); debugShare = requests.items.first }
+            if args.contains("-KERKO_OPEN_CREATE") { try? await Task.sleep(for: .seconds(1)); router.showingCreate = true }
+            if args.contains("-KERKO_OPEN_FIRST_GROUP") {
+                await groups.refresh(); router.selectedTab = .groups; try? await Task.sleep(for: .seconds(1)); router.openGroupID = groups.summaries.first?.group.id
+            }
             #endif
             await session.restore()
         }
         .onChange(of: session.state) { _, new in
             if new == .signedOut { requests.reset(); groups.reset(); router.selectedTab = .home }
         }
+        #if DEBUG
+        .sheet(item: $debugShare) { r in NavigationStack { ShareRequestView(request: r, isJustCreated: true) } }
+        #endif
         .kFullScreenCover(item: $router.checkout) { target in
             CheckoutFlowView(token: target.token)
         }
@@ -53,6 +69,7 @@ struct MainTabView: View {
             ActivityView().tabItem { Label("Activity", systemImage: "clock.arrow.circlepath") }.tag(AppTab.activity)
             ProfileView().tabItem { Label("Profile", systemImage: "person.crop.circle") }.tag(AppTab.profile)
         }
+        .sensoryFeedback(.selection, trigger: router.selectedTab)
         .sheet(isPresented: $router.showingCreate) {
             CreateRequestFlow()
         }

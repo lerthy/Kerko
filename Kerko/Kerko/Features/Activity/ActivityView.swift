@@ -99,7 +99,20 @@ struct ActivityView: View {
     var body: some View {
         NavigationStack {
             KScreen {
+                KHeroStrip()
                 VStack(spacing: 0) {
+                    KHero {
+                        VStack(alignment: .leading, spacing: KSpacing.l) {
+                            Text("Activity").font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(.white)
+                            HStack(spacing: KSpacing.s) {
+                                Image(systemName: "magnifyingglass").foregroundStyle(.white.opacity(0.7))
+                                TextField("", text: $search, prompt: Text("Search requests and groups").foregroundStyle(.white.opacity(0.5)))
+                                    .foregroundStyle(.white).tint(KBrand.mint).submitLabel(.search)
+                            }
+                            .padding(.horizontal, KSpacing.l).frame(minHeight: 48)
+                            .background(.white.opacity(0.14), in: Capsule())
+                        }
+                    }
                     VStack(spacing: KSpacing.s) {
                         Picker("Show", selection: $kind) { ForEach(Kind.allCases) { Text($0.title).tag($0) } }.pickerStyle(.segmented).labelsHidden()
                         HStack {
@@ -133,8 +146,7 @@ struct ActivityView: View {
                     }
                 }
             }
-            .navigationTitle("Activity")
-            .searchable(text: $search, prompt: "Search requests and groups")
+            .kHeroBar()
             .navigationDestination(for: UUID.self) { RequestDetailView(requestID: $0) }
             .task { await requests.refresh(); await groups.refresh() }
         }

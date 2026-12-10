@@ -28,7 +28,7 @@ const lit = (v) => (typeof v === "number" ? String(v) : `'${String(v).replace(/'
 const handlers = {};
 let current;
 globalThis.Deno = { env: { get: (k) => process.env[k] }, serve: (h) => { current = h; } };
-for (const name of ["checkout-initiate", "provider-webhook", "mock-bank-decision"]) {
+for (const name of ["checkout-initiate", "provider-webhook", "mock-bank-decision", "receipt-url"]) {
   await import(path.join(REPO, "supabase/functions", name, "index.ts"));
   handlers[name] = current;
 }
@@ -39,6 +39,10 @@ globalThis.fetch = async (url, init = {}) => {
   if (url.startsWith(`${BASE}/functions/v1/`)) {
     const fn = url.slice(`${BASE}/functions/v1/`.length).split("/")[0];
     return handlers[fn](new Request(url, init));
+  }
+  if (url.startsWith(`${BASE}/storage/v1/object/sign/receipts/`)) {
+    assert.equal(init.headers.Authorization, "Bearer service-key");
+    return new Response(JSON.stringify({ signedURL: `/object/sign/receipts/${url.split("/receipts/")[1]}?token=t` }), { status: 200 });
   }
   if (!url.startsWith(`${BASE}/rest/v1/`)) return realFetch(url, init);
   assert.equal(init.headers.Authorization, "Bearer service-key");
@@ -102,6 +106,23 @@ assert.equal(res.status, 404);
 res = await call("checkout-initiate", { bank_code: "DEMO_RUGOVA" });
 assert.equal(res.status, 400);
 console.log("initiate ok:", session.provider_reference);
+
+// ---- receipt-url ----
+res = await call("receipt-url", { token });
+assert.deepEqual(await res.json(), { url: null }, "no receipt attached");
+res = await call("receipt-url", { token: "x".repeat(32) });
+assert.deepEqual(await res.json(), { url: null }, "unknown token reveals nothing");
+res = await call("receipt-url", {});
+assert.equal(res.status, 400);
+sql(`update public.payment_requests set receipt_path = '00000000-0000-0000-0000-0000000000a1/abcdefgh12345678.jpg' where public_token = '${token}'`);
+res = await call("receipt-url", { token });
+const signed = await res.json();
+assert.match(signed.url, /\/storage\/v1\/object\/sign\/receipts\/.+\.jpg\?token=t$/);
+sql(`update public.payment_requests set status = 'cancelled' where public_token = '${token}'`);
+res = await call("receipt-url", { token });
+assert.deepEqual(await res.json(), { url: null }, "cancelled request exposes no photo");
+sql(`update public.payment_requests set status = 'awaiting_payer', receipt_path = null where public_token = '${token}'`);
+console.log("receipt-url ok");
 
 const status = () => JSON.parse(sql(`select json_build_object('s', status, 'paid', paid_at is not null) from public.payment_requests where public_token = '${token}'`).out);
 assert.equal(status().s, "awaiting_payer");

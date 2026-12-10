@@ -22,6 +22,8 @@ PSQL_K=("$PGBIN/psql" -q -d kerko -v ON_ERROR_STOP=1)
 for f in supabase/migrations/*.sql; do echo "migration: $f"; "${PSQL_K[@]}" -f "$f"; done
 echo "== SQL tests (RLS, state machine, idempotency)"; "${PSQL_K[@]}" -f supabase/tests/payment_flow.test.sql
 echo "== SQL tests (groups)";                      "${PSQL_K[@]}" -f supabase/tests/groups.test.sql
+echo "== SQL tests (receipts)";                    "${PSQL_K[@]}" -f supabase/tests/receipts.test.sql
+echo "== SQL tests (member links)";                "${PSQL_K[@]}" -f supabase/tests/member_links.test.sql
 echo "== Edge Function unit tests";                    node --experimental-strip-types --no-warnings --test supabase/functions/_shared/shared.test.ts
 echo "== Edge Function end-to-end";                    node --experimental-strip-types --no-warnings supabase/tests/edge_e2e.mjs
 echo "ALL BACKEND CHECKS PASSED"

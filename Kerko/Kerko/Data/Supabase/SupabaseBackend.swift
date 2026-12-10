@@ -20,7 +20,7 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
         var userID: UUID
     }
 
-    private let config: Configuration
+    let config: Configuration
     private let http: URLSession
     private let keychain: KeychainStore
     private var session: StoredSession?
@@ -176,8 +176,14 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
 
     enum AuthKind { case anon, user }
 
+    /// The signed-in user id (storage paths start with it).
+    func currentUserID() throws -> UUID {
+        guard let id = session?.userID else { throw KerkoError.notAuthenticated }
+        return id
+    }
+
     func send(_ method: String, _ path: String, query: [URLQueryItem] = [], body: Data? = nil,
-                      auth: AuthKind, retriedAfterRefresh: Bool = false) async throws -> Data {
+                      auth: AuthKind, contentType: String = "application/json", retriedAfterRefresh: Bool = false) async throws -> Data {
         guard var components = URLComponents(url: config.projectURL.appendingPathComponent(path), resolvingAgainstBaseURL: false) else {
             throw KerkoError.server("Invalid URL")
         }
@@ -188,7 +194,7 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
         request.httpMethod = method
         request.httpBody = body
         request.setValue(config.anonKey, forHTTPHeaderField: "apikey")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue(contentType, forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue("return=representation", forHTTPHeaderField: "Prefer")
         switch auth {
@@ -213,8 +219,9 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
         if (200..<300).contains(status) { return data }
 
         if status == 401, auth == .user, !retriedAfterRefresh {
-            try await refresh()
-            return try await send(method, path, query: query, body: body, auth: auth, retriedAfterRefresh: true)
+            // Another call may already have refreshed (tokens rotate); only refresh if ours is still the current one.
+            if session?.accessToken == request.value(forHTTPHeaderField: "Authorization")?.replacingOccurrences(of: "Bearer ", with: "") { try await refresh() }
+            return try await send(method, path, query: query, body: body, auth: auth, contentType: contentType, retriedAfterRefresh: true)
         }
         throw Self.mapError(status: status, data: data)
     }
@@ -262,8 +269,11 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
             let data = try await send("POST", "/auth/v1/token", query: [URLQueryItem(name: "grant_type", value: "refresh_token")], body: body, auth: .anon)
             try store(try Self.decoder.decode(AuthResponse.self, from: data))
         } catch {
-            session = nil
-            keychain.delete()
+            // Only drop the session if it is still the one that failed: a stale request must not wipe a newer sign-in.
+            if session?.refreshToken == refreshToken {
+                session = nil
+                keychain.delete()
+            }
             throw KerkoError.notAuthenticated
         }
     }
@@ -333,11 +343,12 @@ private nonisolated struct PaymentRequestDTO: Decodable {
     let updatedAt: Date
     let expiresAt: Date
     let paidAt: Date?
+    let receiptPath: String?
 
     var model: PaymentRequest {
         PaymentRequest(id: id, requesterID: requesterId, recipientName: recipientName, amount: Money(minorUnits: amountMinor),
                        description: description ?? "", reference: reference, status: status, publicToken: publicToken,
-                       createdAt: createdAt, updatedAt: updatedAt, expiresAt: expiresAt, paidAt: paidAt)
+                       createdAt: createdAt, updatedAt: updatedAt, expiresAt: expiresAt, paidAt: paidAt, receiptPath: receiptPath)
     }
 }
 

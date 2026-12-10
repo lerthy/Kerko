@@ -63,6 +63,15 @@ can't overpay). Nothing here claims a bank transfer happened. To collect real, v
 Members can only leave/be removed with a zero balance and no pending settlements. Removed members stay in the ledger
 (soft removal) so history stays correct. Archived groups are read-only and their invite link stops working.
 
+## Photos (receipts)
+
+Optional photo on a group expense or a payment request, Supabase mode only (migration `20261211000002_receipts.sql`).
+The `receipts` bucket is private (2 MB, JPEG only); the app shrinks the picture first and uploads under `<my user id>/`.
+The database stores only the path. Group members read an expense photo through a short-lived signed link; the payer reads a
+request photo only after tapping "View photo", through the `receipt-url` Edge Function (token scoped, 2-minute link).
+Photos are people's own uploads and are not verified. Known gaps: a photo stays in storage after its expense or request is
+deleted or if saving fails after the upload (no cleanup job yet), and "ask several people" requests have no photo.
+
 ## Not built yet (and why)
 
 | Item | State |
@@ -91,3 +100,13 @@ The payment-request pipeline already covers the core: unique links, verified sta
 business profiles (`merchant_accounts`, in the blueprint but not built), invoice/reference fields on requests,
 team roles (reuse the group role model), CSV export, a dashboard, and refunds (only if the PISP contract supports
 returns). Recommended order: merchant profile → invoice reference + export → team roles → dashboard.
+
+## Links for people added by name
+
+Someone added by name has no account, so they can't open the app. Any member can open **Members → ⋯ → Share their link or QR** next to that person. It creates a secret link (`/m/<token>`, stored in `group_members.view_token`) that opens a read-only web page with only that person's balance and the expenses they are part of. They can't change anything, and the page never shows other members' balances or names, except who paid and who the organiser is.
+
+- Possession of the link is the credential, like a payment link. It is `noindex` and not cached.
+- The link stops working when the person is removed from the group.
+- The page can't record a payment. The organiser records it in the app.
+- Not available in local demo mode (no server).
+- Gap: a person who later installs the app and joins by invite is a separate member from their name-only entry. There is no merge yet.

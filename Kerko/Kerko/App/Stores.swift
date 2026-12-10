@@ -59,19 +59,28 @@ final class RequestsStore {
 
     init(repository: any PaymentRequestRepository) { self.repository = repository }
 
+    /// Bumped by `reset()` so a load that started for the previous account can't write into the next one.
+    private var generation = 0
+
     func refresh() async {
+        let started = generation
         isLoading = true
         defer { isLoading = false }
         do {
-            items = try await repository.list()
+            let result = try await repository.list()
+            guard started == generation else { return }
+            items = result
             errorMessage = nil
         } catch {
-            errorMessage = error.localizedDescription
+            guard started == generation else { return }
+            // Signing out can fire a load with no session; that is not something to show the next person.
+            if (error as? KerkoError) != .notAuthenticated { errorMessage = error.localizedDescription }
         }
         hasLoaded = true
     }
 
     func reset() {
+        generation += 1
         items = []
         hasLoaded = false
         errorMessage = nil
@@ -115,21 +124,30 @@ final class GroupsStore {
 
     init(repository: any GroupRepository) { self.repository = repository }
 
+    private var generation = 0
+
     func refresh() async {
+        let started = generation
         do {
             async let s = repository.summaries()
             async let a = repository.recentActivity(limit: 100)
-            (summaries, activity) = try await (s, a)
+            let result = try await (s, a)
+            guard started == generation else { return }
+            (summaries, activity) = result
             errorMessage = nil
             isUnavailable = false
         } catch {
-            isUnavailable = (error as? KerkoError) == .groupsUnavailable
-            errorMessage = error.localizedDescription
+            guard started == generation else { return }
+            if (error as? KerkoError) != .notAuthenticated {
+                isUnavailable = (error as? KerkoError) == .groupsUnavailable
+                errorMessage = error.localizedDescription
+            }
         }
         hasLoaded = true
     }
 
     func reset() {
+        generation += 1
         summaries = []
         activity = []
         hasLoaded = false

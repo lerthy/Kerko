@@ -55,7 +55,7 @@ final class KerkoUITests: XCTestCase {
     /// The whole money flow in English: create a request, pay it as the payer, see it paid.
     func testPaymentRequestFlowEndToEnd() throws {
         launch()
-        tap("New payment request")
+        tap("New request")
         let amount = app.textFields["Amount in euros"]
         XCTAssertTrue(amount.waitForExistence(timeout: 5))
         amount.tap()
@@ -102,7 +102,7 @@ final class KerkoUITests: XCTestCase {
         shot("08-profile")
 
         app.tabBars.buttons["Kreu"].tap()
-        tap("Kërkesë e re pagese")
+        tap("Kërkesë e re")
         shot("09-new-request")
         tap("Anulo")
     }
@@ -112,7 +112,7 @@ final class KerkoUITests: XCTestCase {
         launch()
         XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 8))
         shot("en-01-home")
-        tap("New payment request")
+        tap("New request")
         let amount = app.textFields["Amount in euros"]
         XCTAssertTrue(amount.waitForExistence(timeout: 5))
         amount.tap()
@@ -146,7 +146,7 @@ final class KerkoUITests: XCTestCase {
 
     func testPromoCreateRequest() throws {
         try promoStart()
-        tap("New payment request"); pause(1.2)
+        tap("New request"); pause(1.2)
         let amount = app.textFields["Amount in euros"]
         XCTAssertTrue(amount.waitForExistence(timeout: 5))
         amount.tap(); pause(0.6)
@@ -260,7 +260,7 @@ final class KerkoUITests: XCTestCase {
     /// Opens the newer screens (group request, safety, privacy, delete account). With a screenshot dir set it saves each one.
     private func walkNewScreens(prefix: String, textSize: String? = nil) {
         launch(textSize: textSize)
-        tap("New payment request")
+        tap("New request")
         let amount = app.textFields["Amount in euros"]
         XCTAssertTrue(amount.waitForExistence(timeout: 5))
         amount.tap(); amount.typeText("60")

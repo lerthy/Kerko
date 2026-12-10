@@ -4,6 +4,7 @@ import SwiftUI
 struct ShareRequestView: View {
     let request: PaymentRequest
     var isJustCreated = false
+    var notice: String? = nil
 
     @Environment(AppEnvironment.self) private var environment
     @Environment(AppRouter.self) private var router
@@ -24,13 +25,20 @@ struct ShareRequestView: View {
                 VStack(spacing: KSpacing.xl) {
                     if isJustCreated {
                         VStack(spacing: KSpacing.s) {
-                            Image(systemName: "checkmark.circle.fill").font(.system(size: 40)).foregroundStyle(KColor.success)
+                            Image(systemName: "checkmark.circle.fill").font(.system(size: 44)).foregroundStyle(KBrand.mint)
+                                .symbolEffect(.bounce, value: qr != nil)
                                 .accessibilityHidden(true)
-                            Text("Request created").font(.kTitle).foregroundStyle(KColor.textPrimary)
-                            Text("\(request.amount.formatted) · \(request.reference)").font(.kCallout).foregroundStyle(KColor.textSecondary)
+                            Text("Request created").font(.kTitle).foregroundStyle(.white)
+                            Text(request.amount.formatted).font(.kAmount(.largeTitle)).foregroundStyle(.white)
+                            Text(verbatim: request.reference).font(.kCaption).foregroundStyle(.white.opacity(0.65))
                         }
-                        .padding(.top, KSpacing.l)
+                        .frame(maxWidth: .infinity).padding(.vertical, KSpacing.xl)
+                        .kNavyCard()
+                        .kAppear(0)
+                        .padding(.top, KSpacing.s)
                     }
+
+                    if let notice { ErrorBanner(message: notice) }
 
                     KCard {
                         VStack(spacing: KSpacing.l) {

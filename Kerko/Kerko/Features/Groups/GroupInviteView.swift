@@ -70,6 +70,8 @@ struct MembersView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var newName = ""
     @State private var removing: GroupMember?
+    @State private var linking: GroupMember?
+    @Environment(AppEnvironment.self) private var environment
 
     private var canManage: Bool { detail.myRole.canManage && !detail.group.isArchived }
 
@@ -90,12 +92,17 @@ struct MembersView: View {
                                             Text(subtitle(member)).font(.kCaption).foregroundStyle(KColor.textSecondary)
                                         }
                                         Spacer()
-                                        if member.role != .owner && (canManage || member.id == detail.myMemberID) && !detail.group.isArchived {
+                                        if (member.userID == nil && environment.memberLinks != nil) || (member.role != .owner && (canManage || member.id == detail.myMemberID) && !detail.group.isArchived) {
                                             Menu {
-                                                if detail.myRole == .owner && member.id != detail.myMemberID {
+                                                if member.userID == nil, environment.memberLinks != nil {
+                                                    Button { linking = member } label: { Label(loc("Share their link or QR"), systemImage: "qrcode") }
+                                                }
+                                                if detail.myRole == .owner && member.id != detail.myMemberID && !detail.group.isArchived {
                                                     Button(member.role == .admin ? loc("Make member") : loc("Make admin")) { Task { await model.setAdmin(member, member.role != .admin) } }
                                                 }
-                                                Button(member.id == detail.myMemberID ? loc("Leave group") : loc("Remove"), role: .destructive) { removing = member }
+                                                if member.role != .owner && (canManage || member.id == detail.myMemberID) && !detail.group.isArchived {
+                                                    Button(member.id == detail.myMemberID ? loc("Leave group") : loc("Remove"), role: .destructive) { removing = member }
+                                                }
                                             } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }
                                             .accessibilityLabel("Actions for \(member.displayName)")
                                         }
@@ -120,6 +127,7 @@ struct MembersView: View {
             .navigationTitle("Members")
             .kInlineNavigationTitle()
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { model.clearError(); dismiss() } } }
+            .sheet(item: $linking) { m in MemberLinkView(group: detail.group, member: m) }
             .confirmationDialog("Remove \(removing?.displayName ?? "")?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), titleVisibility: .visible) {
                 Button(removing?.id == detail.myMemberID ? loc("Leave group") : loc("Remove"), role: .destructive) {
                     if let removing { Task { await model.remove(removing) } }
@@ -141,5 +149,83 @@ struct MembersView: View {
     private func add() async {
         let name = newName
         if await model.addGuest(name) { newName = "" }
+    }
+}
+
+/// A personal page for someone added by name: they scan the QR or open the link and see their own balance. No app needed.
+struct MemberLinkView: View {
+    let group: ExpenseGroup
+    let member: GroupMember
+    @Environment(AppEnvironment.self) private var environment
+    @Environment(\.dismiss) private var dismiss
+    @State private var url: URL?
+    @State private var qr: CGImage?
+    @State private var failed = false
+    @State private var copied = false
+
+    var body: some View {
+        NavigationStack {
+            KScreen {
+                ScrollView {
+                    VStack(spacing: KSpacing.xl) {
+                        VStack(spacing: KSpacing.s) {
+                            Text("Link for \(member.displayName)").font(.kTitle).foregroundStyle(KColor.textPrimary).multilineTextAlignment(.center)
+                            Text("They scan it or open it to see what they owe in \(group.name). No app or account needed.")
+                                .font(.kCallout).foregroundStyle(KColor.textSecondary).multilineTextAlignment(.center)
+                            Label("It shows only their own balance. Anyone with the link can see it.", systemImage: "eye").font(.kCaption).foregroundStyle(KColor.textSecondary)
+                        }
+                        if let url {
+                            KCard {
+                                VStack(spacing: KSpacing.l) {
+                                    if let qr {
+                                        Image(cgImage: qr, label: "QR code for \(member.displayName)")
+                                            .interpolation(.none).resizable().scaledToFit().frame(width: 200, height: 200)
+                                            .padding(KSpacing.m).background(.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    }
+                                    Text(url.absoluteString).font(.system(.footnote, design: .monospaced))
+                                        .foregroundStyle(KColor.textSecondary).multilineTextAlignment(.center).textSelection(.enabled)
+                                }
+                                .frame(maxWidth: .infinity)
+                            }
+                            VStack(spacing: KSpacing.m) {
+                                ShareLink(item: url, subject: Text("Your balance in \(group.name)"),
+                                          message: Text("Your balance in \"\(group.name)\" on Kërko:")) {
+                                    Label("Share link", systemImage: "square.and.arrow.up")
+                                }
+                                .buttonStyle(.kPrimary)
+                                Button {
+                                    Pasteboard.copy(url.absoluteString)
+                                    copied = true
+                                    Haptics.tap()
+                                    Task { try? await Task.sleep(for: .seconds(2)); copied = false }
+                                } label: { Label(copied ? "Copied" : "Copy link", systemImage: copied ? "checkmark" : "doc.on.doc") }
+                                .buttonStyle(.kSecondary)
+                            }
+                        } else if failed {
+                            ErrorBanner(message: loc("Couldn't create the link. Check your connection and try again."))
+                            Button("Try again") { Task { await load() } }.buttonStyle(.kSecondary)
+                        } else {
+                            ProgressView().controlSize(.large).padding(.top, KSpacing.xl)
+                        }
+                    }
+                    .padding(KSpacing.screenMargin)
+                }
+            }
+            .navigationTitle(member.displayName)
+            .kInlineNavigationTitle()
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .task { await load() }
+        }
+    }
+
+    private func load() async {
+        failed = false
+        do {
+            guard let service = environment.memberLinks else { throw KerkoError.groupsUnavailable }
+            let token = try await service.viewToken(groupID: group.id, memberID: member.id)
+            let link = environment.links.memberLink(forToken: token)
+            url = link
+            qr = QRCodeGenerator.cgImage(for: link.absoluteString)
+        } catch { failed = true }
     }
 }

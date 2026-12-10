@@ -75,6 +75,8 @@ nonisolated struct GroupExpense: Identifiable, Hashable, Codable, Sendable {
     var date: Date
     let createdAt: Date
     var isDeleted: Bool
+    /// Storage path of an attached receipt photo (Supabase only).
+    var receiptPath: String? = nil
 }
 
 nonisolated enum SettlementStatus: String, Codable, Sendable, Hashable {
@@ -171,6 +173,8 @@ nonisolated struct ExpenseDraft: Sendable {
     /// Used by `.amounts` (cents) and `.percentages` (basis points).
     var values: [UUID: Int] = [:]
     var date: Date = .now
+    /// A new receipt photo (JPEG) to upload with this expense. `nil` keeps whatever is attached.
+    var receipt: Data? = nil
 }
 
 // MARK: - Read models returned by the repository

@@ -1,9 +1,23 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "": {
+      "shouldTranslate": false
+    },
     "%": {
       "extractionState": "manual",
       "shouldTranslate": false
+    },
+    "%@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
     },
     "%@ (you)": {
       "extractionState": "manual",
@@ -12,6 +26,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ (ti)"
+          }
+        }
+      }
+    },
+    "%@ → %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ → %@"
           }
         }
       }
@@ -115,6 +140,28 @@
         }
       }
     },
+    "%@ paid · split %lld ways": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ pagoi · ndarë mes %2$lld personash"
+          }
+        }
+      }
+    },
+    "%@ paid · split 1 way": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pagoi · për 1 person"
+          }
+        }
+      }
+    },
     "%@ paid %@ %@": {
       "extractionState": "manual",
       "localizations": {
@@ -166,28 +213,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ ka paguar %2$@ për shpenzimet, pjesa e llogaritur është %3$@, pra ka për të paguar %4$@ në total."
-          }
-        }
-      }
-    },
-    "%@ paid · split %lld ways": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ pagoi · ndarë mes %2$lld personash"
-          }
-        }
-      }
-    },
-    "%@ paid · split 1 way": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ pagoi · për 1 person"
           }
         }
       }
@@ -258,50 +283,6 @@
         }
       }
     },
-    "%@ · %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · %@"
-          }
-        }
-      }
-    },
-    "%@ → %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ → %@"
-          }
-        }
-      }
-    },
-    "%@%% left": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mbeten %@%%"
-          }
-        }
-      }
-    },
-    "%@%% too much": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@%% më shumë se duhet"
-          }
-        }
-      }
-    },
     "%@, %@": {
       "extractionState": "manual",
       "localizations": {
@@ -342,6 +323,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, simulim"
+          }
+        }
+      }
+    },
+    "%@%% left": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mbeten %@%%"
+          }
+        }
+      }
+    },
+    "%@%% too much": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@%% më shumë se duhet"
           }
         }
       }
@@ -402,6 +405,10 @@
       }
     },
     "%lld/%lld": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "€": {
       "extractionState": "manual",
       "shouldTranslate": false
     },
@@ -596,6 +603,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shto"
+          }
+        }
+      }
+    },
+    "Add a photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shto një foto"
           }
         }
       }
@@ -1213,6 +1231,17 @@
         }
       }
     },
+    "Change photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndrysho foton"
+          }
+        }
+      }
+    },
     "Check again": {
       "extractionState": "manual",
       "localizations": {
@@ -1220,6 +1249,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kontrollo përsëri"
+          }
+        }
+      }
+    },
+    "Check your email": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollo emailin"
+          }
+        }
+      }
+    },
+    "Check your email to confirm your account, then sign in.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollo emailin për ta konfirmuar llogarinë, pastaj hyr."
           }
         }
       }
@@ -1323,6 +1374,17 @@
         }
       }
     },
+    "Coffee": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kafe"
+          }
+        }
+      }
+    },
     "Confirm": {
       "extractionState": "manual",
       "localizations": {
@@ -1407,6 +1469,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vazhdo"
+          }
+        }
+      }
+    },
+    "Continue with Google": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazhdo me Google"
+          }
+        }
+      }
+    },
+    "Continue with Microsoft": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazhdo me Microsoft"
           }
         }
       }
@@ -1653,17 +1737,6 @@
         }
       }
     },
-    "Demo tools": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mjete demonstrimi"
-          }
-        }
-      }
-    },
     "Demo · payments are simulated": {
       "extractionState": "manual",
       "localizations": {
@@ -1671,6 +1744,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demo · pagesat janë të simuluara"
+          }
+        }
+      }
+    },
+    "Demo tools": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mjete demonstrimi"
           }
         }
       }
@@ -1693,6 +1777,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "A e ktheve këtë shumë?"
+          }
+        }
+      }
+    },
+    "Dinner": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darkë"
           }
         }
       }
@@ -1756,17 +1851,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Njoftimi i dyfishtë ose jashtë rendit u shpërfill"
-          }
-        }
-      }
-    },
-    "EUR · up to %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EUR · deri në %@"
           }
         }
       }
@@ -1940,6 +2024,17 @@
         }
       }
     },
+    "EUR · up to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EUR · deri në %@"
+          }
+        }
+      }
+    },
     "Everyone": {
       "extractionState": "manual",
       "localizations": {
@@ -2105,6 +2200,17 @@
         }
       }
     },
+    "Google and Microsoft sign-in are coming soon.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hyrja me Google dhe Microsoft vjen së shpejti."
+          }
+        }
+      }
+    },
     "Groceries": {
       "extractionState": "manual",
       "localizations": {
@@ -2160,6 +2266,39 @@
         }
       }
     },
+    "Groups are coming to the live backend": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet po vijnë në backend-in live"
+          }
+        }
+      }
+    },
+    "Groups aren't on the live backend yet. They work in local demo mode.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet ende nuk janë në backend-in live. Funksionojnë në modalitetin demo lokal."
+          }
+        }
+      }
+    },
+    "Groups work in local demo mode for now. Payment requests and links already work on the live backend.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet funksionojnë tani në modalitetin demo lokal. Kërkesat për pagesë dhe lidhjet funksionojnë tashmë në backend-in live."
+          }
+        }
+      }
+    },
     "Hello, %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2204,6 +2343,14 @@
         }
       }
     },
+    "https://…/g/…": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
+    "https://…/r/…": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
     "I paid %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2233,6 +2380,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "E kam marrë"
+          }
+        }
+      }
+    },
+    "I've confirmed, sign in": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E konfirmova, hyr"
           }
         }
       }
@@ -2443,17 +2601,6 @@
         }
       }
     },
-    "Last 30 days": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "30 ditët e fundit"
-          }
-        }
-      }
-    },
     "Last 7 days": {
       "extractionState": "manual",
       "localizations": {
@@ -2461,6 +2608,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "7 ditët e fundit"
+          }
+        }
+      }
+    },
+    "Last 30 days": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 ditët e fundit"
           }
         }
       }
@@ -2652,6 +2810,10 @@
         }
       }
     },
+    "name@example.com": {
+      "extractionState": "manual",
+      "shouldTranslate": false
+    },
     "Network problem: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2747,6 +2909,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Askush nuk ka borxh për momentin."
+          }
+        }
+      }
+    },
+    "Not confirmed yet. Open the link in your email, then try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende pa konfirmuar. Hap lidhjen në email dhe provo përsëri."
+          }
+        }
+      }
+    },
+    "Not in this one": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuk je në këtë"
           }
         }
       }
@@ -2949,6 +3133,17 @@
         }
       }
     },
+    "Open photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hap foton"
+          }
+        }
+      }
+    },
     "Opens the form to create a payment request": {
       "extractionState": "manual",
       "localizations": {
@@ -2982,6 +3177,17 @@
         }
       }
     },
+    "or": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ose"
+          }
+        }
+      }
+    },
     "Other": {
       "extractionState": "manual",
       "localizations": {
@@ -3004,6 +3210,17 @@
         }
       }
     },
+    "owed %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "për të marrë %@"
+          }
+        }
+      }
+    },
     "Owed %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3011,6 +3228,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Për të marrë %@"
+          }
+        }
+      }
+    },
+    "owes %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "për të paguar %@"
           }
         }
       }
@@ -3356,6 +3584,39 @@
         }
       }
     },
+    "Photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto"
+          }
+        }
+      }
+    },
+    "Photo (optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto (opsionale)"
+          }
+        }
+      }
+    },
+    "Photo you attached. The payer can open it from the link.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto që bashkëngjite. Paguesi mund ta hapë nga lidhja."
+          }
+        }
+      }
+    },
     "Please pay %@ to %@ for %@ via Kërko:": {
       "extractionState": "manual",
       "localizations": {
@@ -3609,6 +3870,17 @@
         }
       }
     },
+    "Remove photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiq foton"
+          }
+        }
+      }
+    },
     "Removed %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3660,6 +3932,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kërkesa u krijua"
+          }
+        }
+      }
+    },
+    "Request created, but the photo could not be attached.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesa u krijua, por foto nuk u bashkëngjit."
           }
         }
       }
@@ -3737,61 +4020,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Po funksionon me një backend demo lokal. Shto kredencialet e Supabase për të përdorur backend-in në re (shih README)."
-          }
-        }
-      }
-    },
-    "SIMULATED BANK — no real bank, no real money. Don't enter real credentials anywhere.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BANKË E SIMULUAR — pa bankë reale, pa para reale. Mos shkruaj kredenciale reale askund."
-          }
-        }
-      }
-    },
-    "SIMULATION — no real bank is contacted and no money moves.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SIMULIM — asnjë bankë reale nuk kontaktohet dhe asnjë para nuk lëvizin."
-          }
-        }
-      }
-    },
-    "SIMULATION — no real payment was attempted.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SIMULIM — nuk u tentua asnjë pagesë reale."
-          }
-        }
-      }
-    },
-    "SIMULATION — this demo never contacts a real bank and no money moves.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SIMULIM — ky demo nuk kontakton kurrë një bankë reale dhe asnjë para nuk lëvizin."
-          }
-        }
-      }
-    },
-    "SIMULATION — this was a demonstration. No real transfer took place.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SIMULIM — ky ishte një demonstrim. Nuk u bë asnjë transferim real."
           }
         }
       }
@@ -3906,6 +4134,17 @@
         }
       }
     },
+    "See who owes you": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shiko kush të ka borxh"
+          }
+        }
+      }
+    },
     "Send a reminder": {
       "extractionState": "manual",
       "localizations": {
@@ -3990,6 +4229,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shlyej bilancin tënd te \"%@\" para se ta fshish llogarinë."
+          }
+        }
+      }
+    },
+    "settled": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "shlyer"
           }
         }
       }
@@ -4159,6 +4409,17 @@
         }
       }
     },
+    "SIMULATED BANK — no real bank, no real money. Don't enter real credentials anywhere.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BANKË E SIMULUAR — pa bankë reale, pa para reale. Mos shkruaj kredenciale reale askund."
+          }
+        }
+      }
+    },
     "Simulation": {
       "extractionState": "manual",
       "localizations": {
@@ -4166,6 +4427,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Simulim"
+          }
+        }
+      }
+    },
+    "SIMULATION — no real bank is contacted and no money moves.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULIM — asnjë bankë reale nuk kontaktohet dhe asnjë para nuk lëvizin."
+          }
+        }
+      }
+    },
+    "SIMULATION — no real payment was attempted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULIM — nuk u tentua asnjë pagesë reale."
+          }
+        }
+      }
+    },
+    "SIMULATION — this demo never contacts a real bank and no money moves.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULIM — ky demo nuk kontakton kurrë një bankë reale dhe asnjë para nuk lëvizin."
+          }
+        }
+      }
+    },
+    "SIMULATION — this was a demonstration. No real transfer took place.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMULIM — ky ishte një demonstrim. Nuk u bë asnjë transferim real."
           }
         }
       }
@@ -4291,6 +4596,16 @@
         }
       }
     },
+    "Split trips, dinners and flats with friends.": {
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndaj udhëtimet, darkat dhe shtëpitë me miqtë."
+          }
+        }
+      }
+    },
     "Status": {
       "extractionState": "manual",
       "localizations": {
@@ -4379,17 +4694,6 @@
         }
       }
     },
-    "That QR code or link isn't a Kërko payment request.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ky kod QR ose kjo lidhje nuk është kërkesë pagese e Kërko."
-          }
-        }
-      }
-    },
     "That doesn't look like a Kërko group invite.": {
       "extractionState": "manual",
       "localizations": {
@@ -4397,6 +4701,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kjo nuk duket si ftesë grupi e Kërko."
+          }
+        }
+      }
+    },
+    "That photo couldn't be used. Try another one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo foto nuk mund të përdoret. Provo një tjetër."
+          }
+        }
+      }
+    },
+    "That photo is too large.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kjo foto është shumë e madhe."
+          }
+        }
+      }
+    },
+    "That QR code or link isn't a Kërko payment request.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ky kod QR ose kjo lidhje nuk është kërkesë pagese e Kërko."
           }
         }
       }
@@ -4441,6 +4778,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Emaili ose fjalëkalimi është i pasaktë."
+          }
+        }
+      }
+    },
+    "The expense was saved, but the photo could not be attached.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shpenzimi u ruajt, por foto nuk u bashkëngjit."
           }
         }
       }
@@ -4562,6 +4910,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shpenzimet e tyre të kaluara mbeten në grup. Bilancet duhet të shlyhen së pari."
+          }
+        }
+      }
+    },
+    "there": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ti"
           }
         }
       }
@@ -4896,6 +5255,17 @@
         }
       }
     },
+    "Use a different email": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përdor një email tjetër"
+          }
+        }
+      }
+    },
     "Use a password with at least 8 characters.": {
       "extractionState": "manual",
       "localizations": {
@@ -4969,6 +5339,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nuk e gjetëm atë kërkesë pagese."
+          }
+        }
+      }
+    },
+    "We sent a confirmation link to %@. Open it, then come back here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të dërguam një lidhje konfirmimi te %@. Hape, pastaj kthehu këtu."
           }
         }
       }
@@ -5164,6 +5545,17 @@
         }
       }
     },
+    "You lent %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ke huazuar %@"
+          }
+        }
+      }
+    },
     "You owe": {
       "extractionState": "manual",
       "localizations": {
@@ -5296,6 +5688,17 @@
         }
       }
     },
+    "Your own upload, not checked by Kërko. Avoid photos with card numbers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngarkim yti, nuk kontrollohet nga Kërko. Shmang foto me numra kartash."
+          }
+        }
+      }
+    },
     "Your profile is deleted and your name is removed from your groups. Open requests are cancelled. Payment records that other people may need stay, without a link to a profile. You can't delete your account while a payment is in progress or while you owe or are owed money in a group.": {
       "extractionState": "manual",
       "localizations": {
@@ -5307,183 +5710,82 @@
         }
       }
     },
-    "https://…/g/…": {
-      "extractionState": "manual",
-      "shouldTranslate": false
-    },
-    "https://…/r/…": {
-      "extractionState": "manual",
-      "shouldTranslate": false
-    },
-    "name@example.com": {
-      "extractionState": "manual",
-      "shouldTranslate": false
-    },
-    "owed %@": {
-      "extractionState": "manual",
+    "Share their link or QR": {
       "localizations": {
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "për të marrë %@"
+            "value": "Ndaj lidhjen ose QR-në e tyre"
           }
         }
       }
     },
-    "owes %@": {
-      "extractionState": "manual",
+    "Link for %@": {
       "localizations": {
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "për të paguar %@"
+            "value": "Lidhja për %@"
           }
         }
       }
     },
-    "settled": {
-      "extractionState": "manual",
+    "They scan it or open it to see what they owe in %@. No app or account needed.": {
       "localizations": {
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "shlyer"
+            "value": "E skanojnë ose e hapin për të parë çfarë i detyrohen në %@. Pa aplikacion, pa llogari."
           }
         }
       }
     },
-    "there": {
-      "extractionState": "manual",
+    "It shows only their own balance. Anyone with the link can see it.": {
       "localizations": {
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "ti"
+            "value": "Tregon vetëm bilancin e tyre. Kushdo me lidhjen mund ta shohë."
           }
         }
       }
     },
-    "€": {
-      "extractionState": "manual",
-      "shouldTranslate": false
-    },
-    "Check your email to confirm your account, then sign in.": {
-      "extractionState": "manual",
+    "QR code for %@": {
       "localizations": {
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrollo emailin për ta konfirmuar llogarinë, pastaj hyr."
+            "value": "Kodi QR për %@"
           }
         }
       }
     },
-    "Check your email": {
-      "extractionState": "manual",
+    "Your balance in %@": {
       "localizations": {
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrollo emailin"
+            "value": "Bilanci yt në %@"
           }
         }
       }
     },
-    "We sent a confirmation link to %@. Open it, then come back here.": {
-      "extractionState": "manual",
+    "Your balance in \"%@\" on Kërko:": {
       "localizations": {
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "Të dërguam një lidhje konfirmimi te %@. Hape, pastaj kthehu këtu."
+            "value": "Bilanci yt në \"%@\" në Kërko:"
           }
         }
       }
     },
-    "I've confirmed, sign in": {
-      "extractionState": "manual",
+    "Couldn't create the link. Check your connection and try again.": {
       "localizations": {
         "sq": {
           "stringUnit": {
             "state": "translated",
-            "value": "E konfirmova, hyr"
-          }
-        }
-      }
-    },
-    "Use a different email": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Përdor një email tjetër"
-          }
-        }
-      }
-    },
-    "Not confirmed yet. Open the link in your email, then try again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ende pa konfirmuar. Hap lidhjen në email dhe provo përsëri."
-          }
-        }
-      }
-    },
-    "Groups aren't on the live backend yet. They work in local demo mode.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupet ende nuk janë në backend-in live. Funksionojnë në modalitetin demo lokal."
-          }
-        }
-      }
-    },
-    "Groups are coming to the live backend": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupet po vijnë në backend-in live"
-          }
-        }
-      }
-    },
-    "Groups work in local demo mode for now. Payment requests and links already work on the live backend.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupet funksionojnë tani në modalitetin demo lokal. Kërkesat për pagesë dhe lidhjet funksionojnë tashmë në backend-in live."
-          }
-        }
-      }
-    },
-    "You lent %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ke huazuar %@"
-          }
-        }
-      }
-    },
-    "Not in this one": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nuk je në këtë"
+            "value": "Lidhja nuk u krijua. Kontrollo lidhjen me internetin dhe provo përsëri."
           }
         }
       }

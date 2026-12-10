@@ -15,6 +15,20 @@ struct ProfileView: View {
     var body: some View {
         @Bindable var language = language
         NavigationStack {
+            ZStack {
+            KHeroStrip()
+            VStack(spacing: 0) {
+            KHero {
+                HStack(spacing: KSpacing.l) {
+                    Text(verbatim: initials).font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(KBrand.navy)
+                        .frame(width: 68, height: 68).background(KBrand.mint, in: Circle()).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: session.user?.displayName ?? "").font(.system(size: 24, weight: .bold, design: .rounded)).foregroundStyle(.white).lineLimit(1)
+                        Text(verbatim: session.user?.email ?? "").font(.kCallout).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
+                    }
+                    Spacer()
+                }
+            }
             Form {
                 Section("Language") {
                     Picker("Language", selection: $language.choice) {
@@ -28,19 +42,6 @@ struct ProfileView: View {
                     Button("Save name") { Task { await saveName() } }
                         .disabled(isSaving || name.trimmingCharacters(in: .whitespaces).isEmpty || name == session.user?.displayName)
                     if let message { Text(verbatim: message).font(.kCaption).foregroundStyle(KColor.textSecondary) }
-                }
-
-                Section {
-                    LabeledContent("Backend", value: environment.mode.title)
-                    LabeledContent("Payments", value: loc("Simulated"))
-                } header: {
-                    Text("Environment")
-                } footer: {
-                    if environment.mode == .local {
-                        Text("Running on a local demo backend. Add Supabase credentials to use the cloud backend (see README).")
-                    } else {
-                        Text("Connected to Supabase. Payment provider is the mock provider.")
-                    }
                 }
 
                 if environment.mode == .local {
@@ -78,10 +79,18 @@ struct ProfileView: View {
                     Button("Delete account", role: .destructive) { showingDelete = true }
                 }
             }
-            .navigationTitle("Profile")
+            .scrollContentBackground(.hidden)
+            }
+            }
+            .kHeroBar()
+            .background(KColor.background)
             .onAppear { name = session.user?.displayName ?? "" }
             .sheet(isPresented: $showingDelete) { DeleteAccountView() }
         }
+    }
+
+    private var initials: String {
+        (session.user?.displayName ?? "").split(separator: " ").prefix(2).compactMap { $0.first.map(String.init) }.joined().uppercased()
     }
 
     private func saveName() async {

@@ -60,13 +60,15 @@ extension SupabaseBackend: GroupRepository {
     func addExpense(groupID: UUID, draft: ExpenseDraft) async throws {
         var params = try Self.expenseParams(draft)
         params["p_group"] = groupID.uuidString
-        try await call("group_add_expense", params)
+        let expenseID = try await rpc("group_add_expense", params, as: UUID.self)
+        try await attachReceipt(draft.receipt, to: expenseID)
     }
 
     func updateExpense(expenseID: UUID, draft: ExpenseDraft) async throws {
         var params = try Self.expenseParams(draft)
         params["p_expense"] = expenseID.uuidString
         try await call("group_update_expense", params)
+        try await attachReceipt(draft.receipt, to: expenseID)
     }
 
     func deleteExpense(expenseID: UUID) async throws {
@@ -83,6 +85,17 @@ extension SupabaseBackend: GroupRepository {
     }
 
     // MARK: Plumbing
+
+    /// The expense is already saved at this point; a failed upload says so instead of losing the expense.
+    private func attachReceipt(_ jpeg: Data?, to expenseID: UUID) async throws {
+        guard let jpeg else { return }
+        do {
+            let path = try await uploadReceipt(jpeg: jpeg)
+            try await call("attach_expense_receipt", ["p_expense": expenseID.uuidString, "p_path": path])
+        } catch {
+            throw KerkoError.server(loc("The expense was saved, but the photo could not be attached."))
+        }
+    }
 
     private func call(_ function: String, _ params: [String: Any]) async throws {
         _ = try await send("POST", "/rest/v1/rpc/\(function)", body: try JSONSerialization.data(withJSONObject: params), auth: .user)
@@ -137,11 +150,11 @@ private nonisolated struct MemberDTO: Decodable {
 
 private nonisolated struct ExpenseDTO: Decodable {
     let id: UUID, groupId: UUID, title: String, note: String, category: ExpenseCategory, totalMinor: Int, paidBy: UUID
-    let splitMethod: SplitMethod, shares: [String: Int], createdBy: UUID, expenseDate: Date, createdAt: Date
+    let splitMethod: SplitMethod, shares: [String: Int], createdBy: UUID, expenseDate: Date, createdAt: Date, receiptPath: String?
     var model: GroupExpense {
         GroupExpense(id: id, groupID: groupId, title: title, note: note, category: category, total: Money(minorUnits: totalMinor), paidBy: paidBy,
                      splitMethod: splitMethod, shares: Dictionary(uniqueKeysWithValues: shares.compactMap { k, v in UUID(uuidString: k).map { ($0, v) } }),
-                     createdBy: createdBy, date: expenseDate, createdAt: createdAt, isDeleted: false)
+                     createdBy: createdBy, date: expenseDate, createdAt: createdAt, isDeleted: false, receiptPath: receiptPath)
     }
 }
 

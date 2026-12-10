@@ -106,14 +106,14 @@ enum KSpacing {
 }
 
 enum KRadius {
-    static let control: CGFloat = 14
-    static let card: CGFloat = 20
+    static let control: CGFloat = 16
+    static let card: CGFloat = 24
 }
 
 extension Font {
-    static let kLargeTitle = Font.system(.largeTitle, design: .default, weight: .bold)
-    static let kTitle = Font.system(.title2, design: .default, weight: .semibold)
-    static let kHeadline = Font.system(.headline, design: .default, weight: .semibold)
+    static let kLargeTitle = Font.system(.largeTitle, design: .rounded, weight: .bold)
+    static let kTitle = Font.system(.title2, design: .rounded, weight: .semibold)
+    static let kHeadline = Font.system(.headline, design: .rounded, weight: .semibold)
     static let kBody = Font.system(.body, design: .default)
     static let kCallout = Font.system(.callout, design: .default)
     static let kCaption = Font.system(.caption, design: .default, weight: .medium)

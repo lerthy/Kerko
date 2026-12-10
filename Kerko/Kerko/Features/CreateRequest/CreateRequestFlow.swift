@@ -10,6 +10,9 @@ final class CreateRequestViewModel {
     private(set) var errorMessage: String?
     private(set) var created: PaymentRequest?
     private(set) var createdBatch: [PaymentRequest] = []
+    /// Optional photo (JPEG) to attach to a single request.
+    var receipt: Data?
+    private(set) var receiptFailed = false
 
     // Asking several people at once (one link per person)
     var multiple = false
@@ -79,7 +82,7 @@ final class CreateRequestViewModel {
         return multiple ? base && batchHint == nil && batchShares != nil : base
     }
 
-    func submit(repository: any PaymentRequestRepository, store: RequestsStore) async {
+    func submit(repository: any PaymentRequestRepository, store: RequestsStore, receipts: (any ReceiptService)? = nil) async {
         guard let amount, canSubmit, !isSaving else { return }
         isSaving = true
         errorMessage = nil
@@ -92,7 +95,13 @@ final class CreateRequestViewModel {
                 Haptics.success()
                 return
             }
-            let request = try await repository.create(recipientName: recipientName, amount: amount, description: description, expiresInDays: expiryDays)
+            var request = try await repository.create(recipientName: recipientName, amount: amount, description: description, expiresInDays: expiryDays)
+            if let receipt, let receipts {
+                // The request exists either way; a failed upload is reported on the share screen instead of losing it.
+                do { try await receipts.attachRequestReceipt(requestID: request.id, jpeg: receipt)
+                    if let fresh = try? await repository.request(id: request.id) { request = fresh }
+                } catch { receiptFailed = true }
+            }
             store.upsert(request)
             created = request
             Haptics.success()
@@ -118,7 +127,7 @@ struct CreateRequestFlow: View {
                     if !model.createdBatch.isEmpty {
                         BatchShareView(requests: model.createdBatch, isJustCreated: true)
                     } else if let created = model.created {
-                        ShareRequestView(request: created, isJustCreated: true)
+                        ShareRequestView(request: created, isJustCreated: true, notice: model.receiptFailed ? loc("Request created, but the photo could not be attached.") : nil)
                     } else {
                         CreateRequestForm(model: model)
                     }
@@ -146,12 +155,12 @@ struct CreateRequestForm: View {
                 VStack(alignment: .leading, spacing: KSpacing.xl) {
                     VStack(spacing: KSpacing.s) {
                         Text(model.multiple ? (model.batchMode == .sameEach ? "Amount per person" : "Total amount") : "Amount")
-                            .font(.kCaption).foregroundStyle(KColor.textSecondary)
+                            .font(.kCaption).foregroundStyle(.white.opacity(0.7))
                         HStack(alignment: .firstTextBaseline, spacing: KSpacing.xs) {
-                            Text("€").font(.kAmount(.title)).foregroundStyle(KColor.textSecondary)
-                            TextField("0,00", text: $model.amountText)
+                            Text("€").font(.kAmount(.title)).foregroundStyle(.white.opacity(0.7))
+                            TextField("", text: $model.amountText, prompt: Text("0,00").foregroundStyle(.white.opacity(0.3)))
                                 .font(.system(size: amountSize, weight: .bold, design: .rounded).monospacedDigit())
-                                .textFieldStyle(.plain)
+                                .textFieldStyle(.plain).foregroundStyle(.white).tint(KBrand.mint)
                                 .kDecimalKeyboard()
                                 .multilineTextAlignment(.center)
                                 .fixedSize()
@@ -159,13 +168,21 @@ struct CreateRequestForm: View {
                                 .accessibilityLabel("Amount in euros")
                         }
                         if let hint = model.amountHint {
-                            Text(hint).font(.kCaption).foregroundStyle(KColor.danger)
+                            Text(hint).font(.kCaption).foregroundStyle(Color(red: 1, green: 0.62, blue: 0.64))
                         } else {
-                            Text("EUR · up to \(RequestLimits.maximumAmount.formatted)").font(.kCaption).foregroundStyle(KColor.textSecondary)
+                            Text("EUR · up to \(RequestLimits.maximumAmount.formatted)").font(.kCaption).foregroundStyle(.white.opacity(0.6))
                         }
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.top, KSpacing.l)
+                    .padding(.vertical, KSpacing.xl)
+                    .background(
+                        ZStack(alignment: .topTrailing) {
+                            LinearGradient(colors: [KBrand.navyLift, KBrand.navy], startPoint: .topLeading, endPoint: .bottomTrailing)
+                            Circle().fill(KBrand.mint.opacity(0.2)).frame(width: 200).blur(radius: 55).offset(x: 60, y: -50)
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    )
+                    .kAppear(0)
 
                     KField(title: "What is it for?", footer: "\(model.description.count)/\(RequestLimits.maximumDescriptionLength)") {
                         TextField("Dinner, rent, tickets…", text: $model.description)
@@ -215,10 +232,12 @@ struct CreateRequestForm: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
+                    if !model.multiple { ReceiptPicker(jpeg: $model.receipt) }
+
                     if let message = model.errorMessage { ErrorBanner(message: message) }
 
                     Button("Create link") {
-                        Task { await model.submit(repository: environment.requests, store: store) }
+                        Task { await model.submit(repository: environment.requests, store: store, receipts: environment.receipts) }
                     }
                     .buttonStyle(.kPrimary(loading: model.isSaving))
                     .disabled(!model.canSubmit || model.isSaving)

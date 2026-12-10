@@ -107,6 +107,13 @@ struct RequestDetailView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, KSpacing.l)
 
+                if let path = request.receiptPath {
+                    HStack(spacing: KSpacing.m) {
+                        ReceiptThumbnail(path: path, size: 56)
+                        Text("Photo you attached. The payer can open it from the link.").font(.kCallout).foregroundStyle(KColor.textSecondary)
+                    }
+                }
+
                 if status == .succeeded {
                     Label(request.paidAt.map { loc("Payment confirmed by the provider · \($0.kFormatted(date: .abbreviated, time: .shortened))") }
                           ?? loc("Payment confirmed by the provider"),

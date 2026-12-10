@@ -26,6 +26,8 @@ nonisolated struct PaymentRequest: Identifiable, Hashable, Codable, Sendable {
     var payerLabel: String? = nil
     /// Requests created together ("ask four friends for 10 euros each") share a batch id.
     var batchID: UUID? = nil
+    /// Storage path of the photo the requester attached (Supabase only). Never shown to anyone without a signed link.
+    var receiptPath: String? = nil
 
     /// Status as the user should see it right now: an overdue open request is shown as expired
     /// even if the server sweep has not run yet. The server remains the source of truth.

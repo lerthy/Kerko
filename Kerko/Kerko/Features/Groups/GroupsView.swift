@@ -9,38 +9,33 @@ struct GroupsView: View {
     var body: some View {
         NavigationStack(path: $path) {
             KScreen {
+                KHeroStrip()
                 ScrollView {
                     VStack(alignment: .leading, spacing: KSpacing.xl) {
-                        if store.isUnavailable {
-                            KCard {
-                                EmptyStateView(symbol: "person.3", title: "Groups are coming to the live backend",
-                                               message: "Groups work in local demo mode for now. Payment requests and links already work on the live backend.")
+                        hero.kAppear(0)
+                        VStack(alignment: .leading, spacing: KSpacing.xl) {
+                            if store.isUnavailable {
+                                KCard {
+                                    EmptyStateView(symbol: "person.3", title: "Groups are coming to the live backend",
+                                                   message: "Groups work in local demo mode for now. Payment requests and links already work on the live backend.")
+                                }
+                            } else if let message = store.errorMessage, store.summaries.isEmpty {
+                                ErrorBanner(message: message)
+                            } else if !store.hasLoaded {
+                                ProgressView().frame(maxWidth: .infinity).padding(.top, KSpacing.xxl)
+                            } else if store.summaries.isEmpty {
+                                empty
+                            } else {
+                                list.kAppear(1)
                             }
-                        } else if let message = store.errorMessage, store.summaries.isEmpty {
-                            ErrorBanner(message: message)
-                        } else if !store.hasLoaded {
-                            ProgressView().frame(maxWidth: .infinity).padding(.top, KSpacing.xxl)
-                        } else if store.summaries.isEmpty {
-                            empty
-                        } else {
-                            totals
-                            list
                         }
+                        .padding(.horizontal, KSpacing.screenMargin)
+                        .padding(.bottom, KSpacing.xl)
                     }
-                    .padding(.horizontal, KSpacing.screenMargin)
-                    .padding(.vertical, KSpacing.l)
                 }
                 .refreshable { await store.refresh() }
             }
-            .navigationTitle("Groups")
-            .toolbar {
-                if !store.isUnavailable {
-                    ToolbarItemGroup(placement: .primaryAction) {
-                        Button { router.joinToken = "" } label: { Label("Join with a link", systemImage: "link.badge.plus") }
-                        Button { showingCreate = true } label: { Label("New group", systemImage: "plus") }
-                    }
-                }
-            }
+            .kHeroBar()
             .navigationDestination(for: UUID.self) { GroupDetailView(groupID: $0) }
             .sheet(isPresented: $showingCreate) {
                 CreateGroupView { group in
@@ -48,7 +43,12 @@ struct GroupsView: View {
                     Task { await store.refresh(); path.append(group.id) }
                 }
             }
-            .task { await store.refresh() }
+            .task {
+                await store.refresh()
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-KERKO_OPEN_FIRST_GROUP"), let id = store.summaries.first?.group.id { path = [id] }
+                #endif
+            }
             .onChange(of: router.openGroupID) { _, id in
                 guard let id else { return }
                 router.openGroupID = nil
@@ -68,20 +68,39 @@ struct GroupsView: View {
         }
     }
 
-    private var totals: some View {
-        HStack(spacing: KSpacing.m) {
-            totalCard("You're owed", store.owedToMe, KColor.success)
-            totalCard("You owe", store.iOwe, KColor.danger)
+    private var hero: some View {
+        KHero {
+            VStack(alignment: .leading, spacing: KSpacing.l) {
+                HStack {
+                    Text("Groups").font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(.white)
+                    Spacer()
+                    if !store.isUnavailable {
+                        Button { router.joinToken = "" } label: { Image(systemName: "link.badge.plus") }
+                            .buttonStyle(KHeroIconButtonStyle()).accessibilityLabel("Join with a link")
+                        Button { showingCreate = true } label: { Image(systemName: "plus") }
+                            .buttonStyle(KHeroIconButtonStyle()).accessibilityLabel("New group")
+                    }
+                }
+                if store.hasLoaded, !store.isUnavailable, !store.summaries.isEmpty {
+                    HStack(alignment: .top) {
+                        heroTotal("You're owed", store.owedToMe, KBrand.mint)
+                        Spacer()
+                        heroTotal("You owe", store.iOwe, Color(red: 1, green: 0.62, blue: 0.64))
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                } else {
+                    Text("Split trips, dinners and flats with friends.").font(.kCallout).foregroundStyle(.white.opacity(0.7))
+                }
+            }
         }
     }
 
-    private func totalCard(_ title: LocalizedStringKey, _ amount: Money, _ tint: Color) -> some View {
-        KCard {
-            VStack(alignment: .leading, spacing: KSpacing.xs) {
-                Text(title).font(.kCaption).foregroundStyle(KColor.textSecondary)
-                Text(amount.formatted).font(.kAmount(.title2)).foregroundStyle(amount.minorUnits > 0 ? tint : KColor.textPrimary)
-                    .minimumScaleFactor(0.7).lineLimit(1)
-            }
+    private func heroTotal(_ title: LocalizedStringKey, _ amount: Money, _ tint: Color) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.kCaption).foregroundStyle(.white.opacity(0.7))
+            Text(amount.formatted).font(.kAmount(.title)).foregroundStyle(amount.minorUnits > 0 ? tint : .white)
+                .minimumScaleFactor(0.7).lineLimit(1)
+                .contentTransition(.numericText()).animation(.snappy, value: amount.minorUnits)
         }
         .accessibilityElement(children: .combine)
     }

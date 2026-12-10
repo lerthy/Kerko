@@ -14,10 +14,14 @@ final class AppEnvironment {
     let links: PaymentLinkService
     /// Local mode only: lets demo tooling reach the simulated server. `nil` with Supabase.
     let localBackend: LocalBackend?
+    /// Photo attachments. `nil` in local demo mode, where there is no server to hold them.
+    let receipts: (any ReceiptService)?
+    /// Personal view links for people added by name. `nil` in local demo mode.
+    let memberLinks: (any MemberLinkService)?
 
     init(configuration: AppConfiguration, auth: any AuthRepository, requests: any PaymentRequestRepository,
          checkout: any CheckoutRepository, groups: any GroupRepository, mode: BackendMode, localBackend: LocalBackend?,
-         safety: SafetyStore = SafetyStore()) {
+         receipts: (any ReceiptService)? = nil, memberLinks: (any MemberLinkService)? = nil, safety: SafetyStore = SafetyStore()) {
         self.configuration = configuration
         self.auth = auth
         self.requests = requests
@@ -26,6 +30,8 @@ final class AppEnvironment {
         self.safety = safety
         self.mode = mode
         self.localBackend = localBackend
+        self.receipts = receipts
+        self.memberLinks = memberLinks
         self.links = PaymentLinkService(baseURL: configuration.publicBaseURL)
     }
 
@@ -38,7 +44,7 @@ final class AppEnvironment {
            let url = configuration.supabaseURL, let key = configuration.supabaseAnonKey {
             let backend = SupabaseBackend(configuration: .init(projectURL: url, anonKey: key))
             return AppEnvironment(configuration: configuration, auth: backend, requests: backend, checkout: backend,
-                                  groups: backend, mode: .supabase, localBackend: nil)
+                                  groups: backend, mode: .supabase, localBackend: nil, receipts: backend, memberLinks: backend)
         }
         return local(configuration: configuration, storageURL: LocalBackend.defaultStorageURL())
     }
