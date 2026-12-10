@@ -108,6 +108,8 @@ final class GroupsStore {
     private(set) var activity: [GroupActivityItem] = []
     private(set) var hasLoaded = false
     private(set) var errorMessage: String?
+    /// True when the backend has no group support yet (an expected state, not a failure to show in red).
+    private(set) var isUnavailable = false
 
     private let repository: any GroupRepository
 
@@ -119,7 +121,9 @@ final class GroupsStore {
             async let a = repository.recentActivity(limit: 100)
             (summaries, activity) = try await (s, a)
             errorMessage = nil
+            isUnavailable = false
         } catch {
+            isUnavailable = (error as? KerkoError) == .groupsUnavailable
             errorMessage = error.localizedDescription
         }
         hasLoaded = true
@@ -130,6 +134,7 @@ final class GroupsStore {
         activity = []
         hasLoaded = false
         errorMessage = nil
+        isUnavailable = false
     }
 
     private var active: [GroupSummary] { summaries.filter { !$0.group.isArchived } }

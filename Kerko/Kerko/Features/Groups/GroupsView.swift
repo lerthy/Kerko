@@ -11,7 +11,12 @@ struct GroupsView: View {
             KScreen {
                 ScrollView {
                     VStack(alignment: .leading, spacing: KSpacing.xl) {
-                        if let message = store.errorMessage, store.summaries.isEmpty {
+                        if store.isUnavailable {
+                            KCard {
+                                EmptyStateView(symbol: "person.3", title: "Groups are coming to the live backend",
+                                               message: "Groups work in local demo mode for now. Payment requests and links already work on the live backend.")
+                            }
+                        } else if let message = store.errorMessage, store.summaries.isEmpty {
                             ErrorBanner(message: message)
                         } else if !store.hasLoaded {
                             ProgressView().frame(maxWidth: .infinity).padding(.top, KSpacing.xxl)
@@ -29,9 +34,11 @@ struct GroupsView: View {
             }
             .navigationTitle("Groups")
             .toolbar {
-                ToolbarItemGroup(placement: .primaryAction) {
-                    Button { router.joinToken = "" } label: { Label("Join with a link", systemImage: "link.badge.plus") }
-                    Button { showingCreate = true } label: { Label("New group", systemImage: "plus") }
+                if !store.isUnavailable {
+                    ToolbarItemGroup(placement: .primaryAction) {
+                        Button { router.joinToken = "" } label: { Label("Join with a link", systemImage: "link.badge.plus") }
+                        Button { showingCreate = true } label: { Label("New group", systemImage: "plus") }
+                    }
                 }
             }
             .navigationDestination(for: UUID.self) { GroupDetailView(groupID: $0) }

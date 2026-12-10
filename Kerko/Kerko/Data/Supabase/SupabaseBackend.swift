@@ -55,7 +55,7 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
         let body = try JSONSerialization.data(withJSONObject: ["email": email.trimmingCharacters(in: .whitespaces).lowercased(), "password": password, "data": ["display_name": name]])
         let data = try await send("POST", "/auth/v1/signup", body: body, auth: .anon)
         guard let auth = try? Self.decoder.decode(AuthResponse.self, from: data), auth.accessToken != nil else {
-            throw KerkoError.invalidInput("Check your email to confirm your account, then sign in.")
+            throw KerkoError.emailConfirmationRequired
         }
         try store(auth)
         let user = try await loadProfile()
@@ -174,9 +174,9 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
 
     // MARK: HTTP
 
-    private enum AuthKind { case anon, user }
+    enum AuthKind { case anon, user }
 
-    private func send(_ method: String, _ path: String, query: [URLQueryItem] = [], body: Data? = nil,
+    func send(_ method: String, _ path: String, query: [URLQueryItem] = [], body: Data? = nil,
                       auth: AuthKind, retriedAfterRefresh: Bool = false) async throws -> Data {
         guard var components = URLComponents(url: config.projectURL.appendingPathComponent(path), resolvingAgainstBaseURL: false) else {
             throw KerkoError.server("Invalid URL")
@@ -231,6 +231,8 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
             case "not_payable": return .notPayable(detail.isEmpty ? "This request can't be paid right now." : detail)
             case "invalid_input": return .invalidInput(detail)
             case "not_authenticated": return .notAuthenticated
+            case "forbidden": return .forbidden(detail)
+            case "conflict": return .conflict(detail)
             default: break
             }
         }

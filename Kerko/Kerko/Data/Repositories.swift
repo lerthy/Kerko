@@ -88,7 +88,7 @@ nonisolated protocol GroupRepository: Sendable {
 
 /// Used when the backend has no group support yet (Supabase mode until the group migration + client land).
 nonisolated struct UnavailableGroupRepository: GroupRepository {
-    private var unavailable: KerkoError { .server("Groups aren't available on the Supabase backend yet. Use local demo mode.") }
+    private var unavailable: KerkoError { .groupsUnavailable }
     func summaries() async throws -> [GroupSummary] { throw unavailable }
     func createGroup(name: String) async throws -> ExpenseGroup { throw unavailable }
     func detail(groupID: UUID) async throws -> GroupDetail { throw unavailable }

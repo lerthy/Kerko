@@ -5366,6 +5366,105 @@
     "€": {
       "extractionState": "manual",
       "shouldTranslate": false
+    },
+    "Check your email to confirm your account, then sign in.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollo emailin për ta konfirmuar llogarinë, pastaj hyr."
+          }
+        }
+      }
+    },
+    "Check your email": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollo emailin"
+          }
+        }
+      }
+    },
+    "We sent a confirmation link to %@. Open it, then come back here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Të dërguam një lidhje konfirmimi te %@. Hape, pastaj kthehu këtu."
+          }
+        }
+      }
+    },
+    "I've confirmed, sign in": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E konfirmova, hyr"
+          }
+        }
+      }
+    },
+    "Use a different email": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Përdor një email tjetër"
+          }
+        }
+      }
+    },
+    "Not confirmed yet. Open the link in your email, then try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende pa konfirmuar. Hap lidhjen në email dhe provo përsëri."
+          }
+        }
+      }
+    },
+    "Groups aren't on the live backend yet. They work in local demo mode.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet ende nuk janë në backend-in live. Funksionojnë në modalitetin demo lokal."
+          }
+        }
+      }
+    },
+    "Groups are coming to the live backend": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet po vijnë në backend-in live"
+          }
+        }
+      }
+    },
+    "Groups work in local demo mode for now. Payment requests and links already work on the live backend.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet funksionojnë tani në modalitetin demo lokal. Kërkesat për pagesë dhe lidhjet funksionojnë tashmë në backend-in live."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

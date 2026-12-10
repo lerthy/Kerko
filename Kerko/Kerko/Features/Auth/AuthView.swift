@@ -17,6 +17,8 @@ final class AuthViewModel {
     var password = ""
     private(set) var isWorking = false
     private(set) var errorMessage: String?
+    /// Set after sign-up when the server wants the email confirmed first. This is a normal step, not an error.
+    private(set) var awaitingConfirmation = false
 
     func submit(mode: AuthMode, session: SessionStore) async {
         guard !isWorking else { return }
@@ -29,10 +31,33 @@ final class AuthViewModel {
             case .signIn: try await session.signIn(email: email, password: password)
             }
             Haptics.success()
+        } catch KerkoError.emailConfirmationRequired {
+            awaitingConfirmation = true
+            Haptics.success()
         } catch {
             errorMessage = error.localizedDescription
             Haptics.error()
         }
+    }
+
+    /// "I've confirmed": try to sign in with what was typed; an unconfirmed account gets a specific hint.
+    func confirmedSignIn(session: SessionStore) async {
+        guard !isWorking else { return }
+        isWorking = true
+        errorMessage = nil
+        defer { isWorking = false }
+        do {
+            try await session.signIn(email: email, password: password)
+            Haptics.success()
+        } catch {
+            errorMessage = loc("Not confirmed yet. Open the link in your email, then try again.")
+            Haptics.error()
+        }
+    }
+
+    func useDifferentEmail() {
+        awaitingConfirmation = false
+        errorMessage = nil
     }
 
     func canSubmit(mode: AuthMode) -> Bool {
@@ -49,8 +74,31 @@ struct AuthView: View {
 
     private enum Field { case name, email, password }
 
+    private var confirmationPanel: some View {
+        VStack(alignment: .leading, spacing: KSpacing.l) {
+            Image(systemName: "envelope.badge")
+                .font(.system(size: 44))
+                .foregroundStyle(KColor.textPrimary)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: KSpacing.s) {
+                Text("Check your email").font(.kLargeTitle).foregroundStyle(KColor.textPrimary)
+                Text("We sent a confirmation link to \(model.email). Open it, then come back here.")
+                    .font(.kBody).foregroundStyle(KColor.textSecondary)
+            }
+            if let message = model.errorMessage { ErrorBanner(message: message) }
+            Button("I've confirmed, sign in") { Task { await model.confirmedSignIn(session: session) } }
+                .buttonStyle(.kPrimary(loading: model.isWorking))
+                .disabled(model.isWorking)
+            Button("Use a different email") { model.useDifferentEmail() }
+                .buttonStyle(.kSecondary)
+            Spacer()
+        }
+        .padding(KSpacing.screenMargin)
+    }
+
     var body: some View {
         KScreen {
+            if model.awaitingConfirmation { confirmationPanel } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: KSpacing.l) {
                     VStack(alignment: .leading, spacing: KSpacing.s) {
@@ -102,6 +150,7 @@ struct AuthView: View {
                 .padding(KSpacing.screenMargin)
             }
             .scrollDismissesKeyboard(.interactively)
+            }
         }
         .kInlineNavigationTitle()
         .onAppear { focus = mode == .signUp ? .name : .email }

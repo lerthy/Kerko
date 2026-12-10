@@ -38,7 +38,7 @@ final class AppEnvironment {
            let url = configuration.supabaseURL, let key = configuration.supabaseAnonKey {
             let backend = SupabaseBackend(configuration: .init(projectURL: url, anonKey: key))
             return AppEnvironment(configuration: configuration, auth: backend, requests: backend, checkout: backend,
-                                  groups: UnavailableGroupRepository(), mode: .supabase, localBackend: nil)
+                                  groups: backend, mode: .supabase, localBackend: nil)
         }
         return local(configuration: configuration, storageURL: LocalBackend.defaultStorageURL())
     }

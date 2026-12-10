@@ -1,14 +1,17 @@
 # Shared expenses, groups and settlements
 
-Status: implemented in the **local backend** (the app's offline "trusted layer"); **not yet on Supabase**.
+Status: implemented in the **local backend** (the app's offline "trusted layer") and on **Supabase** (migration `20261211000001_groups.sql`, applied to the hosted project; verified by SQL tests, not yet on a real device).
 
 ## Trust boundary
 
 All money and permission rules live in `Domain/GroupEngine.swift` (+ `Splitting.swift`, `SettlementEngine.swift`).
 Views only display results and send intents. `LocalBackend` applies each mutation to a copy of the ledger and commits
-only if it passes validation, so a rejected request leaves no trace (tested). The Supabase twin of these rules
-(SQL tables + RLS + SECURITY DEFINER functions, like the payment functions) is the next backend task; until then the
-app's Supabase mode shows "Groups aren't available on Supabase yet".
+only if it passes validation, so a rejected request leaves no trace (tested). The Supabase twin is
+`supabase/migrations/20261211000001_groups.sql`: tables with RLS and no direct access, plus SECURITY DEFINER `group_*`
+functions for authenticated users only. The server checks membership, roles, archived groups (read-only), limits,
+that shares add up to the total (equal splits within 1 cent) and that settlements fit the balances. The app still
+computes the split rounding and the settle-up suggestions (`SupabaseGroups.swift`); the server re-validates the result.
+Tests: `supabase/tests/groups.test.sql` (run by `scripts/test-backend.sh`).
 
 ## Money
 
@@ -64,8 +67,7 @@ Members can only leave/be removed with a zero balance and no pending settlements
 
 | Item | State |
 |---|---|
-| Supabase tables/RLS/functions + client for groups | Next. Mirror `GroupEngine` in SQL; add SQL tests like `payment_flow.test.sql`. |
-| Editing an expense | Delete and re-add for now (soft delete keeps the audit trail). |
+| Device test of groups against Supabase | Not done. SQL tests pass; the Swift client builds but has no automated test. |
 | Push notifications and per-event preferences | Needs the paid Apple Developer Program (APNs). In-app: group events appear in **Activity**. |
 | Multi-recipient payment requests ("request €10 from five people") | One request per person today. Plan: a `request_batches` parent with N child requests, each with its own link/status. |
 | Claiming a guest by a later signup | Not built; guests stay name-only. |

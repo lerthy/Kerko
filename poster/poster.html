@@ -89,7 +89,7 @@ ul{margin:0;padding-left:18px}li{margin-bottom:5px}
     <p>Notifications are signed with HMAC-SHA256, compared in constant time, inside a 300 second replay window. Idempotency keys make a repeated notification apply once, and every state change is kept as an event.</p></div></div></section>
   <section><h3>Groups: <small>split fairly, settle with fewer payments</small></h3>
     <p>Create a group, invite people with a link or QR and add expenses. Splits can be equal, by amount or by percent, and anyone can be left out of an expense. Net balances show for everyone, with categories, filters and an activity feed.</p>
-    <div class="note">Groups run on the local backend today. Groups on the server are not built yet.</div></section>
+    <div class="note">Groups run on both the local backend and Supabase. Settlements are recorded by people, not verified payments.</div></section>
 </div>
 <div class="foot">The future of <b>request to pay</b> in Kosovo: <b>T</b>IPS-K · <b>R</b>equest · <b>Q</b>R</div>
 

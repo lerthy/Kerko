@@ -18,15 +18,15 @@ Source of truth for product intent: `Project_Kerko_Kosovo_Startup_Blueprint.pdf`
 | Welcome, sign up, sign in, sign out | Works (local demo accounts; Supabase Auth when configured) |
 | Home dashboard, create request, share (link, QR, copy, native share sheet) | Works |
 | Request details with live status + audit timeline, cancel | Works |
-| **Groups & shared expenses**: groups, invite links/QR, equal/amount/percent splits, exclusions, categories, filters, activity | Works in local mode ([docs/SHARED_EXPENSES.md](docs/SHARED_EXPENSES.md)) |
-| **Settlement engine**: net balances, fewest-transfers suggestions (exact ≤12 people), pending/confirm flow, history | Works in local mode; settlements are people-recorded, not provider-verified |
+| **Groups & shared expenses**: groups, invite links/QR, equal/amount/percent splits, exclusions, categories, filters, activity | Works in local mode and on Supabase, simulated money only ([docs/SHARED_EXPENSES.md](docs/SHARED_EXPENSES.md)) |
+| **Settlement engine**: net balances, fewest-transfers suggestions (exact ≤12 people), pending/confirm flow, history | Works in local mode and on Supabase; settlements are people-recorded, not provider-verified |
 | **Activity** tab: requests + group events with search, status and date filters | Works |
 | **Albanian (sq) localization** of every screen, plus translated history/audit sentences, with an **in-app language switch** (Profile and welcome screen) | Works; **draft, needs native-speaker review** ([docs/LOCALIZATION.md](docs/LOCALIZATION.md)) |
 | QR scanning (camera) | Written (iOS only), **untested on a device** |
-| Groups on Supabase, push notifications, multi-recipient requests, rewards, business tools | **Not built** (see docs/SHARED_EXPENSES.md) |
+| Push notifications, multi-recipient requests, rewards, business tools | **Not built** (see docs/SHARED_EXPENSES.md) |
 | Payer checkout → bank selection → **mock** bank → success / failure | Works, simulated |
 | Payment state machine, idempotency, duplicate-callback protection, signature + replay checks, audit events | Works; covered by tests |
-| Supabase schema, RLS, SQL payment functions, Edge Functions | Written and tested locally against PostgreSQL; **not yet run against a live Supabase project** |
+| Supabase schema, RLS, SQL payment functions, Edge Functions | Tested locally against PostgreSQL and deployed to a hosted Supabase project (payments and groups); simulation only, **not tested on a real device** |
 | Supabase client in the app (`SupabaseBackend`) | Written, **not exercised against a live project** (no credentials available) |
 | Universal Links / hosted web checkout for payers without the app | **Not built** (see "Known gaps") |
 | Real PISP / bank integration, push notifications, merchant tooling | **Not built** (out of MVP) |
