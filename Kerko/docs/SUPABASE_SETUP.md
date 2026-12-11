@@ -1,8 +1,8 @@
 # Supabase setup
 
-Until you do this the app runs entirely on its local demo backend. Nothing here has been run against a live
-Supabase project by the author (no credentials were available); `./scripts/test-backend.sh` verifies the SQL and
-function logic locally. Expect to debug small environment differences on first deploy.
+Kërko runs on Supabase. These steps create your own project (the author's is already set up this way and was checked
+end to end with real accounts). `./scripts/test-backend.sh` verifies the SQL and Edge Function logic against a
+throwaway PostgreSQL before you deploy. Only the banks are mocks.
 
 ## 1. Create the project and apply the schema
 

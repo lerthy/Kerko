@@ -1044,17 +1044,6 @@
         }
       }
     },
-    "Bank passwords, PINs, one-time codes, card numbers, your contacts, your location, photos, or details such as gender, age or address.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fjalëkalime bankare, PIN-e, kode njëpërdorimshe, numra kartash, kontaktet e tua, vendndodhjen, foto, ose të dhëna si gjinia, mosha apo adresa."
-          }
-        }
-      }
-    },
     "Bills": {
       "extractionState": "manual",
       "localizations": {
@@ -2266,39 +2255,6 @@
         }
       }
     },
-    "Groups are coming to the live backend": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupet po vijnë në backend-in live"
-          }
-        }
-      }
-    },
-    "Groups aren't on the live backend yet. They work in local demo mode.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupet ende nuk janë në backend-in live. Funksionojnë në modalitetin demo lokal."
-          }
-        }
-      }
-    },
-    "Groups work in local demo mode for now. Payment requests and links already work on the live backend.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grupet funksionojnë tani në modalitetin demo lokal. Kërkesat për pagesë dhe lidhjet funksionojnë tashmë në backend-in live."
-          }
-        }
-      }
-    },
     "Hello, %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2424,17 +2380,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Në një pagesë reale do ta aprovoje me aplikacionin ose hyrjen e bankës sate. Ky demo vetëm pyet cilin rezultat të simulojë."
-          }
-        }
-      }
-    },
-    "In this demo build, on your device only. A cloud version would store data on servers with access limited to your account, and this page would be updated first.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Në këtë version demo, vetëm në pajisjen tënde. Një version në re do t'i ruante të dhënat në servera me qasje të kufizuar te llogaria jote, dhe kjo faqe do të përditësohej më parë."
           }
         }
       }
@@ -4009,17 +3954,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kërkesat për disa persona nuk janë ende të disponueshme në backend-in Supabase."
-          }
-        }
-      }
-    },
-    "Running on a local demo backend. Add Supabase credentials to use the cloud backend (see README).": {
-      "extractionState": "manual",
-      "localizations": {
-        "sq": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Po funksionon me një backend demo lokal. Shto kredencialet e Supabase për të përdorur backend-in në re (shih README)."
           }
         }
       }
@@ -5786,6 +5720,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lidhja nuk u krijua. Kontrollo lidhjen me internetin dhe provo përsëri."
+          }
+        }
+      }
+    },
+    "Bank passwords, PINs, one-time codes, card numbers, your contacts, your location, or details such as gender, age or address.": {
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fjalëkalime banke, PIN-e, kode një-përdorimshe, numra kartash, kontaktet e tua, vendndodhjen tënde, ose të dhëna si gjinia, mosha apo adresa."
+          }
+        }
+      }
+    },
+    "Photos": {
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotot"
+          }
+        }
+      }
+    },
+    "A photo is stored only if you attach one to a request or an expense. It sits in private storage and only the people who need it can open it: the payer of that request, or the members of that group. Avoid photos that show card numbers.": {
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Një foto ruhet vetëm nëse e bashkëngjit te një kërkesë ose shpenzim. Ruhet në hapësirë private dhe mund ta hapin vetëm njerëzit që e kanë nevojë: paguesi i asaj kërkese ose anëtarët e atij grupi. Shmang foto që tregojnë numra kartash."
+          }
+        }
+      }
+    },
+    "On servers hosted by Supabase (a database and private file storage). Rules limit access so you only reach your own data and the groups you belong to. Only the banks are simulated; Kërko holds no money.": {
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Në servera të ofruar nga Supabase (një bazë të dhënash dhe hapësirë private skedarësh). Rregullat e kufizojnë qasjen që të arrish vetëm të dhënat e tua dhe grupet ku bën pjesë. Vetëm bankat janë të simuluara; Kërko nuk mban para."
+          }
+        }
+      }
+    },
+    "Groups aren't available right now": {
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet nuk janë të disponueshme tani"
+          }
+        }
+      }
+    },
+    "Payment requests and links still work. Try again later.": {
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesat për pagesë dhe lidhjet funksionojnë ende. Provo përsëri më vonë."
+          }
+        }
+      }
+    },
+    "Groups aren't available right now. Try again later.": {
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupet nuk janë të disponueshme tani. Provo përsëri më vonë."
           }
         }
       }

@@ -67,7 +67,7 @@ ul{margin:0;padding-left:18px}li{margin-bottom:5px}
 <div class="col c2">
   <section><h3>Pay by link: <small>request, share, approve</small></h3>
     <div class="phones"><img src="img/s1.png" alt=""><img src="img/s2.png" alt=""><img src="img/s3.png" alt=""><img src="img/s4.png" alt=""></div>
-    <figcaption style="text-align:center">Fig.1 Share, bank choice, confirmed and group settle-up, redrawn from the simulation build.</figcaption></section>
+    <figcaption style="text-align:center">Fig.1 Share, bank choice, confirmed and group settle-up. Real screenshots of the app.</figcaption></section>
   <section><h3>Verified, not assumed: <small>the payment state machine</small></h3>
     <div class="row"><div>
     <svg viewBox="0 0 400 160" width="360">
@@ -89,7 +89,7 @@ ul{margin:0;padding-left:18px}li{margin-bottom:5px}
     <p>Notifications are signed with HMAC-SHA256, compared in constant time, inside a 300 second replay window. Idempotency keys make a repeated notification apply once, and every state change is kept as an event.</p></div></div></section>
   <section><h3>Groups: <small>split fairly, settle with fewer payments</small></h3>
     <p>Create a group, invite people with a link or QR and add expenses. Splits can be equal, by amount or by percent, and anyone can be left out of an expense. Net balances show for everyone, with categories, filters and an activity feed.</p>
-    <div class="note">Groups run on both the local backend and Supabase. Settlements are recorded by people, not verified payments.</div></section>
+    <div class="note">Groups run on Supabase. Settlements are recorded by people, not verified payments.</div></section>
 </div>
 <div class="foot">The future of <b>request to pay</b> in Kosovo: <b>T</b>IPS-K · <b>R</b>equest · <b>Q</b>R</div>
 
@@ -98,9 +98,9 @@ ul{margin:0;padding-left:18px}li{margin-bottom:5px}
     <p>A request-and-checkout layer, not a bank. It builds the request, the link, the status and the audit trail, and leaves the money movement to the payer's bank and a payment provider.</p>
     <p>The app is built in five layers and all payment rules live in the Domain layer, which knows nothing about banks or providers. Swap the provider and the rules stay the same.</p>
     <div class="stack" aria-label="Layers"><div style="top:0;background:#2b5f86">01 / APP</div><div style="top:34px;background:#3f7fae">02 / FEATURES</div><div style="top:68px;background:#e07b10">03 / DOMAIN</div><div style="top:102px;background:#2f6d8f">04 / SERVICES</div><div style="top:136px;background:#8fb5cc;color:#112f45">05 / DATA</div></div>
-    <figcaption style="text-align:center">Fig.3 The five layers. Data: local backend and Supabase (Postgres, row-level security, edge functions).</figcaption></section>
+    <figcaption style="text-align:center">Fig.3 The five layers. Data: Supabase (Postgres, row-level security, edge functions, storage).</figcaption></section>
   <section><h3>Real vs simulated</h3>
-    <p>Real: the app, the state machine, the signed-notification checks, the algorithms, 100+ tests. Simulated: the bank and payment provider. Supabase is tested locally against PostgreSQL, not yet on a live project. TIPS-K support is planned, not built.</p></section>
+    <p>Real: the app, accounts and data on Supabase, the state machine, the signed-notification checks, the algorithms, 100+ tests. Simulated: the banks and the payment provider. TIPS-K support is planned, not built.</p></section>
   <section class="q"><h3>Questions to think about</h3>
     <ul><li>• Would you trust a payment status that only the app can change?</li>
     <li>• What should a request show so nobody has to ask "did you pay?"</li>

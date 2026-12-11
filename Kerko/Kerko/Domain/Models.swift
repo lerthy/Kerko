@@ -180,7 +180,7 @@ nonisolated enum KerkoError: LocalizedError, Equatable, Sendable {
         case .notAuthenticated: loc("Please sign in to continue.")
         case .emailAlreadyRegistered: loc("An account with this email already exists.")
         case .emailConfirmationRequired: loc("Check your email to confirm your account, then sign in.")
-        case .groupsUnavailable: loc("Groups aren't on the live backend yet. They work in local demo mode.")
+        case .groupsUnavailable: loc("Groups aren't available right now. Try again later.")
         case .invalidCredentials: loc("The email or password is incorrect.")
         case .notFound: loc("We couldn't find that payment request.")
         case .notPayable(let m): m

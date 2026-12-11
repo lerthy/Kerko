@@ -1,6 +1,6 @@
 # Shared expenses, groups and settlements
 
-Status: implemented in the **local backend** (the app's offline "trusted layer") and on **Supabase** (migration `20261211000001_groups.sql`, applied to the hosted project; verified by SQL tests, not yet on a real device).
+Status: implemented on **Supabase** (migration `20261211000001_groups.sql`, applied to the hosted project and verified by SQL tests and a live end-to-end run). The rules are also mirrored in the app's `GroupEngine` for the client-side split maths and tests.
 
 ## Trust boundary
 
@@ -108,5 +108,4 @@ Someone added by name has no account, so they can't open the app. Any member can
 - Possession of the link is the credential, like a payment link. It is `noindex` and not cached.
 - The link stops working when the person is removed from the group.
 - The page can't record a payment. The organiser records it in the app.
-- Not available in local demo mode (no server).
 - Gap: a person who later installs the app and joins by invite is a separate member from their name-only entry. There is no merge yet.

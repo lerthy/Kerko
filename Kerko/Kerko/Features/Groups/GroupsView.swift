@@ -16,8 +16,8 @@ struct GroupsView: View {
                         VStack(alignment: .leading, spacing: KSpacing.xl) {
                             if store.isUnavailable {
                                 KCard {
-                                    EmptyStateView(symbol: "person.3", title: "Groups are coming to the live backend",
-                                                   message: "Groups work in local demo mode for now. Payment requests and links already work on the live backend.")
+                                    EmptyStateView(symbol: "person.3", title: "Groups aren't available right now",
+                                                   message: "Payment requests and links still work. Try again later.")
                                 }
                             } else if let message = store.errorMessage, store.summaries.isEmpty {
                                 ErrorBanner(message: message)

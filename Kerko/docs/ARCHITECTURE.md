@@ -7,10 +7,10 @@
 | Presentation | `Features/`, `DesignSystem/`, `App/` | SwiftUI + `@Observable` view models. Depends only on repository protocols and domain types. |
 | Domain | `Domain/` | Pure Swift. `PaymentEngine` owns every payment rule. No networking, no UI, no provider code. |
 | Services | `Services/` | `PaymentProvider` protocol and implementations, webhook signing, link/QR helpers. |
-| Data | `Data/` | `AuthRepository`, `PaymentRequestRepository`, `CheckoutRepository`; `LocalBackend` and `SupabaseBackend`. |
+| Data | `Data/` | `AuthRepository`, `PaymentRequestRepository`, `CheckoutRepository`; `SupabaseBackend` (the product) and `LocalBackend` (debug builds only: tests and previews). |
 | Backend | `supabase/` | Postgres (RLS + SECURITY DEFINER functions) and Edge Functions. |
 
-`AppEnvironment.live()` is the only place that chooses between local and Supabase backends (based on configuration).
+`AppEnvironment.live()` is the only place that chooses between local and Supabase backends (Supabase when the config file is present; the in-app demo backend only for tests and previews).
 
 ## Payment states
 
@@ -107,9 +107,10 @@ SECURITY DEFINER functions (`search_path` pinned to empty). Functions callable b
 `cancel_payment_request`, `get_public_checkout`. Everything that touches attempts or provider events is
 `service_role`-only.
 
-## Local vs. Supabase mode
+## Backend
 
-`LocalBackend` is an actor that behaves like the server: it owns the ledger, runs `PaymentEngine`, verifies HMAC
-signatures from `MockPaymentProvider` and persists to JSON. It exists so the app is fully usable without
-credentials and so the payment logic has a fast test harness. `SupabaseBackend` speaks plain REST to GoTrue,
+`SupabaseBackend` is the product backend. It speaks plain REST to GoTrue,
 PostgREST and Edge Functions (no SDK dependency) using only the anon key; session tokens are stored in the Keychain.
+
+`LocalBackend` (an actor that mimics the server, running `PaymentEngine` with `MockPaymentProvider`) exists only in debug builds, as a fast
+harness for tests and Xcode previews. Without the config file the app falls back to it, so a release build must always ship with `SupabaseConfig.plist`.

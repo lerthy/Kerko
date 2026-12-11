@@ -4,7 +4,7 @@ Payment requests for Kosovo, inspired by Tikkie. A requester creates a EUR reque
 
 > **This build is a simulation.** Every bank, the payment provider and the bank authorization screen are mock components, labelled as such in the UI. No real bank is contacted and no money moves.
 
-The iOS app uses SwiftUI, with a Supabase backend (Postgres, row-level security, Edge Functions). It also has a local demo backend, so it runs with no configuration.
+The iOS app uses SwiftUI, with a Supabase backend (Postgres, row-level security, Edge Functions, private Storage). Only the banks are mocks.
 
 ## Repository layout
 

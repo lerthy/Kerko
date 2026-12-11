@@ -83,9 +83,10 @@ struct PrivacyView: View {
 
     private let blocks: [Block] = [
         Block(title: "What we collect", text: "Your name, email and a protected form of your password. The payment requests, groups, expenses and payments you create, and a history of what happened to them."),
-        Block(title: "What we never collect", text: "Bank passwords, PINs, one-time codes, card numbers, your contacts, your location, photos, or details such as gender, age or address."),
+        Block(title: "What we never collect", text: "Bank passwords, PINs, one-time codes, card numbers, your contacts, your location, or details such as gender, age or address."),
+        Block(title: "Photos", text: "A photo is stored only if you attach one to a request or an expense. It sits in private storage and only the people who need it can open it: the payer of that request, or the members of that group. Avoid photos that show card numbers."),
         Block(title: "Who can see what", text: "A person paying a request sees the name you chose, the amount, the description and the reference. Members of a group see each other's names and balances. People added by name are just a name; they have no account."),
-        Block(title: "Where it is stored", text: "In this demo build, on your device only. A cloud version would store data on servers with access limited to your account, and this page would be updated first."),
+        Block(title: "Where it is stored", text: "On servers hosted by Supabase (a database and private file storage). Rules limit access so you only reach your own data and the groups you belong to. Only the banks are simulated; Kërko holds no money."),
         Block(title: "Your choices", text: "You can change your name, choose your language, block requesters, and delete your account. Payment records that other people may need stay, without a link to a profile."),
         Block(title: "Draft notice", text: "This is a draft summary for a demonstration app. It is not legal advice and has not been reviewed by a lawyer or data-protection officer."),
     ]

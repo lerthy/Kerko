@@ -15,20 +15,22 @@ Source of truth for product intent: `Project_Kerko_Kosovo_Startup_Blueprint.pdf`
 
 | Area | Status |
 |---|---|
-| Welcome, sign up, sign in, sign out | Works (local demo accounts; Supabase Auth when configured) |
+| Welcome, sign up, sign in, sign out | Works (Supabase Auth). Google and Microsoft buttons are visual only |
 | Home dashboard, create request, share (link, QR, copy, native share sheet) | Works |
 | Request details with live status + audit timeline, cancel | Works |
-| **Groups & shared expenses**: groups, invite links/QR, equal/amount/percent splits, exclusions, categories, filters, activity | Works in local mode and on Supabase, simulated money only ([docs/SHARED_EXPENSES.md](docs/SHARED_EXPENSES.md)) |
-| **Settlement engine**: net balances, fewest-transfers suggestions (exact ≤12 people), pending/confirm flow, history | Works in local mode and on Supabase; settlements are people-recorded, not provider-verified |
+| **Groups & shared expenses**: groups, invite links/QR, equal/amount/percent splits, exclusions, categories, filters, activity | Works on Supabase, simulated money only ([docs/SHARED_EXPENSES.md](docs/SHARED_EXPENSES.md)) |
+| **Settlement engine**: net balances, fewest-transfers suggestions (exact ≤12 people), pending/confirm flow, history | Works on Supabase; settlements are people-recorded, not provider-verified |
 | **Activity** tab: requests + group events with search, status and date filters | Works |
 | **Albanian (sq) localization** of every screen, plus translated history/audit sentences, with an **in-app language switch** (Profile and welcome screen) | Works; **draft, needs native-speaker review** ([docs/LOCALIZATION.md](docs/LOCALIZATION.md)) |
 | QR scanning (camera) | Written (iOS only), **untested on a device** |
 | Push notifications, multi-recipient requests, rewards, business tools | **Not built** (see docs/SHARED_EXPENSES.md) |
 | Payer checkout → bank selection → **mock** bank → success / failure | Works, simulated |
 | Payment state machine, idempotency, duplicate-callback protection, signature + replay checks, audit events | Works; covered by tests |
-| Supabase schema, RLS, SQL payment functions, Edge Functions | Tested locally against PostgreSQL and deployed to a hosted Supabase project (payments and groups); simulation only, **not tested on a real device** |
-| Supabase client in the app (`SupabaseBackend`) | Written, **not exercised against a live project** (no credentials available) |
-| Universal Links / hosted web checkout for payers without the app | **Not built** (see "Known gaps") |
+| Photos on payment requests and group expenses (private storage, optional) | Works on Supabase; the payer sees a request photo through a short-lived link |
+| Personal link and QR for people added to a group by name | Works: a read-only web page with only their own balance |
+| Supabase schema, RLS, SQL payment functions, Edge Functions, Storage | Deployed to a hosted Supabase project and covered by SQL and Edge tests; only the banks are mocks, no real money |
+| Supabase client in the app (`SupabaseBackend`) | Works against the hosted project; checked end to end with real accounts |
+| Hosted web checkout for payers without the app (`/r/<token>`) and web invite page (`/g/<token>`) | Works (the KerkoWeb site) |
 | Real PISP / bank integration, push notifications, merchant tooling | **Not built** (out of MVP) |
 
 ## Run it
@@ -39,52 +41,21 @@ Requirements: Xcode 27+, Swift 6.x. The project targets iOS 27.2 (as generated b
 open Kerko.xcodeproj          # choose the Kerko scheme + an iPhone simulator, press Run
 ```
 
-With no configuration the app runs on a **local demo backend** (data persisted in the app's Application Support
-folder). Try the full flow on one device:
+The app talks to the hosted Supabase project, so a build needs `Kerko/SupabaseConfig.plist` (see "Backend configuration").
+Try the full flow with two accounts (or one account plus the web page):
 
-1. Create an account → **New payment request** → €25 → *Create link*.
-2. Open the request → **Open as payer (demo)** (this is what a second person's tap on the link does).
-3. *Choose your bank* → pick a demo bank → **Approve payment (simulated)**.
-4. Close checkout: the request page now shows **Paid**, with the verified-notification timeline.
-   Profile → *Add sample requests* seeds realistic data.
+1. Create an account → **New request** → €25 → *Create link*.
+2. Open the link on the web (or **Open as payer** in the request) → *Choose your bank*.
+3. Pick a demo bank → **Approve payment (simulated)**. The banks are the only mock in Kërko.
+4. The request now shows **Paid**, with the verified-notification timeline.
 
-Deep links `kerko://pay/<token>` and pasted `https://<host>/r/<token>` links (Pay a link) open the checkout.
-
-### Command line
-
-```bash
-# Build for the iOS Simulator SDK (no simulator runtime needed)
-xcodebuild -project Kerko.xcodeproj -scheme Kerko -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO
-
-# Unit tests (run on the Mac destination; see "Testing" for why)
-xcodebuild -project Kerko.xcodeproj -scheme Kerko -destination 'platform=macOS' test -only-testing:KerkoTests CODE_SIGNING_ALLOWED=NO
-
-# Backend: migrations + RLS/SQL tests + Edge Function tests, no Docker or Supabase account needed
-./scripts/test-backend.sh
-```
-
-## Architecture
-
-```
-Kerko/
-  App/            composition root (AppEnvironment), stores, router, root navigation, previews
-  DesignSystem/   colour/spacing/type tokens (light+dark), reusable components
-  Domain/         Money, PaymentStatus state machines, models, PaymentEngine (all payment rules, provider-free)
-  Services/       PaymentProvider protocol, MockPaymentProvider, webhook signing, links, QR
-  Data/           repository protocols; LocalBackend (offline simulated server); SupabaseBackend (REST, no SDK)
-  Features/       Onboarding, Auth, Home, CreateRequest, RequestDetail, Checkout, Groups, Activity, Profile
-supabase/
-  migrations/     schema + RLS, payment functions, mock-provider state
-  functions/      checkout-initiate, provider-webhook, mock-bank-decision, _shared (state machine, signature, providers)
-  tests/          SQL tests, Edge E2E harness, local bootstrap
-docs/             architecture, Supabase setup, production readiness, localization, ethics, algorithms
-  docs/paper/     addendum for the research paper (Albanian): ethics, algorithms, 9 diagrams (.mmd/.png/.svg) and a PDF preview
-```
+Debug builds also have an in-app demo backend used by the tests and Xcode previews (launch argument `-KERKO_UITEST`);
+it is a developer tool, not a product mode.
 
 Key ideas (details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)):
 
 - **The client never decides a payment outcome.** It submits intents; status changes only through verified provider
-  notifications applied by the backend (`PaymentEngine` locally, `apply_provider_event` in SQL on Supabase).
+  notifications applied by the backend (`apply_provider_event` in SQL on Supabase).
 - **Provider abstraction.** `PaymentProvider` (Swift) / `PaymentProvider` (TypeScript) define create-session, status
   query, notification verification and cancel. `MockPaymentProvider` is the only implementation; a licensed PISP
   replaces it without touching business logic.
@@ -92,9 +63,9 @@ Key ideas (details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)):
 
 ## Backend configuration
 
-Without credentials the app uses the local backend. To use Supabase, follow
+Kërko runs on Supabase. To set up your own project, follow
 [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md). In short: create a project, `supabase db push`, set the
-Edge Function secrets, deploy the three functions, then copy `Config/SupabaseConfig.example.plist` to
+Edge Function secrets, deploy the functions, then copy `Config/SupabaseConfig.example.plist` to
 `Kerko/SupabaseConfig.plist` (git-ignored) with the project URL and **anon** key. The service-role key never goes
 in the app. `.env.example` lists every variable.
 
