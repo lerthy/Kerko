@@ -10,6 +10,7 @@ struct KerkoApp: App {
     @State private var language = LanguageStore()
 
     init() {
+        Notifier.shared.install()
         let env = AppEnvironment.live()
         _environment = State(initialValue: env)
         _session = State(initialValue: SessionStore(auth: env.auth))

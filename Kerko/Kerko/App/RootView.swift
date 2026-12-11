@@ -59,6 +59,9 @@ struct RootView: View {
 
 struct MainTabView: View {
     @Environment(AppRouter.self) private var router
+    @Environment(RequestsStore.self) private var requests
+    @Environment(GroupsStore.self) private var groups
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var router = router
@@ -70,6 +73,16 @@ struct MainTabView: View {
             ProfileView().tabItem { Label("Profile", systemImage: "person.crop.circle") }.tag(AppTab.profile)
         }
         .sensoryFeedback(.selection, trigger: router.selectedTab)
+        // Notices changes made by other people (a request paid, a group expense) while the app is open.
+        .task(id: scenePhase) {
+            guard scenePhase == .active, !UITestSupport.isActive else { return }
+            await Notifier.shared.requestAuthorization()
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(20))
+                await requests.refresh(notify: true)
+                await groups.refresh(notify: true)
+            }
+        }
         .sheet(isPresented: $router.showingCreate) {
             CreateRequestFlow()
         }

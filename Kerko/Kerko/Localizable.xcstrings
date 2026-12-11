@@ -4233,6 +4233,17 @@
         }
       }
     },
+    "Request paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kërkesa u pagua"
+          }
+        }
+      }
+    },
     "Share link": {
       "extractionState": "manual",
       "localizations": {

@@ -62,13 +62,20 @@ final class RequestsStore {
     /// Bumped by `reset()` so a load that started for the previous account can't write into the next one.
     private var generation = 0
 
-    func refresh() async {
+    /// `notify` is true only for the background poll, so what the person just did themselves never pings them.
+    func refresh(notify: Bool = false) async {
         let started = generation
         isLoading = true
         defer { isLoading = false }
         do {
             let result = try await repository.list()
             guard started == generation else { return }
+            if notify && hasLoaded {
+                let before = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0.status) })
+                for r in result where r.status == .succeeded && before[r.id].map({ $0 != .succeeded }) == true {
+                    Notifier.shared.post(title: loc("Request paid"), body: "\(r.amount.formatted) · \(r.description.isEmpty ? r.reference : r.description)", id: r.id)
+                }
+            }
             items = result
             errorMessage = nil
         } catch {
@@ -126,13 +133,20 @@ final class GroupsStore {
 
     private var generation = 0
 
-    func refresh() async {
+    func refresh(notify: Bool = false) async {
         let started = generation
         do {
             async let s = repository.summaries()
             async let a = repository.recentActivity(limit: 100)
             let result = try await (s, a)
             guard started == generation else { return }
+            if notify && hasLoaded {
+                let known = Set(activity.map(\.id))
+                let names = Dictionary(uniqueKeysWithValues: result.0.map { ($0.group.id, $0.group.name) })
+                for item in result.1.filter({ !known.contains($0.id) && $0.event.type == .expenseAdded }).prefix(3) {
+                    Notifier.shared.post(title: names[item.event.groupID] ?? item.groupName, body: item.event.localizedText, id: item.id)
+                }
+            }
             (summaries, activity) = result
             errorMessage = nil
             isUnavailable = false
