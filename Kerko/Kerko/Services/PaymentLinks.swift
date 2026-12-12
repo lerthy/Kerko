@@ -41,6 +41,9 @@ nonisolated struct PaymentLinkService: Sendable {
         baseURL.appendingPathComponent("g").appendingPathComponent(token)
     }
 
+    /// The page a password-reset email sends people to.
+    var passwordResetURL: URL { baseURL.appendingPathComponent("reset") }
+
     /// The read-only page for a person added by name.
     func memberLink(forToken token: String) -> URL {
         baseURL.appendingPathComponent("m").appendingPathComponent(token)

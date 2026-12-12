@@ -10,19 +10,20 @@ struct HomeView: View {
         NavigationStack {
             KScreen {
                 KHeroStrip()
-                ScrollView {
-                    VStack(alignment: .leading, spacing: KSpacing.xl) {
-                        hero.kAppear(0)
+                // The navy header stays put; only the list below it scrolls.
+                VStack(alignment: .leading, spacing: 0) {
+                    hero.kAppear(0)
+                    ScrollView {
                         VStack(alignment: .leading, spacing: KSpacing.xl) {
                             paidToday.kAppear(1)
                             sharedExpenses.kAppear(2)
                             recentSection.kAppear(3)
                         }
                         .padding(.horizontal, KSpacing.screenMargin)
-                        .padding(.bottom, KSpacing.xl)
+                        .padding(.vertical, KSpacing.xl)
                     }
+                    .refreshable { await requests.refresh() }
                 }
-                .refreshable { await requests.refresh() }
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)

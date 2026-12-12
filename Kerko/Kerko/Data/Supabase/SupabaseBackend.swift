@@ -78,6 +78,11 @@ actor SupabaseBackend: AuthRepository, PaymentRequestRepository, CheckoutReposit
         return user
     }
 
+    func requestPasswordReset(email: String, redirectTo: URL) async throws {
+        let body = try JSONSerialization.data(withJSONObject: ["email": email.trimmingCharacters(in: .whitespaces).lowercased()])
+        _ = try await send("POST", "/auth/v1/recover", query: [URLQueryItem(name: "redirect_to", value: redirectTo.absoluteString)], body: body, auth: .anon)
+    }
+
     func signOut() async {
         _ = try? await send("POST", "/auth/v1/logout", auth: .user)
         session = nil

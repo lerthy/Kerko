@@ -10,9 +10,11 @@ struct GroupsView: View {
         NavigationStack(path: $path) {
             KScreen {
                 KHeroStrip()
+                // The navy header stays put; only the list below it scrolls.
+                VStack(alignment: .leading, spacing: 0) {
+                hero.kAppear(0)
                 ScrollView {
                     VStack(alignment: .leading, spacing: KSpacing.xl) {
-                        hero.kAppear(0)
                         VStack(alignment: .leading, spacing: KSpacing.xl) {
                             if store.isUnavailable {
                                 KCard {
@@ -30,10 +32,11 @@ struct GroupsView: View {
                             }
                         }
                         .padding(.horizontal, KSpacing.screenMargin)
-                        .padding(.bottom, KSpacing.xl)
+                        .padding(.vertical, KSpacing.xl)
                     }
                 }
                 .refreshable { await store.refresh() }
+                }
             }
             .kHeroBar()
             .navigationDestination(for: UUID.self) { GroupDetailView(groupID: $0) }

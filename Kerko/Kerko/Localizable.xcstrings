@@ -4244,6 +4244,72 @@
         }
       }
     },
+    "Forgot password?": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harrove fjalëkalimin?"
+          }
+        }
+      }
+    },
+    "Reset your password": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rivendos fjalëkalimin"
+          }
+        }
+      }
+    },
+    "Enter your email and we'll send you a link to choose a new one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shkruaj email-in dhe do të të dërgojmë një lidhje për të zgjedhur një fjalëkalim të ri."
+          }
+        }
+      }
+    },
+    "Send reset link": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dërgo lidhjen e rivendosjes"
+          }
+        }
+      }
+    },
+    "If an account exists for %@, we sent a link to choose a new password. Open it, then sign in here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nëse ekziston një llogari për %@, kemi dërguar një lidhje për të zgjedhur një fjalëkalim të ri. Hape, pastaj hyr këtu."
+          }
+        }
+      }
+    },
+    "Back to sign in": {
+      "extractionState": "manual",
+      "localizations": {
+        "sq": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kthehu te hyrja"
+          }
+        }
+      }
+    },
     "Share link": {
       "extractionState": "manual",
       "localizations": {

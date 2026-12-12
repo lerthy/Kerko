@@ -72,6 +72,7 @@ struct AuthView: View {
     @State private var model = AuthViewModel()
     @FocusState private var focus: Field?
     @State private var socialNotice = false
+    @State private var showingReset = false
 
     private enum Field { case name, email, password }
 
@@ -168,6 +169,12 @@ struct AuthView: View {
                             .onSubmit { Task { await model.submit(mode: mode, session: session) } }
                     }
 
+                    if mode == .signIn {
+                        Button("Forgot password?") { showingReset = true }
+                            .font(.kCallout.weight(.semibold)).foregroundStyle(mint)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+
                     if let message = model.errorMessage { darkError(message) }
 
                     Button { Task { await model.submit(mode: mode, session: session) } } label: { solidButton(mode.action, loading: model.isWorking) }
@@ -210,5 +217,6 @@ struct AuthView: View {
         .tint(.white)
         .kInlineNavigationTitle()
         .onAppear { focus = mode == .signUp ? .name : .email }
+        .sheet(isPresented: $showingReset) { ForgotPasswordView(email: model.email) }
     }
 }

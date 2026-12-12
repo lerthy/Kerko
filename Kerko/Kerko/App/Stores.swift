@@ -31,6 +31,10 @@ final class SessionStore {
         state = .signedIn(try await auth.signIn(email: email, password: password))
     }
 
+    func requestPasswordReset(email: String, redirectTo: URL) async throws {
+        try await auth.requestPasswordReset(email: email, redirectTo: redirectTo)
+    }
+
     func signOut() async {
         await auth.signOut()
         state = .signedOut

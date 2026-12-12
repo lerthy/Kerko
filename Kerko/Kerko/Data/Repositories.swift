@@ -11,9 +11,14 @@ nonisolated protocol AuthRepository: Sendable {
     func updateDisplayName(_ name: String) async throws -> UserProfile
     /// Deletes the account's personal data after checking the password and that nothing is left unsettled.
     func deleteAccount(password: String) async throws
+    /// Emails a link that opens `redirectTo` (the website's reset page). Says nothing about whether the account exists.
+    func requestPasswordReset(email: String, redirectTo: URL) async throws
 }
 
 extension AuthRepository {
+    /// The on-device demo backend has no email to send.
+    func requestPasswordReset(email: String, redirectTo: URL) async throws {}
+
     func deleteAccount(password: String) async throws {
         throw KerkoError.server(loc("Deleting an account isn't available on the Supabase backend yet."))
     }
